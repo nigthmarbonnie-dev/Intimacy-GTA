@@ -550,6 +550,7 @@ pub fn request_stop_scene_audio() {
 /// Returns `true` if `tick_on_main_thread` has active vocalizations or a pending stop to drain.
 pub fn has_work() -> bool {
     STATE.try_lock().map(|s| s.active || s.pending_stop).unwrap_or(false)
+        || ONE_SHOT_QUEUE.try_lock().is_ok_and(|q| !q.is_empty())
 }
 
 /// Resolves a `SpeechHandle` (`0x1451DC190`) to check if its speech instance is still live.
@@ -861,6 +862,9 @@ unsafe fn play_ped_vocalization(
 
 struct OneShotSpeechReq {
     ped: usize,
+    handle: u32,
+    queued_ms: u64,
+    fallback: Option<&'static str>,
     contexts: [u32; 3],
     count: usize,
 }
@@ -872,9 +876,18 @@ static ONE_SHOT_HANDLE: Mutex<SpeechHandle> = Mutex::new(SpeechHandle([0, 0]));
 /// `voice_hash = 0`), trying each verified `Schema 18` partial context hash in `contexts` in order
 /// on the main thread (`tick_on_main_thread`).
 pub fn request_ambient_speech(ped: usize, contexts: &[u32]) {
+    queue_ambient(ped, contexts, None);
+}
+
+pub(crate) fn social_reply(ped: usize, contexts: &[u32], fallback: &'static str) {
+    queue_ambient(ped, contexts, Some(fallback));
+}
+
+fn queue_ambient(ped: usize, contexts: &[u32], fallback: Option<&'static str>) {
     if ped == 0 || contexts.is_empty() || !AUDIO_ENABLED.load(Ordering::Relaxed) {
         return;
     }
+    let Some(handle) = crate::rva::entity_handle(ped) else { return };
     let mut arr = [0u32; 3];
     let n = contexts.len().min(3);
     arr[..n].copy_from_slice(&contexts[..n]);
@@ -882,7 +895,7 @@ pub fn request_ambient_speech(ped: usize, contexts: &[u32]) {
         if q.len() >= 8 {
             q.remove(0);
         }
-        q.push(OneShotSpeechReq { ped, contexts: arr, count: n });
+        q.push(OneShotSpeechReq { ped, handle, queued_ms: crate::now_ms(), fallback, contexts: arr, count: n });
     }
 }
 
@@ -894,7 +907,9 @@ fn drain_one_shot_speech_on_main_thread(b: usize) {
         }
         q.remove(0)
     };
-    if !is_ped_live(req.ped) {
+    if crate::now_ms().saturating_sub(req.queued_ms) > 1000
+        || !AUDIO_ENABLED.load(Ordering::Relaxed)
+        || !is_ped_live(req.ped) || crate::rva::entity_handle(req.ped) != Some(req.handle) {
         return;
     }
     let Ok(mut h) = ONE_SHOT_HANDLE.try_lock() else { return };
@@ -907,6 +922,12 @@ fn drain_one_shot_speech_on_main_thread(b: usize) {
             );
             return;
         }
+    }
+    drop(h);
+    if let Some(text) = req.fallback {
+        // Some voice banks lack a matching line. Give feedback without changing relationships.
+        crate::undress::request_toast("REPLY", text, 2.0);
+        tracing::info!("intimacy[audio]: social reply shown as text");
     }
     tracing::debug!(
         "intimacy[audio]: one-shot ambient PlayPedSpeech had no bank hit for ped={:#x} (tried {} contexts)",
@@ -1169,6 +1190,18 @@ mod tests {
         for (i, nm) in jason_names.iter().enumerate() {
             assert_eq!(VOICE_JASON_VOFX[i], finalize(partial_joaat(nm)));
         }
+    }
+
+    #[test]
+    fn ambient_queue_wakes_main_thread_without_a_scene() {
+        let mut queue = ONE_SHOT_QUEUE.lock().unwrap();
+        queue.push(OneShotSpeechReq {
+            ped: 0, handle: 0, queued_ms: 0, fallback: None, contexts: [CTX_GREET_FRIENDLY, 0, 0], count: 1,
+        });
+        drop(queue);
+        let awake = has_work();
+        ONE_SHOT_QUEUE.lock().unwrap().pop();
+        assert!(awake);
     }
 
     #[test]

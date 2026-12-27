@@ -697,6 +697,10 @@ pub const ENTRY_MODAL_ITEM_CTOR: &[u8] =
 pub const RVA_FEED_POST_MODAL: usize = 0x0225_CCB0;
 pub const ENTRY_FEED_POST_MODAL: &[u8] =
     &[0x56, 0x57, 0x53, 0x48, 0x83, 0xEC, 0x20, 0x48, 0x89, 0xCE, 0xB9, 0xF8, 0x00, 0x00, 0x00];
+/// A hint on the left (channel 4): `(feed, seconds, text)`.
+pub const RVA_FEED_POST_TIP: usize = 0x0225_CAA0;
+pub const ENTRY_FEED_POST_TIP: &[u8] =
+    &[0x41, 0x56, 0x56, 0x57, 0x53, 0x48, 0x81, 0xEC, 0xA8, 0x00, 0x00, 0x00];
 pub const RVA_FEED_DISMISS: usize = 0x0225_D290;
 pub const ENTRY_FEED_DISMISS: &[u8] =
     &[0x48, 0x83, 0xEC, 0x38, 0x48, 0x8D, 0x44, 0x24, 0x20, 0x48, 0x81, 0xC1, 0x18, 0x14, 0x00, 0x00];
@@ -1457,7 +1461,7 @@ fn is_committed_read(addr: usize, len: usize) -> bool {
 /// Detects whether `addr` already holds a valid external detour placed by another mod or launcher
 /// (e.g. `protagonist-swap-mod` on `ReqApply`, or `larp-amd` / `PalmHook` / `Viper` / `x3GPS` on
 /// `Native::GET_GAME_TIMER`) so `verify_all_entries` accepts it and `bbc_mods::host::detour` can
-/// chain cleanly ahead of it instead of aborting VISF initialization.
+/// chain cleanly ahead of it instead of aborting Intimacy initialization.
 pub fn detect_external_detour_kind(addr: usize) -> Option<(&'static str, usize)> {
     const ABS_JMP: [u8; 6] = [0xFF, 0x25, 0, 0, 0, 0];
     if !is_committed_exec(addr, 5) {
@@ -1615,6 +1619,7 @@ pub fn verify_all_entries(b: usize) -> Result<(), String> {
         ("ModalItemCtor", RVA_MODAL_ITEM_CTOR, ENTRY_MODAL_ITEM_CTOR),
         ("FeedPostModal", RVA_FEED_POST_MODAL, ENTRY_FEED_POST_MODAL),
         ("FeedDismiss", RVA_FEED_DISMISS, ENTRY_FEED_DISMISS),
+        ("FeedPostTip", RVA_FEED_POST_TIP, ENTRY_FEED_POST_TIP),
         ("UIEventBus::Dispatch", RVA_UI_EVENT_BUS_DISPATCH, ENTRY_UI_EVENT_BUS_DISPATCH),
         ("SpeechInitParams::ctor", RVA_SPEECH_INIT_PARAMS_CTOR, ENTRY_SPEECH_INIT_PARAMS_CTOR),
         ("SpeechInitParams::SetParams", RVA_SPEECH_SET_PARAMS, ENTRY_SPEECH_SET_PARAMS),
@@ -3404,6 +3409,39 @@ pub unsafe fn post_feed_toast_locked(title: &std::ffi::CStr, body: &std::ffi::CS
     }
 }
 
+/// The game's notification feed, once it is ready to take messages.
+fn live_feed() -> Option<(usize, usize)> {
+    let b = base();
+    if b == 0 {
+        return None;
+    }
+    // MSVC thread-safe static guard: 0 = uninit, -1 = initializing, any other value = built.
+    let guard = unsafe { rd::<i32>(b + RVA_FEED_GUARD) }?;
+    if ((guard.wrapping_add(1)) & !1) == 0 {
+        return None;
+    }
+    let feed = unsafe { rd::<usize>(b + RVA_FEED_OBJ_PTR) }.filter(|&f| is_valid_ptr(f))?;
+    Some((b, feed))
+}
+
+fn feed_text(text: &str) -> Option<std::ffi::CString> {
+    std::ffi::CString::new(bbc_mods::i18n::tr(text).replace('\0', "")).ok()
+}
+
+/// Shows a tip on the left, like the game's own hints (channel 4).
+/// Script thread only, under `RVA_NATIVES_LOCK`.
+pub unsafe fn post_tip_locked(text: &str, secs: f32) {
+    let (Some((b, feed)), Some(text)) = (live_feed(), feed_text(text)) else { return };
+    // The game's helper hands the text to this object before posting.
+    if !unsafe { rd::<usize>(b + RVA_UIFEED_TYPE4_AUX_PTR) }.is_some_and(is_valid_ptr) {
+        return;
+    }
+    unsafe {
+        let post: unsafe extern "win64" fn(usize, f32, *const i8) = std::mem::transmute(b + RVA_FEED_POST_TIP);
+        post(feed, secs, text.as_ptr());
+    }
+}
+
 /// Cancels one Type 1 feed toast by handle, whether it is on screen or still waiting its turn.
 /// No-op when it already expired: the game looks the handle up before touching anything.
 pub unsafe fn dismiss_feed_toast_locked(handle: u32) {
@@ -4641,7 +4679,7 @@ pub unsafe fn create_native_blip_at_coords_locked(
             set_sprite(cblip, sprite_hash, 1);
         }
         if !label.is_empty() {
-            if let Ok(clabel) = std::ffi::CString::new(label.replace('\0', "")) {
+            if let Ok(clabel) = std::ffi::CString::new(bbc_mods::i18n::tr(label).replace('\0', "")) {
                 #[repr(C, align(16))]
                 struct BlipNameBuf([u8; 0x30]);
                 let mut buf = BlipNameBuf([0u8; 0x30]);
@@ -4975,7 +5013,7 @@ pub fn is_game_paused() -> bool {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ControlLockMode {
-    /// Active VISF scene: lock ALL 600+ inputs in `g_Control` via `CControlInputMap::DisableAll`
+    /// Active Intimacy scene: lock ALL 600+ inputs in `g_Control` via `CControlInputMap::DisableAll`
     /// (`0x140008E10`), then immediately re-enable ONLY `INPUT_FRONTEND_PAUSE` (+ alternate) so
     /// Start/Esc always opens Pause Menu. Automatically yields when `is_game_paused()`.
     FullScene,
@@ -5210,7 +5248,7 @@ pub fn set_native_objective_text(text: &str, duration_ms: u32) -> bool {
     if !is_valid_ptr(aux_ptr) {
         return false;
     }
-    let Ok(ctext) = std::ffi::CString::new(text.replace('\0', "")) else {
+    let Ok(ctext) = std::ffi::CString::new(bbc_mods::i18n::tr(text).replace('\0', "")) else {
         return false;
     };
     let clamped_ms = duration_ms.clamp(3_000, 120_000);
@@ -6359,7 +6397,7 @@ mod localfix_tests {
 }
 
 /// Checks against the real title image, mapped without running any of its start-up code. Each test
-/// needs its own process: `VISF_TEST_IMAGE=<larp-image dll> cargo test --lib -- --ignored --exact <name>`.
+/// needs its own process: `INTIMACY_TEST_IMAGE=<larp-image dll> cargo test --lib -- --ignored --exact <name>`.
 #[cfg(test)]
 mod image_tests {
     use super::*;
@@ -6378,7 +6416,7 @@ mod image_tests {
     ];
 
     fn map_image() -> usize {
-        let path = std::env::var("VISF_TEST_IMAGE").expect("VISF_TEST_IMAGE");
+        let path = std::env::var("INTIMACY_TEST_IMAGE").expect("INTIMACY_TEST_IMAGE");
         let wide: Vec<u16> = path.encode_utf16().chain([0]).collect();
         let h = unsafe { LoadLibraryExW(wide.as_ptr(), std::ptr::null_mut(), DONT_RESOLVE_DLL_REFERENCES) };
         assert!(!h.is_null(), "map {path}: {}", std::io::Error::last_os_error());

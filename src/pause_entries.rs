@@ -861,12 +861,14 @@ unsafe fn inject_entries(base: usize) -> bool {
 
 /// Texts mods serve through the game's own text lookup: their own label hashes, or a stock key a mod overrides for
 /// a while (e.g. a prompt). Set with [`set_label`]; read without waiting by the lookup hook.
-static LABELS: std::sync::Mutex<Vec<(u32, &'static std::ffi::CStr)>> = std::sync::Mutex::new(Vec::new());
+/// (hash, the English text, the text served in the current language).
+type Label = (u32, &'static std::ffi::CStr, &'static std::ffi::CStr);
+static LABELS: std::sync::Mutex<Vec<Label>> = std::sync::Mutex::new(Vec::new());
 
 /// Dynamic UTF-8 texts (e.g. live radio station / song / artist names), stored in a fixed static ring buffer so
 /// pointers handed to the game's UI stay valid across many updates with zero heap leaks or use-after-free.
 const DYN_RING_SLOTS: usize = 64;
-const DYN_BUF_LEN: usize = 256;
+const DYN_BUF_LEN: usize = 768;
 
 struct DynRing {
     ring: Box<[[u8; DYN_BUF_LEN]; DYN_RING_SLOTS]>,
@@ -890,10 +892,11 @@ fn dyn_labels() -> &'static std::sync::Mutex<DynRing> {
 }
 
 /// Serves a dynamic runtime UTF-8 string for `hash` (`None` removes the override). Truncates safely at UTF-8 char
-/// boundaries to fit the 255-byte slot and strips interior NUL bytes.
+/// boundaries to fit the slot and strips interior NUL bytes. The text is translated here.
 pub fn set_dynamic_label(hash: u32, text: Option<&str>) {
     let mut d = dyn_labels().lock().unwrap_or_else(|e| e.into_inner());
     if let Some(s) = text {
+        let s = crate::i18n::tr(s);
         let cleaned: String = s.chars().filter(|&c| c != '\0').collect();
         let mut end = cleaned.len().min(DYN_BUF_LEN - 1);
         while end > 0 && !cleaned.is_char_boundary(end) {
@@ -924,10 +927,30 @@ pub fn set_dynamic_label(hash: u32, text: Option<&str>) {
 /// Serves `text` for the game text key `hash` (None stops serving it, the game's own text returns).
 /// Needs the pause entries installed (they place the text-lookup hook).
 pub fn set_label(hash: u32, text: Option<&'static std::ffi::CStr>) {
+    let shown = text.map(crate::i18n::cstr);
     let mut l = LABELS.lock().unwrap_or_else(|e| e.into_inner());
-    l.retain(|(h, _)| *h != hash);
-    if let Some(t) = text {
-        l.push((hash, t));
+    l.retain(|(h, ..)| *h != hash);
+    if let (Some(t), Some(shown)) = (text, shown) {
+        l.push((hash, t, shown));
+    }
+}
+
+/// The English texts of every label, for tests.
+#[doc(hidden)]
+pub fn label_texts() -> Vec<&'static std::ffi::CStr> {
+    LABELS.lock().unwrap_or_else(|e| e.into_inner()).iter().map(|l| l.1).collect()
+}
+
+/// Serves every label in the language chosen now.
+pub(crate) fn retranslate_labels() {
+    let old = LABELS.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    // Translated outside the lock: the lookup hook never waits, it would fall back to the game's own text.
+    let new: Vec<Label> = old.iter().map(|&(h, t, _)| (h, t, crate::i18n::cstr(t))).collect();
+    let mut l = LABELS.lock().unwrap_or_else(|e| e.into_inner());
+    for (h, t, shown) in new {
+        if let Some(e) = l.iter_mut().find(|e| e.0 == h && std::ptr::eq(e.1, t)) {
+            e.2 = shown;
+        }
     }
 }
 
@@ -939,12 +962,12 @@ unsafe extern "system" fn hook_text_lookup(ctx: *mut c_void, hash: u32, flag: u3
         return ptr;
     }
     if let Ok(l) = LABELS.try_lock()
-        && let Some((_, t)) = l.iter().find(|(h, _)| *h == hash)
+        && let Some((.., t)) = l.iter().find(|(h, ..)| *h == hash)
     {
         return t.as_ptr();
     }
     if hash == HASH_MODS {
-        return c"Mod Settings".as_ptr();
+        return crate::i18n::raw(c"Mod Settings");
     }
     if let Some(text) = crate::native_screen::text_for(hash) {
         return text;

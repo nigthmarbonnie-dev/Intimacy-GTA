@@ -1,36 +1,50 @@
-# Intimacy, бета 0.1
+# Intimacy, бета 0.5
 
-Бесплатный мод **18+** для GTA VI, запущенной через VODKA. С ним можно знакомиться с девушками на улице, в клубах и через телефон в игре, гулять с ними, обниматься и танцевать. Есть откровенные сцены между взрослыми персонажами, поэтому мод только для совершеннолетних.
+Бесплатный мод **18+** для GTA VI, запущенной через VODKA. С ним можно знакомиться на улице, в клубах и через телефон в игре, гулять вместе, обниматься, целоваться и танцевать. Есть откровенные сцены между взрослыми персонажами, поэтому мод только для совершеннолетних.
 
-Это первая бета. Новости и следующие версии: [Telegram-канал Intimacy Project](https://t.me/Intimacy_GTA).
+Новости и следующие версии: [Telegram-канал Intimacy Project](https://t.me/Intimacy_GTA).
 
-**[Скачать бету 0.1](../../releases/tag/beta-0.1)**
+**[Скачать бету 0.5](../../releases/tag/beta-0.5)** · [Все версии](../../releases)
 
-![Объятие на пляже на закате](docs/img/1.jpg)
+![Intimacy beta 0.5](docs/img/05-1.jpg)
 
-| Танец | Встреча | Прогулка |
-|---|---|---|
-| ![Танец у розовой витрины](docs/img/2.jpg) | ![Встреча на пляже](docs/img/3.jpg) | ![Прогулка по пляжу](docs/img/4.jpg) |
+## Что нового после беты 0.1
 
-Кадры сняты в самой игре. Внешность героини на них из отдельного мода Protagonist Swap, в архив он не входит.
+- Три языка: русский, английский и испанский. Меняются в меню мода: Пауза → Настройки модов → Intimacy, первая строка.
+- Когда девушка согласилась, приходит СМС с местом встречи. Из него можно поставить метку, а по дороге есть подсказки.
+- 62 новых фото в Pester, все сняты в самой игре.
+- С прохожими можно поздороваться, разозлить их или пофлиртовать.
+- Приложение Slut Hub с новой иконкой.
+
+Исправлено:
+
+- Список настроек больше не идёт задом наперёд.
+- Мод включён сразу после установки, картинки уже внутри.
+- Быстрый старт и одежда теперь на F2 и F3.
+- На фото новых знакомых не попадает надпись мода.
+
+| | |
+|---|---|
+| ![Кнопки и подсказки на русском](docs/img/05-4.jpg) | ![СМС с местом встречи](docs/img/05-5.jpg) |
+| ![Подсказки по дороге](docs/img/05-6.jpg) | ![Новые фото в Pester](docs/img/05-7.jpg) |
+
+Полный список изменений: [CHANGES-RU.txt](CHANGES-RU.txt).
 
 ## Откуда взят мод
 
-Intimacy сделан на основе **[VISF](https://github.com/fxceless/VISF)**, автор **fxceless**. Анимации и загрузчик `xinput1_4.dll` взяты из официального релиза VISF без изменений. Это неофициальная изменённая сборка: автор VISF к ней отношения не имеет, об ошибках этой версии ему не пишите.
-
-Что изменено: [CHANGES-RU.txt](CHANGES-RU.txt).
+Intimacy сделан на основе **[VISF](https://github.com/fxceless/VISF)**, автор **fxceless**. Раздел Strangers добавил в VISF kob-apps. Анимации и загрузчик `xinput1_4.dll` взяты из официального релиза VISF без изменений. Это неофициальная изменённая сборка: автор VISF к ней отношения не имеет, об ошибках этой версии ему не пишите.
 
 ## Как проверить, что вирусов нет
 
 - **Весь код мода открыт** и лежит в этом репозитории. Его может прочитать любой.
-- **Мод можно собрать самому** из этого кода, как это сделать, написано в [BUILDING.txt](BUILDING.txt). Готовый файл может не совпасть с нашим байт в байт: это зависит от компьютера и версии компилятора.
+- **Мод можно собрать самому** из этого кода, как это сделать, написано в [BUILDING.txt](BUILDING.txt). Готовый файл может не совпасть байт в байт: это зависит от компьютера и версии компилятора.
 - **Контрольная сумма архива** (SHA-256), чтобы убедиться, что файл не подменили:
 
   ```
-  9D4E42A6D93A85C49FB56F1D7491A9D1C9602658BA5C99D7AA3B20A2D032059D
+  54122D374473F622A40F51EC20A70F371DCE8037028D1D150D8BD2A4CC2FF5BC
   ```
 
-  Проверить в PowerShell: `Get-FileHash Intimacy-Beta-0.1-VODKA.zip`
+  Проверить в PowerShell: `Get-FileHash Intimacy-Beta-0.5-VODKA.zip`
 
 Антивирус может насторожиться: `xinput1_4.dll` подгружает мод в игру, так устроены многие моды. Отключать защиту целиком не нужно.
 
@@ -38,9 +52,9 @@ Intimacy сделан на основе **[VISF](https://github.com/fxceless/VIS
 
 1. Закрой игру и лаунчер VODKA.
 2. Распакуй архив и скопируй всё из папки `COPY-TO-VODKA` туда, где лежит `vodka.exe`.
-3. Запусти игру и включи мод: Пауза → Mod Settings → Intimacy → Intimacy Framework.
+3. Запусти игру. Мод уже включён.
 
-Нужны Windows 10 или 11 и версия игры 1.0.2.1. Самой игры и её файлов здесь нет. Подробно, вместе с управлением и удалением: [README-RU.txt](README-RU.txt).
+Нужны Windows 10 или 11 и версия игры 1.0.2.1. Самой игры и её файлов здесь нет. Подробно, вместе с управлением и удалением: [README-RU.txt](README-RU.txt), in English: [README-EN.txt](README-EN.txt).
 
 ## Лицензия
 
@@ -48,4 +62,4 @@ Intimacy сделан на основе **[VISF](https://github.com/fxceless/VIS
 
 ---
 
-**English.** Intimacy beta 0.1 is a free, unofficial 18+ mod for GTA VI running through VODKA, a modified build of [VISF](https://github.com/fxceless/VISF) by fxceless (not made, endorsed or supported by the original author). The full source is in this repository, the ready archive is in [Releases](../../releases). No game files are included.
+**English.** Intimacy beta 0.5 is a free, unofficial 18+ mod for GTA VI running through VODKA, a modified build of [VISF](https://github.com/fxceless/VISF) by fxceless (not made, endorsed or supported by the original author). It is available in English, Russian and Spanish. The full source is in this repository, the ready archives are in [Releases](../../releases). No game files are included.

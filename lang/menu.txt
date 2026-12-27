@@ -1,0 +1,617 @@
+# Mod Settings screen (pause menu)
+
+> Mod Settings
+ru Настройки модов
+es Ajustes de mods
+
+> MOD SETTINGS
+ru НАСТРОЙКИ МОДОВ
+es AJUSTES DE MODS
+
+> CONTROLLER KEYBINDS
+ru КНОПКИ ГЕЙМПАДА
+es CONTROLES DEL MANDO
+
+> KEYBOARD & MOUSE KEYBINDS
+ru КЛАВИАТУРА И МЫШЬ
+es TECLADO Y RATÓN
+
+> Off
+ru Выкл.
+es No
+
+> On
+ru Вкл.
+es Sí
+
+> Language
+ru Язык
+es Idioma
+
+> Language of the Intimacy mod: menu, dialogue, phone chats and prompts. Changes at once, no restart needed.
+ru Язык мода Intimacy: меню, диалоги, переписка в телефоне и подсказки. Меняется сразу, перезапуск не нужен.
+es Idioma del mod Intimacy: menú, diálogos, chats del móvil y avisos. Cambia al instante, sin reiniciar.
+
+> Intimacy Mod
+ru Мод Intimacy
+es Mod Intimacy
+
+> Turns the whole mod on or off: scenes, dates, phone apps and prompts. The keys are listed at the bottom of this page.
+ru Включает и выключает весь мод: сцены, свидания, приложения в телефоне и подсказки. Клавиши перечислены внизу страницы.
+es Activa o desactiva todo el mod: escenas, citas, apps del móvil y avisos. Las teclas están al final de esta página.
+
+> Pole Dance & Street Twerk (Lucia)
+ru Танцы на шесте и тверк (Лусия)
+es Barra y twerking callejero (Lucia)
+
+> Let Lucia/Mandy/Vicki dance on real stripper poles ([Y/E]) and twerk anywhere on foot (T / LB+D-Pad Down).
+ru Лусия, Мэнди и Вики могут танцевать на настоящих шестах ([Y/E]) и тверкать где угодно, пока стоят на ногах (T / LB + крестовина вниз).
+es Lucia, Mandy y Vicki pueden bailar en barras de verdad ([Y/E]) y hacer twerking en cualquier sitio a pie (T / LB + cruceta abajo).
+
+> Street Escort Solicitation
+ru Клиенты на улице
+es Clientes en la calle
+
+> When Lucia twerks outdoors by a road, a passing male NPC driver can pull up, negotiate a rate, drive to a secluded spot, engage in car sex, and pay real Wallet cash.
+ru Если Лусия тверкает у дороги, рядом может притормозить водитель: сторгуется о цене, отвезёт в укромное место, а после секса в машине заплатит настоящими деньгами.
+es Si Lucia hace twerking junto a la carretera, puede parar un conductor: negocia el precio, la lleva a un sitio apartado, hay sexo en el coche y paga con dinero de verdad.
+
+> Strip Club Job (The Jack of Hearts)
+ru Работа в стрип-клубе (Jack of Hearts)
+es Trabajo en el club (Jack of Hearts)
+
+> Let Lucia/Mandy/Vicki clock in at The Jack of Hearts, perform stage pole shifts for live patron crowd tips, invite customers to native VIP lap dances, and offer VIP happy endings for real Wallet cash.
+ru Лусия, Мэнди и Вики могут выйти на смену в The Jack of Hearts: танцевать у шеста за чаевые, звать гостей на приватный танец и предлагать VIP со счастливым концом. Деньги настоящие.
+es Lucia, Mandy y Vicki pueden fichar en The Jack of Hearts: bailar en la barra por propinas, invitar a clientes a un baile privado y ofrecer un VIP con final feliz. El dinero es de verdad.
+
+> Lucia Slut Hub Mode
+ru Slut Hub для Лусии
+es Slut Hub de Lucia
+
+> Choose whether Lucia's Slut Hub app lists her as an escort/dancer taking paying apartment incall clients (earn cash + 3D tips) or hires male escorts (pay cash).
+ru Чем Лусия занята в Slut Hub: сама принимает клиентов у себя в квартире (деньги и чаевые) или вызывает мужчин из эскорта (платит она).
+es Qué hace Lucia en Slut Hub: recibe clientes en su apartamento (gana dinero y propinas) o contrata a chicos de compañía (paga ella).
+
+> Take Paying Clients (Earn Cash)
+ru Принимать клиентов (зарабатывать)
+es Recibir clientes (ganar dinero)
+
+> Hire Male Escorts (Pay Cash)
+ru Вызывать мужчин (платить)
+es Contratar chicos (pagar)
+
+> Mandy Sink Mission Hook
+ru Остаться у Мэнди после ремонта
+es Quedarse con Mandy tras el arreglo
+
+> Offer to stay with Mandy after fixing her sink (COM_KBOS_NEIGHB) instead of Jason rejecting her.
+ru Починив раковину, Джейсон сможет остаться у Мэнди, а не отшивать её, как в сюжете (миссия COM_KBOS_NEIGHB).
+es Tras arreglarle el fregadero, Jason puede quedarse con Mandy en vez de rechazarla (misión COM_KBOS_NEIGHB).
+
+> Mandy Phone Contact (Bootycall)
+ru Номер Мэнди в телефоне
+es Mandy en los contactos
+
+> Add Mandy to Jason's native Contacts & WhatUp! apps after Pipework (COM_KBOS_NEIGHB) so you can text her anytime in free-roam.
+ru После миссии с раковиной (COM_KBOS_NEIGHB) Мэнди появится у Джейсона в «Контактах» и WhatUp!, и ей можно будет написать в любое время.
+es Tras la misión del fregadero (COM_KBOS_NEIGHB), Mandy aparece en Contactos y WhatUp! de Jason y puedes escribirle cuando quieras.
+
+> Free Scene Movement
+ru Свободное перемещение сцены
+es Mover la escena libremente
+
+> Allow whole-scene movement through walls, furniture and floors. Use Reset Position to return. Off by default.
+ru Сцену можно двигать сквозь стены, мебель и пол. Вернуть на место: «Сбросить позицию». По умолчанию выключено.
+es Permite mover toda la escena a través de paredes, muebles y suelo. Para volver usa Restablecer posición. Desactivado por defecto.
+
+> Jason & Lucia Prompts
+ru Подсказки для Джейсона и Лусии
+es Avisos entre Jason y Lucia
+
+> Show Spend Time, furniture, wall and car prompts between Jason and Lucia. Turning this off keeps Send Home, manual shortcuts and other contacts available.
+ru Подсказки «Провести время», мебель, стена и машина для пары Джейсон и Лусия. Если выключить, останутся «Отправить домой», горячие клавиши и остальные контакты.
+es Avisos de pasar el rato, muebles, pared y coche entre Jason y Lucia. Al desactivarlos siguen Enviar a casa, los atajos y los demás contactos.
+
+> Apartment Furniture Prompts
+ru Подсказки у мебели
+es Avisos en los muebles
+
+> Show contextual intimacy prompts on apartment & safehouse beds, couches, chairs, tables, counters, and walls (turn OFF to keep only Spend Time, cars/outdoors, and native bed/couch/TV prompts).
+ru Подсказки мода у кроватей, диванов, стульев, столов, стоек и стен в твоих квартирах. Если выключить, останутся «Провести время», машины, улица и обычные подсказки игры.
+es Avisos del mod en camas, sofás, sillas, mesas, encimeras y paredes de tus pisos. Al desactivarlos quedan pasar el rato, coches, exteriores y los avisos normales del juego.
+
+> Auto Undress Actors
+ru Раздевать автоматически
+es Desvestir automáticamente
+
+> Automatically strip clothing layers defined by each stage, add Mandy's nude body pieces, and restore original outfits on exit.
+ru В каждой позе одежда снимается сама, насколько нужно, а после сцены всё возвращается на место.
+es En cada postura la ropa se quita sola según haga falta y al terminar todo vuelve a su sitio.
+
+> Male Genital Rig Posing
+ru Мужская анатомия в сценах
+es Anatomía masculina en escenas
+
+> Pose Jason's embedded MH_C_PenisBase..Tip bones upright during active scenes (Numpad 1/3 adjusts angle live).
+ru Мужская анатомия в сценах поднимается как положено. Угол меняется прямо во время сцены клавишами из раздела привязок ниже.
+es En las escenas la anatomía masculina se levanta como toca. El ángulo se cambia en vivo con las teclas de la lista de abajo.
+
+> Breast Jiggle Physics
+ru Физика груди
+es Física del pecho
+
+> Real-time 3D spring-damper physics on female SEC_L/R_Full_Breast and SEC_L/R_Mid_Breast bones.
+ru Женская грудь реалистично покачивается в движении.
+es El pecho femenino se mueve de forma realista.
+
+> Booty Jiggle Physics
+ru Физика ягодиц
+es Física del trasero
+
+> Real-time 3D spring-damper physics on female MH_L_Butt, MH_R_Butt, and BM_pelvisRear bones.
+ru Женские ягодицы реалистично покачиваются в движении.
+es El trasero femenino se mueve de forma realista.
+
+> Auto Size & Clip Alignment
+ru Автоподгонка тел
+es Ajuste automático de los cuerpos
+
+> Live VICBBE/OBody-aware torso/limb clearance, vaginal/oral shaft aiming, and anti-protrusion depth guard.
+ru Подгоняет тела друг под друга прямо в сцене, чтобы руки, ноги и всё остальное не проходили насквозь.
+es Ajusta los cuerpos entre sí durante la escena para que brazos, piernas y lo demás no se atraviesen.
+
+> Scene Orbit & POV Camera
+ru Камеры в сценах
+es Cámaras de las escenas
+
+> Allow F6 / L1+R1 / LB+RB to cycle Free Orbit, Jason POV, Mandy POV, and Close-Up camera angles during scenes.
+ru F6 / L1+R1 / LB+RB переключает камеру в сцене: облёт, от первого лица за него или за неё, крупный план.
+es F6 / L1+R1 / LB+RB cambia la cámara en la escena: órbita libre, primera persona de él o de ella y primer plano.
+
+> Scene Status Notifications
+ru Уведомления в сценах
+es Notificaciones en las escenas
+
+> Show on-screen popups when starting a scene or switching stage, camera/POV, speed, or outfit (turn OFF for a clean HUD).
+ru Всплывающие надписи при старте сцены, смене позы, камеры, скорости и одежды. Выключи, если хочешь чистый экран.
+es Mensajes al empezar la escena o cambiar de postura, cámara, velocidad o ropa. Desactívalo si quieres la pantalla limpia.
+
+> Club & Street Flirting
+ru Флирт в клубах и на улице
+es Ligar en clubes y en la calle
+
+> On foot, hold right mouse or a controller trigger and center the camera on a nearby pedestrian. Greet, antagonize or flirt when available.
+ru Пешком зажми правую кнопку мыши или курок геймпада и наведи камеру на прохожего рядом. Появятся варианты: поздороваться, разозлить или пофлиртовать.
+es A pie, mantén el botón derecho del ratón o un gatillo del mando y centra la cámara en alguien cercano. Podrás saludar, provocar o ligar.
+
+> Strangers (Phone Contacts)
+ru Strangers (случайные знакомые)
+es Strangers (ligues en el móvil)
+
+> Save contacts after flirting, one list for Jason and one for Lucia. Takes one portrait from the game window only. Stored on this PC. Turn off to hide the app and stop saving.
+ru Сохраняет номера после флирта, списки у Джейсона и Лусии разные. Портрет снимается только из окна игры, всё хранится на этом компьютере. Выключи, чтобы скрыть приложение и не сохранять новых.
+es Guarda los números tras ligar, con una lista para Jason y otra para Lucia. El retrato sale solo de la ventana del juego y todo queda en este PC. Desactívalo para ocultar la app y dejar de guardar.
+
+> Flirt Rejection Chance
+ru Как часто отшивают
+es Probabilidad de rechazo
+
+> Adjust how often club & street women reject Jason's flirting (Pester dating app matches NEVER reject).
+ru Как часто девушки в клубах и на улице отшивают Джейсона. Пары из Pester не отказывают НИКОГДА.
+es Con qué frecuencia las chicas de clubes y de la calle rechazan a Jason. Los matches de Pester NUNCA rechazan.
+
+> Normal (40% Club / 50% Street Reject)
+ru Обычно (отказ: клуб 40%, улица 50%)
+es Normal (rechazo: club 40%, calle 50%)
+
+> Easy (20% Club / 25% Street Reject)
+ru Легко (отказ: клуб 20%, улица 25%)
+es Fácil (rechazo: club 20%, calle 25%)
+
+> Hard (60% Club / 70% Street Reject)
+ru Сложно (отказ: клуб 60%, улица 70%)
+es Difícil (rechazo: club 60%, calle 70%)
+
+> Always Yes (0% Rejection)
+ru Всегда «да» (без отказов)
+es Siempre sí (sin rechazos)
+
+> Controller Rumble
+ru Вибрация геймпада
+es Vibración del mando
+
+> Vibration strength (Off / Low / Medium / High) for thrust impacts, scene start, stage switches, and Flirt accepts across DualSense, Xbox, and Bluetooth controllers.
+ru Сила вибрации в сценах, при смене позы и удачном флирте. Работает на DualSense, Xbox и геймпадах по Bluetooth.
+es Fuerza de la vibración en las escenas, al cambiar de postura y al ligar con éxito. Funciona con DualSense, Xbox y mandos Bluetooth.
+
+> Low
+ru Слабо
+es Baja
+
+> Medium
+ru Средне
+es Media
+
+> High
+ru Сильно
+es Alta
+
+> Subtle
+ru Едва заметно
+es Sutil
+
+> Strong
+ru Сильно
+es Fuerte
+
+> Dismiss All Followers
+ru Распустить всех спутников
+es Despedir a todos los acompañantes
+
+> Immediately dismiss your active companion and remove ALL NPC followers from the player's group.
+ru Сразу отпускает спутницу и убирает из твоей группы ВСЕХ, кто за тобой ходит.
+es Despide al momento a tu acompañante y saca del grupo a TODOS los que te siguen.
+
+> Ready (Step Right to Dismiss)
+ru Готово (вправо, чтобы распустить)
+es Listo (derecha para despedir)
+
+> Dismissing All Followers...
+ru Распускаю всех...
+es Despidiendo a todos...
+
+> DualSense HD Haptics
+ru Тактильная отдача DualSense
+es Vibración háptica DualSense
+
+> Strength of 48 kHz DualSense USB voice-coil haptic feedback synced to scene rhythm and stage transitions.
+ru Сила тактильной отдачи DualSense в ритме сцены. Нужно подключение по USB.
+es Fuerza de la vibración háptica del DualSense al ritmo de la escena. Requiere conexión USB.
+
+> DualSense Adaptive Triggers
+ru Адаптивные курки DualSense
+es Gatillos adaptativos DualSense
+
+> Drives L2/R2 adaptive trigger feedback during active Intimacy scenes on PlayStation DualSense controllers.
+ru Курки L2/R2 на DualSense сопротивляются в такт сцене.
+es Los gatillos L2/R2 del DualSense responden al ritmo de la escena.
+
+> Animation Pack
+ru Набор анимаций
+es Paquete de animaciones
+
+> Choose which drop-in animation pack from mods/intimacy/packs/ plays when a scene starts.
+ru Какой набор из папки mods/intimacy/packs/ запускать в начале сцены.
+es Qué paquete de mods/intimacy/packs/ se usa al empezar una escena.
+
+> MISSING! Extract mods/intimacy/packs/
+ru НЕТ НАБОРОВ! Распакуй mods/intimacy/packs/
+es ¡FALTAN! Extrae mods/intimacy/packs/
+
+> {0} ({1#} stages)
+ru {0}, поз: {1}
+es {0}, posturas: {1}
+
+> Show Keybinds
+ru Показывать кнопки
+es Mostrar controles
+
+> Shows only keyboard & mouse binds or only controller binds. Does not change presets or intimacy-keys.ini.
+ru Показывает ниже только клавиатуру с мышью или только геймпад. Сами привязки и intimacy-keys.ini не меняются.
+es Muestra abajo solo teclado y ratón o solo el mando. No cambia los controles ni intimacy-keys.ini.
+
+> Keyboard & Mouse
+ru Клавиатура и мышь
+es Teclado y ratón
+
+> Controller
+ru Геймпад
+es Mando
+
+> KB+M Preset
+ru Раскладка клавиатуры
+es Esquema de teclado
+
+> Switch all Intimacy keyboard & mouse binds at once (Default Full KB, TKL/60% without Numpad, VODKA-Safe without F7/F10, or Custom in intimacy-keys.ini / BBC Mod Manager).
+ru Меняет сразу все клавиши мода: полная клавиатура, без цифрового блока, без F7/F10 для VODKA или своя раскладка из intimacy-keys.ini.
+es Cambia de golpe todas las teclas del mod: teclado completo, sin teclado numérico, sin F7/F10 para VODKA o tu propio esquema en intimacy-keys.ini.
+
+> Default (Full KB)
+ru Обычная (полная клавиатура)
+es Normal (teclado completo)
+
+> TKL / 60% (No Numpad)
+ru Без цифрового блока
+es Sin teclado numérico
+
+> VODKA-Safe (No F7/F10)
+ru Для VODKA (без F7/F10)
+es Para VODKA (sin F7/F10)
+
+> VODKA + TKL
+ru VODKA без цифрового блока
+es VODKA sin teclado numérico
+
+> Custom (intimacy-keys.ini)
+ru Своя (intimacy-keys.ini)
+es Propio (intimacy-keys.ini)
+
+> Controller Preset
+ru Раскладка геймпада
+es Esquema del mando
+
+> Switch all Intimacy controller binds at once (Standard L1/LB Actions & R1/RB Move, Swapped R1/RB Actions & L1/LB Move, or Custom in BBC Mod Manager). Supports Xbox and PlayStation DualSense.
+ru Меняет сразу все кнопки геймпада: обычная, зеркальная или своя раскладка из intimacy-keys.ini. Работает с Xbox и DualSense.
+es Cambia de golpe todos los botones del mando: normal, invertido o tu propio esquema en intimacy-keys.ini. Funciona con Xbox y DualSense.
+
+> Standard (L1/LB Actions / R1/RB Move)
+ru Обычная (L1/LB действия, R1/RB движение)
+es Normal (L1/LB acciones, R1/RB mover)
+
+> Swapped (R1/RB Actions / L1/LB Move)
+ru Зеркальная (R1/RB действия, L1/LB движение)
+es Invertido (R1/RB acciones, L1/LB mover)
+
+> Game Prompt (Default)
+ru Как в игре
+es El del juego
+
+> Custom ({0})
+ru Своё ({0})
+es Propio ({0})
+
+> None
+ru Нет
+es Ninguno
+
+# --- controller binds
+
+> Pad: Spend Time (Partner)
+ru Геймпад: провести время
+es Mando: pasar el rato
+
+> Optional custom controller combo for 'Spend Time With Mandy / Escort' at a safehouse.
+ru Своя комбинация для «Провести время» у тебя дома.
+es Combinación propia para pasar el rato con tu cita en casa.
+
+> Pad: Dismiss Partner
+ru Геймпад: отправить домой
+es Mando: enviar a casa
+
+> Optional custom controller combo to Send Mandy / Escort Home anytime during a hangout.
+ru Своя комбинация, чтобы в любой момент отправить гостью домой.
+es Combinación propia para enviar a tu cita a casa en cualquier momento.
+
+> Pad: Quick Start
+ru Геймпад: быстрый старт
+es Mando: inicio rápido
+
+> Controller combo to quick-start or replay a scene near Mandy or an escort (saved in intimacy-keys.ini).
+ru Сразу начинает или повторяет сцену, если рядом Мэнди или другая спутница.
+es Empieza o repite la escena si Mandy u otra acompañante está cerca.
+
+> Pad: End Scene
+ru Геймпад: закончить сцену
+es Mando: terminar la escena
+
+> Controller combo to end an active scene and restore outfits & camera.
+ru Заканчивает сцену, возвращает одежду и камеру.
+es Termina la escena y devuelve la ropa y la cámara.
+
+> Pad: Choice Dialog
+ru Геймпад: окно выбора
+es Mando: ventana de opciones
+
+> Optional controller combo to open the native Choice Dialog.
+ru Своя комбинация, чтобы открыть окно выбора.
+es Combinación propia para abrir la ventana de opciones.
+
+> Pad: Next Stage
+ru Геймпад: следующая поза
+es Mando: postura siguiente
+
+> Controller combo to advance to the next animation stage.
+ru Переходит к следующей позе.
+es Pasa a la postura siguiente.
+
+> Pad: Previous Stage
+ru Геймпад: предыдущая поза
+es Mando: postura anterior
+
+> Controller combo to go back to the previous animation stage.
+ru Возвращает предыдущую позу.
+es Vuelve a la postura anterior.
+
+> Pad: Speed Up
+ru Геймпад: быстрее
+es Mando: más rápido
+
+> Controller combo to increase scene playback speed.
+ru Ускоряет сцену.
+es Acelera la escena.
+
+> Pad: Speed Down
+ru Геймпад: медленнее
+es Mando: más lento
+
+> Controller combo to decrease scene playback speed.
+ru Замедляет сцену.
+es Ralentiza la escena.
+
+> Pad: Cycle Camera
+ru Геймпад: камера
+es Mando: cámara
+
+> Controller combo to cycle Orbit / POV / Close-Up camera angles.
+ru Переключает камеру: облёт, от первого лица, крупный план.
+es Cambia la cámara: órbita, primera persona, primer plano.
+
+> Pad: Cycle Outfit
+ru Геймпад: одежда
+es Mando: ropa
+
+> Controller combo to cycle Bikini / Top Off / Full Nude / Original Outfits.
+ru Переключает одежду: бикини, без верха, без всего, как было.
+es Cambia la ropa: bikini, sin parte de arriba, sin nada, original.
+
+> Pad: Next Pack
+ru Геймпад: следующий набор
+es Mando: paquete siguiente
+
+> Controller combo to jump to the next animation pack mid-scene.
+ru Прямо в сцене переходит к следующему набору анимаций.
+es Pasa al siguiente paquete de animaciones en plena escena.
+
+> Pad: Previous Pack
+ru Геймпад: предыдущий набор
+es Mando: paquete anterior
+
+> Controller combo to jump to the previous animation pack mid-scene.
+ru Прямо в сцене возвращает предыдущий набор анимаций.
+es Vuelve al paquete de animaciones anterior en plena escena.
+
+> Pad: Move Scene (Hold)
+ru Геймпад: двигать сцену (держать)
+es Mando: mover la escena (mantener)
+
+> Controller button held with sticks/D-pad to move, lift, and rotate the whole scene.
+ru Держи эту кнопку и двигай стики или крестовину, чтобы сдвинуть, поднять или повернуть всю сцену.
+es Mantén este botón y usa los sticks o la cruceta para mover, subir o girar toda la escena.
+
+# --- keyboard and mouse binds
+
+> KB+M: Spend Time (Partner)
+ru Клавиша: провести время
+es Tecla: pasar el rato
+
+> Native keycap KB+M bind (e.g. Game Prompt F, E, Ctrl+E, Q+E) for 'Spend Time With Mandy / Escort' at a safehouse.
+ru Клавиша или сочетание для «Провести время» у тебя дома (например F, E, Ctrl+E, Q+E).
+es Tecla o combinación para pasar el rato con tu cita en casa (por ejemplo F, E, Ctrl+E, Q+E).
+
+> KB+M: Dismiss Partner
+ru Клавиша: отправить домой
+es Tecla: enviar a casa
+
+> Native keycap KB+M bind (e.g. Game Prompt Space, Ctrl+R, Shift+R, Q+R) to Send Mandy / Escort Home.
+ru Клавиша или сочетание, чтобы отправить гостью домой (например Пробел, Ctrl+R, Shift+R, Q+R).
+es Tecla o combinación para enviar a tu cita a casa (por ejemplo Espacio, Ctrl+R, Shift+R, Q+R).
+
+> KB+M: Quick Start
+ru Клавиша: быстрый старт
+es Tecla: inicio rápido
+
+> KB+M key, combo, or mouse button to quick-start or replay a scene near Mandy or an escort (saved in intimacy-keys.ini).
+ru Сразу начинает или повторяет сцену, если рядом Мэнди или другая спутница. Подойдёт клавиша, сочетание или кнопка мыши.
+es Empieza o repite la escena si Mandy u otra acompañante está cerca. Vale una tecla, combinación o botón del ratón.
+
+> KB+M: End Scene
+ru Клавиша: закончить сцену
+es Tecla: terminar la escena
+
+> KB+M key, combo, or mouse button to end an active scene and restore outfits & camera.
+ru Заканчивает сцену, возвращает одежду и камеру. Подойдёт клавиша, сочетание или кнопка мыши.
+es Termina la escena y devuelve la ropa y la cámara. Vale una tecla, combinación o botón del ratón.
+
+> KB+M: Choice Dialog
+ru Клавиша: окно выбора
+es Tecla: ventana de opciones
+
+> KB+M key or combo to open the native Choice Dialog (saved in intimacy-keys.ini).
+ru Открывает окно выбора. Подойдёт клавиша или сочетание.
+es Abre la ventana de opciones. Vale una tecla o combinación.
+
+> KB+M: Next Stage
+ru Клавиша: следующая поза
+es Tecla: postura siguiente
+
+> KB+M key, combo, mouse button, or scroll wheel to advance to the next animation stage.
+ru Переходит к следующей позе. Подойдёт клавиша, сочетание, кнопка или колесо мыши.
+es Pasa a la postura siguiente. Vale una tecla, combinación, botón o rueda del ratón.
+
+> KB+M: Previous Stage
+ru Клавиша: предыдущая поза
+es Tecla: postura anterior
+
+> KB+M key, combo, mouse button, or scroll wheel to go back to the previous animation stage.
+ru Возвращает предыдущую позу. Подойдёт клавиша, сочетание, кнопка или колесо мыши.
+es Vuelve a la postura anterior. Vale una tecla, combinación, botón o rueda del ratón.
+
+> KB+M: Speed Up
+ru Клавиша: быстрее
+es Tecla: más rápido
+
+> KB+M key, combo, or scroll wheel to increase scene playback speed.
+ru Ускоряет сцену. Подойдёт клавиша, сочетание или колесо мыши.
+es Acelera la escena. Vale una tecla, combinación o rueda del ratón.
+
+> KB+M: Speed Down
+ru Клавиша: медленнее
+es Tecla: más lento
+
+> KB+M key, combo, or scroll wheel to decrease scene playback speed.
+ru Замедляет сцену. Подойдёт клавиша, сочетание или колесо мыши.
+es Ralentiza la escena. Vale una tecla, combinación o rueda del ratón.
+
+> KB+M: Cycle Camera
+ru Клавиша: камера
+es Tecla: cámara
+
+> KB+M key, combo, or mouse button to cycle Orbit / POV / Close-Up camera angles.
+ru Переключает камеру: облёт, от первого лица, крупный план.
+es Cambia la cámara: órbita, primera persona, primer plano.
+
+> KB+M: Cycle Outfit
+ru Клавиша: одежда
+es Tecla: ropa
+
+> KB+M key, combo, or mouse button to cycle Bikini / Top Off / Full Nude / Original Outfits.
+ru Переключает одежду: бикини, без верха, без всего, как было.
+es Cambia la ropa: bikini, sin parte de arriba, sin nada, original.
+
+> KB+M: Next Pack
+ru Клавиша: следующий набор
+es Tecla: paquete siguiente
+
+> KB+M key, combo, or mouse button to jump to the next animation pack mid-scene.
+ru Прямо в сцене переходит к следующему набору анимаций.
+es Pasa al siguiente paquete de animaciones en plena escena.
+
+> KB+M: Previous Pack
+ru Клавиша: предыдущий набор
+es Tecla: paquete anterior
+
+> KB+M key, combo, or mouse button to jump to the previous animation pack mid-scene.
+ru Прямо в сцене возвращает предыдущий набор анимаций.
+es Vuelve al paquete de animaciones anterior en plena escena.
+
+> KB+M: Move Scene (Hold)
+ru Клавиша: двигать сцену (держать)
+es Tecla: mover la escena (mantener)
+
+> Optional KB+M modifier (Alt, Ctrl, Shift, RMB, Mouse4/5) held with WASD / E / Q + mouse drag to move, lift, and rotate the whole scene.
+ru Держи эту клавишу (Alt, Ctrl, Shift, ПКМ, Mouse4/5) вместе с WASD, E, Q и мышью, чтобы сдвинуть, поднять или повернуть всю сцену.
+es Mantén esta tecla (Alt, Ctrl, Shift, botón derecho, Mouse4/5) con WASD, E, Q y el ratón para mover, subir o girar toda la escena.
+
+> KB+M: Reset Position
+ru Клавиша: сбросить позицию
+es Tecla: restablecer posición
+
+> KB+M key, combo, or mouse button to reset scene & actor alignment offsets.
+ru Возвращает сцену и персонажей на исходное место.
+es Devuelve la escena y a los personajes a su sitio.
+
+> KB+M: Erection Up
+ru Клавиша: угол выше
+es Tecla: ángulo arriba
+
+> KB+M key or combo to angle male genital pose upward during active scenes.
+ru Во время сцены поднимает угол мужской анатомии.
+es Durante la escena sube el ángulo de la anatomía masculina.
+
+> KB+M: Erection Down
+ru Клавиша: угол ниже
+es Tecla: ángulo abajo
+
+> KB+M key or combo to angle male genital pose downward during active scenes.
+ru Во время сцены опускает угол мужской анатомии.
+es Durante la escena baja el ángulo de la anatomía masculina.

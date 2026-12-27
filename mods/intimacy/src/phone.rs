@@ -178,7 +178,8 @@ const TEX_CONTACT_RAUL: u64 = 0x3FC3_CFB1_629F_4537;
 const TEX_CONTACT_BOOBIE: u64 = 0xE02F_129F_C333_E4E6;
 const TEX_CONTACT_DREQUAN: u64 = 0x4D3B_B9A7_594A_DA64;
 const TEX_CONTACT_BRIAN: u64 = 0x52C5_8681_45F2_89AF;
-const TEX_CONTACT_DEFAULT: u64 = 0x5463_2661_C874_78B8;
+/// The game's own round picture for a contact without a photo; the tall dating photos do not fit the round slot of a message.
+pub const TEX_CONTACT_DEFAULT: u64 = 0x5463_2661_C874_78B8;
 const TEX_CONTACT_JASON_AVATAR: u64 = 0x5D6B_EE33_AE68_1F21;
 const TEX_CONTACT_LUCIA_AVATAR: u64 = 0x36EE_9397_EF89_C669;
 
@@ -224,6 +225,7 @@ impl StoryMaleContact {
             male_nude_profile: Some(self.male_nude_profile),
             is_paying_client: false,
             client_request_kind: None,
+            photo_tex_id: self.avatar_tex_id,
         }
     }
 }
@@ -391,7 +393,7 @@ const TXT_ESCORT_RESP: u32 = 0xBEBE_5361;
 const TXT_ESCORT_JASON_MSG: u32 = 0xBEBE_5362;
 const TXT_ESCORT_REPLY: u32 = 0xBEBE_5363;
 const TXT_ESCORT_RESP_AGAIN: u32 = 0xBEBE_5364;
-const RAW_ESCORT_JASON_MSG: &CStr = c"Saw your Fappages ad — I'm ready to book tonight.";
+const RAW_ESCORT_JASON_MSG: &CStr = c"Saw your Slut Hub ad — I'm ready to book tonight.";
 const RAW_ESCORT_RESP_AGAIN: &CStr = c"Book again / head over?";
 const RAW_PESTER_JASON_MSG: &CStr = c"Hey! Saw we matched on Pester — let's link up!";
 const RAW_PESTER_RESP_AGAIN: &CStr = c"Still down to hang out?";
@@ -426,6 +428,7 @@ fn jason_lucia_companion_spec() -> crate::bootycall::CompanionSpec {
         male_nude_profile: None,
         is_paying_client: false,
         client_request_kind: None,
+        photo_tex_id: TEX_CONTACT_LUCIA_AVATAR,
     }
 }
 
@@ -590,6 +593,10 @@ static MANDY_CHAT_OPEN: AtomicBool = AtomicBool::new(false);
 /// `-1` = Mandy's stock Bootycall chatroom; `0..AD_COUNT` = Fappages escort WhatUp! booking chatroom.
 static ACTIVE_ESCORT_IDX: AtomicI32 = AtomicI32::new(-1);
 static MANDY_AVATAR_TEX_ID: AtomicU64 = AtomicU64::new(0);
+
+pub fn mandy_avatar_tex_id() -> u64 {
+    MANDY_AVATAR_TEX_ID.load(Ordering::Acquire)
+}
 static PENDING_COMPANION_INVITE: Mutex<Option<crate::bootycall::CompanionSpec>> = Mutex::new(None);
 static IN_CONTACTS_SCREEN: AtomicBool = AtomicBool::new(false);
 static ENTERED_CHAT_FROM_CONTACTS: AtomicBool = AtomicBool::new(false);
@@ -762,7 +769,7 @@ fn is_suppressed_during_pending_transition(event_hash: u32, hash_param: u32) -> 
 }
 
 /// Opens a live native WhatUp! chatroom for a Fappages stripper (`ad_idx`) so Jason can book her
-/// via classic Backpage "Text to Book" flow (reusing VISF's live-verified WhatUp! chatroom engine).
+/// via classic Backpage "Text to Book" flow (reusing Intimacy's live-verified WhatUp! chatroom engine).
 pub fn open_escort_booking_chat(ad_idx: usize) {
     let idx = ad_idx.min(crate::fappages::AD_COUNT - 1);
     let ad = &crate::fappages::active_ads()[idx];
@@ -1024,14 +1031,14 @@ pub fn on_hangout_completed() {
     unsafe {
         let root = &mut *ROOT_DATA.get();
         root.conv.body_label = TXT_PREVIEW_FOLLOWUP;
-        root.conv.body_raw_text = RAW_PREVIEW_FOLLOWUP.as_ptr();
+        root.conv.body_raw_text = bbc_mods::i18n::raw(RAW_PREVIEW_FOLLOWUP);
         root.conv.has_unread = 1;
         root.bodies[0].primary_text = TXT_MSG_FOLLOWUP;
-        root.bodies[0].primary_raw_text = RAW_MSG_FOLLOWUP.as_ptr();
+        root.bodies[0].primary_raw_text = bbc_mods::i18n::raw(RAW_MSG_FOLLOWUP);
         root.bodies[2].primary_text = TXT_MSG_TYPING_STATUS;
-        root.bodies[2].primary_raw_text = RAW_MSG_TYPING.as_ptr();
+        root.bodies[2].primary_raw_text = bbc_mods::i18n::raw(RAW_MSG_TYPING);
         root.resp0.response_text = TXT_RESP_INVITE;
-        root.resp0.response_raw_text = RAW_RESP_INVITE.as_ptr();
+        root.resp0.response_raw_text = bbc_mods::i18n::raw(RAW_RESP_INVITE);
     }
     play_text_alert_sound();
     notify_datamodel_property(&[HASH_ROOT_MANDY, HASH_FIELD_CONV, HASH_BODY_LABEL]);
@@ -1055,14 +1062,14 @@ fn reset_chat_for_save_switch() {
     unsafe {
         let root = &mut *ROOT_DATA.get();
         root.conv.body_label = TXT_PREVIEW_IDLE;
-        root.conv.body_raw_text = RAW_PREVIEW_IDLE.as_ptr();
+        root.conv.body_raw_text = bbc_mods::i18n::raw(RAW_PREVIEW_IDLE);
         root.conv.has_unread = 0;
         root.bodies[0].primary_text = TXT_MSG_OPENING;
-        root.bodies[0].primary_raw_text = RAW_MSG_OPENING.as_ptr();
+        root.bodies[0].primary_raw_text = bbc_mods::i18n::raw(RAW_MSG_OPENING);
         root.bodies[2].primary_text = TXT_MSG_TYPING_STATUS;
-        root.bodies[2].primary_raw_text = RAW_MSG_TYPING.as_ptr();
+        root.bodies[2].primary_raw_text = bbc_mods::i18n::raw(RAW_MSG_TYPING);
         root.resp0.response_text = TXT_RESP_INVITE;
-        root.resp0.response_raw_text = RAW_RESP_INVITE.as_ptr();
+        root.resp0.response_raw_text = bbc_mods::i18n::raw(RAW_RESP_INVITE);
     }
 }
 
@@ -1081,8 +1088,50 @@ fn should_expose_lucia_contacts() -> bool {
     enabled() && crate::is_enabled() && LUCIA_UNLOCKED_CACHED.load(Ordering::Acquire)
 }
 
+/// Points the raw texts the phone keeps beside its labels at the current language. Open chats of dates and
+/// escorts fill theirs each time they are drawn.
+pub fn refresh_raw_texts() {
+    use bbc_mods::i18n::raw;
+    let of_label = |label: u32| match label {
+        TXT_PREVIEW_IDLE => Some(RAW_PREVIEW_IDLE),
+        TXT_PREVIEW_INVITED => Some(RAW_PREVIEW_INVITED),
+        TXT_PREVIEW_FOLLOWUP => Some(RAW_PREVIEW_FOLLOWUP),
+        TXT_MSG_OPENING => Some(RAW_MSG_OPENING),
+        TXT_MSG_FOLLOWUP => Some(RAW_MSG_FOLLOWUP),
+        TXT_MSG_JASON_INVITE => Some(RAW_MSG_JASON_INVITE),
+        TXT_MSG_TYPING_STATUS => Some(RAW_MSG_TYPING),
+        TXT_MSG_MANDY_REPLY => Some(RAW_MSG_MANDY_REPLY),
+        TXT_RESP_INVITE => Some(RAW_RESP_INVITE),
+        TXT_RESP_INVITE_AGAIN => Some(RAW_RESP_INVITE_AGAIN),
+        _ => None,
+    };
+    // SAFETY: as everywhere in this file, ROOT_DATA is only written in place, one pointer at a time.
+    unsafe {
+        let root = &mut *ROOT_DATA.get();
+        root.conv.header_raw_text = raw(RAW_NAME_MANDY);
+        if let Some(t) = of_label(root.conv.body_label) {
+            root.conv.body_raw_text = raw(t);
+        }
+        for b in root.bodies.iter_mut() {
+            if let Some(t) = of_label(b.primary_text) {
+                b.primary_raw_text = raw(t);
+            }
+        }
+        if let Some(t) = of_label(root.resp0.response_text) {
+            root.resp0.response_raw_text = raw(t);
+        }
+        for (c, sm) in root.story_convs.iter_mut().zip(STORY_MALE_CONTACTS.iter()) {
+            c.header_raw_text = raw(sm.display_name_cstr);
+            c.body_raw_text = raw(sm.preview_cstr);
+        }
+        root.jason_lucia_conv.header_raw_text = raw(RAW_LUCIA_NAME);
+        root.jason_lucia_conv.body_raw_text = raw(RAW_LUCIA_PREVIEW);
+    }
+}
+
 /// Registers all native WhatUp! / Contacts text labels via `bbc_mods::pause_entries::set_label`.
 pub fn register_labels() {
+    refresh_raw_texts();
     bbc_mods::pause_entries::set_label(TXT_PREVIEW_IDLE, Some(c"Text me anytime you want some company ;)"));
     bbc_mods::pause_entries::set_label(TXT_PREVIEW_INVITED, Some(c"Hell yes. Come pick me up ;)"));
     bbc_mods::pause_entries::set_label(TXT_MSG_OPENING, Some(RAW_MSG_OPENING));
@@ -1604,6 +1653,109 @@ impl MandyChatBlob {
     }
 }
 
+// --- 5c. A text message on the screen (`_simpleNotificationDataList` of the game's phone HUD) ---
+/// The phone HUD's data root. Its list holds the calls and texts shown in the corner while the phone is away.
+const HASH_PHONE_HUD: u32 = 0x82EA_56E5;
+const HASH_NOTIFICATION_LIST: u32 = joaat_cs_const("_simpleNotificationDataList");
+const HASH_CONTACT_TILED_TEX_ID: u32 = joaat_cs_const("_contactTiledTextureId");
+const HASH_NOTIFICATION_HEADER: u32 = joaat_cs_const("_headerText");
+/// The list's own design for a text message, the light bubble (as the game's own texts, seen live).
+const HASH_TPL_MESSAGE: u32 = 0xA71D_97B9;
+const HASH_EXPANDED: u32 = joaat_cs_const("_expanded");
+const HASH_FIELD_SMS: u32 = joaat_cs_const("_sms");
+const HASH_FIELD_SMS_BODY: u32 = joaat_cs_const("_smsBody");
+const SMS_UID: u32 = 0x534D_5331; // "SMS1"
+const TXT_SMS_NAME: u32 = 0xBEBE_5530;
+const TXT_SMS_TEXT: u32 = 0xBEBE_5531;
+
+#[repr(C, align(8))]
+struct SmsData {
+    uid: u32,
+    header: u32,
+    contact_tex_id: u64,
+    dynamic_content_list_stub: i32,
+    has_unread: u8,
+    expanded: u8,
+    _pad: [u8; 2],
+}
+
+#[repr(C, packed)]
+struct SmsBlob {
+    blob_flags: u8,
+    member_count: u16,
+    rel_offsets: [u16; 6],
+    m_uid: ParMemberStringData,
+    m_header: ParMemberStringData,
+    m_contact_tex: ParMemberStringData,
+    m_dyn_list: ParMemberSimpleData,
+    m_unread: ParMemberSimpleData,
+    m_expanded: ParMemberSimpleData,
+}
+
+impl SmsBlob {
+    const fn new() -> Self {
+        Self {
+            blob_flags: 0,
+            member_count: 6,
+            rel_offsets: [
+                core::mem::offset_of!(Self, m_uid) as u16,
+                core::mem::offset_of!(Self, m_header) as u16,
+                core::mem::offset_of!(Self, m_contact_tex) as u16,
+                core::mem::offset_of!(Self, m_dyn_list) as u16,
+                core::mem::offset_of!(Self, m_unread) as u16,
+                core::mem::offset_of!(Self, m_expanded) as u16,
+            ],
+            m_uid: ParMemberStringData::new(HASH_UID, PAR_STR_SUBTYPE_HASH32, 0),
+            m_header: ParMemberStringData::new(HASH_NOTIFICATION_HEADER, PAR_STR_SUBTYPE_HASH32, 0),
+            m_contact_tex: ParMemberStringData::new(HASH_CONTACT_TILED_TEX_ID, PAR_STR_SUBTYPE_HASH64, 0x0002),
+            m_dyn_list: ParMemberSimpleData::new(HASH_DYNAMIC_CONTENT_LIST, PAR_TYPE_INT32, 1.0),
+            m_unread: ParMemberSimpleData::new(HASH_HAS_UNREAD_MESSAGES, PAR_TYPE_BOOL, 1.0),
+            m_expanded: ParMemberSimpleData::new(HASH_EXPANDED, PAR_TYPE_BOOL, 1.0),
+        }
+    }
+}
+
+struct Sms {
+    name: String,
+    text: String,
+    photo: u64,
+    ms: u64,
+}
+static SMS_REQUEST: Mutex<Option<Sms>> = Mutex::new(None);
+/// When the message on screen goes away; `0` = none is shown.
+static SMS_UNTIL_MS: AtomicU64 = AtomicU64::new(0);
+
+/// Shows a text message in the corner, exactly like the game's own ones. Any thread.
+pub fn show_text_message(name: &str, text: &str, photo_tex_id: u64, secs: f32) {
+    if let Ok(mut r) = SMS_REQUEST.lock() {
+        *r = Some(Sms { name: name.into(), text: text.into(), photo: photo_tex_id, ms: (secs * 1000.0) as u64 });
+    }
+}
+
+/// Main thread. The game's list is only told that it changed; `hook_ui_item_creator_full_refresh` then draws ours.
+fn tick_text_message(now: u64) {
+    let request = SMS_REQUEST.try_lock().ok().and_then(|mut r| r.take());
+    if let Some(sms) = request {
+        if !REGISTERED.load(Ordering::Acquire) {
+            // The data is registered on the interface thread, by the first refresh of the phone.
+            tracing::info!("intimacy/phone: no text message on screen, the phone is not ready yet");
+            return;
+        }
+        bbc_mods::pause_entries::set_dynamic_label(TXT_SMS_NAME, Some(&sms.name));
+        bbc_mods::pause_entries::set_dynamic_label(TXT_SMS_TEXT, Some(&sms.text));
+        unsafe { (*ROOT_DATA.get()).sms.contact_tex_id = sms.photo };
+        SMS_UNTIL_MS.store(now + sms.ms, Ordering::Release);
+        play_text_alert_sound();
+    } else {
+        let until = SMS_UNTIL_MS.load(Ordering::Acquire);
+        if until == 0 || now < until {
+            return;
+        }
+        SMS_UNTIL_MS.store(0, Ordering::Release);
+    }
+    notify_datamodel_property(&[HASH_PHONE_HUD, HASH_NOTIFICATION_LIST]);
+}
+
 // --- 6. Parent root container (`IntimacyMandyRoot`) embedding all item structs as `PAR_TYPE_STRUCT` fields ---
 #[repr(C, align(8))]
 struct MandyRootData {
@@ -1617,13 +1769,15 @@ struct MandyRootData {
     story_convs: [MandyConvData; STORY_MALE_COUNT],
     jason_lucia_contact: MandyContactData,
     jason_lucia_conv: MandyConvData,
+    sms: SmsData,
+    sms_body: MandyBodyData,
 }
 
 #[repr(C, packed)]
 struct MandyRootBlob {
     blob_flags: u8,
     member_count: u16,
-    rel_offsets: [u16; 26],
+    rel_offsets: [u16; 28],
     m_contact: ParMemberStructData,
     m_conv: ParMemberStructData,
     m_chat: ParMemberStructData,
@@ -1640,6 +1794,8 @@ struct MandyRootBlob {
     m_story_convs: [ParMemberStructData; STORY_MALE_COUNT],
     m_jason_lucia_contact: ParMemberStructData,
     m_jason_lucia_conv: ParMemberStructData,
+    m_sms: ParMemberStructData,
+    m_sms_body: ParMemberStructData,
 }
 
 impl MandyRootBlob {
@@ -1649,7 +1805,7 @@ impl MandyRootBlob {
         let ps_sz = core::mem::size_of::<ParMemberStructData>();
         Self {
             blob_flags: 0,
-            member_count: 26,
+            member_count: 28,
             rel_offsets: [
                 core::mem::offset_of!(Self, m_contact) as u16,
                 core::mem::offset_of!(Self, m_conv) as u16,
@@ -1677,6 +1833,8 @@ impl MandyRootBlob {
                 (sv_base + 5 * ps_sz) as u16,
                 core::mem::offset_of!(Self, m_jason_lucia_contact) as u16,
                 core::mem::offset_of!(Self, m_jason_lucia_conv) as u16,
+                core::mem::offset_of!(Self, m_sms) as u16,
+                core::mem::offset_of!(Self, m_sms_body) as u16,
             ],
             m_contact: ParMemberStructData::new_embedded(HASH_FIELD_CONTACT),
             m_conv: ParMemberStructData::new_embedded(HASH_FIELD_CONV),
@@ -1708,6 +1866,8 @@ impl MandyRootBlob {
             ],
             m_jason_lucia_contact: ParMemberStructData::new_embedded(HASH_FIELD_JASON_LUCIA_CONTACT),
             m_jason_lucia_conv: ParMemberStructData::new_embedded(HASH_FIELD_JASON_LUCIA_CONV),
+            m_sms: ParMemberStructData::new_embedded(HASH_FIELD_SMS),
+            m_sms_body: ParMemberStructData::new_embedded(HASH_FIELD_SMS_BODY),
         }
     }
 }
@@ -1878,6 +2038,16 @@ static ROOT_DATA: SyncCell<MandyRootData> = SyncCell::new(MandyRootData {
         show_app_icon: 0,
         _pad1: [0; 6],
     },
+    sms: SmsData {
+        uid: SMS_UID,
+        header: TXT_SMS_NAME,
+        contact_tex_id: 0,
+        dynamic_content_list_stub: 1,
+        has_unread: 1,
+        expanded: 1,
+        _pad: [0; 2],
+    },
+    sms_body: MandyBodyData { primary_text: TXT_SMS_TEXT, _pad: 0, primary_raw_text: core::ptr::null() },
 });
 
 static CONTACT_BLOB: SyncCell<MandyContactBlob> = SyncCell::new(MandyContactBlob::new());
@@ -1886,6 +2056,7 @@ static CHAT_BLOB: SyncCell<MandyChatBlob> = SyncCell::new(MandyChatBlob::new());
 static MSG_BLOB: SyncCell<MandyMsgBlob> = SyncCell::new(MandyMsgBlob::new());
 static BODY_BLOB: SyncCell<MandyBodyBlob> = SyncCell::new(MandyBodyBlob::new());
 static RESP_BLOB: SyncCell<MandyRespBlob> = SyncCell::new(MandyRespBlob::new());
+static SMS_BLOB: SyncCell<SmsBlob> = SyncCell::new(SmsBlob::new());
 static ROOT_BLOB: SyncCell<MandyRootBlob> = SyncCell::new(MandyRootBlob::new());
 
 static CONTACT_STATIC: SyncCell<ParStructureStaticData<4>> = SyncCell::new(ParStructureStaticData {
@@ -1981,7 +2152,23 @@ static CHAT_STATIC: SyncCell<ParStructureStaticData<9>> = SyncCell::new(ParStruc
     ],
 });
 
-static ROOT_STATIC: SyncCell<ParStructureStaticData<26>> = SyncCell::new(ParStructureStaticData {
+static SMS_STATIC: SyncCell<ParStructureStaticData<6>> = SyncCell::new(ParStructureStaticData {
+    par_struct: 0,
+    blob_ptr: 0,
+    struct_name_hash: 0x5B4A_91C4, // unique parStructure hash for SmsData
+    struct_size: core::mem::size_of::<SmsData>() as u32,
+    flags: 0x0180,
+    member_offsets: [
+        core::mem::offset_of!(SmsData, uid) as u32,
+        core::mem::offset_of!(SmsData, header) as u32,
+        core::mem::offset_of!(SmsData, contact_tex_id) as u32,
+        core::mem::offset_of!(SmsData, dynamic_content_list_stub) as u32,
+        core::mem::offset_of!(SmsData, has_unread) as u32,
+        core::mem::offset_of!(SmsData, expanded) as u32,
+    ],
+});
+
+static ROOT_STATIC: SyncCell<ParStructureStaticData<28>> = SyncCell::new(ParStructureStaticData {
     par_struct: 0,
     blob_ptr: 0,
     struct_name_hash: HASH_ROOT_MANDY,
@@ -2014,6 +2201,8 @@ static ROOT_STATIC: SyncCell<ParStructureStaticData<26>> = SyncCell::new(ParStru
         (core::mem::offset_of!(MandyRootData, story_convs) + 5 * core::mem::size_of::<MandyConvData>()) as u32,
         core::mem::offset_of!(MandyRootData, jason_lucia_contact) as u32,
         core::mem::offset_of!(MandyRootData, jason_lucia_conv) as u32,
+        core::mem::offset_of!(MandyRootData, sms) as u32,
+        core::mem::offset_of!(MandyRootData, sms_body) as u32,
     ],
 });
 
@@ -2252,6 +2441,13 @@ fn ensure_registered_ui_thread() -> bool {
             core::ptr::addr_of_mut!((*rb).m_jason_lucia_conv.structure_ptr),
             conv_ps as u64,
         );
+
+        let Some(sms_ps) = register_par_structure(b, SMS_STATIC.get(), SMS_BLOB.get() as *mut u8, rw_attr_ptr) else {
+            REGISTERING.store(false, Ordering::Release);
+            return false;
+        };
+        core::ptr::write_unaligned(core::ptr::addr_of_mut!((*rb).m_sms.structure_ptr), sms_ps as u64);
+        core::ptr::write_unaligned(core::ptr::addr_of_mut!((*rb).m_sms_body.structure_ptr), body_ps as u64);
 
         let Some(root_ps) = register_par_structure(b, ROOT_STATIC.get(), rb as *mut u8, rw_attr_ptr) else {
             REGISTERING.store(false, Ordering::Release);
@@ -2580,28 +2776,28 @@ unsafe fn populate_mandy_chatroom(b: usize, creator: usize, container: usize) {
             let reply_cstr = if near_crib { p.chat_reply_crib_cstr } else { p.chat_reply_spot_cstr };
             (
                 TXT_ESCORT_OPENING,
-                p.chat_opening_cstr.as_ptr(),
+                bbc_mods::i18n::raw(p.chat_opening_cstr),
                 TXT_ESCORT_RESP,
-                p.chat_resp_cstr.as_ptr(),
+                bbc_mods::i18n::raw(p.chat_resp_cstr),
                 TXT_ESCORT_JASON_MSG,
-                p.chat_jason_cstr.as_ptr(),
+                bbc_mods::i18n::raw(p.chat_jason_cstr),
                 TXT_ESCORT_REPLY,
-                reply_cstr.as_ptr(),
+                bbc_mods::i18n::raw(reply_cstr),
                 TXT_ESCORT_RESP_AGAIN,
-                p.chat_resp_again_cstr.as_ptr(),
+                bbc_mods::i18n::raw(p.chat_resp_again_cstr),
             )
         } else {
             (
                 TXT_MSG_OPENING,
-                RAW_MSG_OPENING.as_ptr(),
+                bbc_mods::i18n::raw(RAW_MSG_OPENING),
                 TXT_RESP_INVITE,
-                RAW_RESP_INVITE.as_ptr(),
+                bbc_mods::i18n::raw(RAW_RESP_INVITE),
                 TXT_MSG_JASON_INVITE,
-                RAW_MSG_JASON_INVITE.as_ptr(),
+                bbc_mods::i18n::raw(RAW_MSG_JASON_INVITE),
                 TXT_MSG_MANDY_REPLY,
-                RAW_MSG_MANDY_REPLY.as_ptr(),
+                bbc_mods::i18n::raw(RAW_MSG_MANDY_REPLY),
                 TXT_RESP_INVITE_AGAIN,
-                RAW_RESP_INVITE_AGAIN.as_ptr(),
+                bbc_mods::i18n::raw(RAW_RESP_INVITE_AGAIN),
             )
         };
     let mut idx = 0u32;
@@ -2715,8 +2911,38 @@ pub unsafe extern "win64" fn hook_ui_item_creator_full_refresh(
         }
     }
 
+    if path_len >= 3
+        && root_hash == HASH_ROOT_MANDY
+        && prop_hash == HASH_FIELD_SMS
+        && prop2_hash == HASH_DYNAMIC_CONTENT_LIST
+        && let Some(container) = unsafe { query_target_container(b, target_ui_obj) }
+    {
+        unsafe {
+            clear_ui_items(b, creator, container);
+            insert_native_ui_item(b, creator, container, HASH_FIELD_SMS_BODY, HASH_TPL_BODYTEXT_CS, 0);
+        }
+        return 2;
+    }
+
     if IN_REFRESH_HOOK.with(|c| c.get()) {
         return call_orig();
+    }
+
+    // The phone HUD: the game draws its own calls and texts first, ours goes last.
+    if root_hash == HASH_PHONE_HUD && prop_hash == HASH_NOTIFICATION_LIST && path_len == 2 {
+        let ret = call_orig();
+        // Registers the data early, so that the first message finds it.
+        if ensure_registered_ui_thread()
+            && SMS_UNTIL_MS.load(Ordering::Acquire) != 0
+            && let Some(container) = unsafe { query_target_container(b, target_ui_obj) }
+        {
+            let count = unsafe { rd::<u32>(container + 0x16C) }.unwrap_or(0);
+            IN_REFRESH_HOOK.with(|c| c.set(true));
+            unsafe { insert_native_ui_item(b, creator, container, HASH_FIELD_SMS, HASH_TPL_MESSAGE, count) };
+            IN_REFRESH_HOOK.with(|c| c.set(false));
+            tracing::info!("intimacy/phone: text message on screen (after {count} of the game's)");
+        }
+        return ret;
     }
 
     let exposed = should_expose_mandy() || should_expose_jason_lucia() || should_expose_lucia_contacts();
@@ -3438,7 +3664,7 @@ pub fn tick() {
                 unsafe {
                     let root = &mut *ROOT_DATA.get();
                     root.bodies[2].primary_text = TXT_ESCORT_REPLY;
-                    root.bodies[2].primary_raw_text = reply_cstr.as_ptr();
+                    root.bodies[2].primary_raw_text = bbc_mods::i18n::raw(reply_cstr);
                 }
                 play_text_alert_sound();
                 sync_chat_header_props(false, true);
@@ -3462,10 +3688,10 @@ pub fn tick() {
                 unsafe {
                     let root = &mut *ROOT_DATA.get();
                     root.conv.body_label = TXT_PREVIEW_INVITED;
-                    root.conv.body_raw_text = RAW_PREVIEW_INVITED.as_ptr();
+                    root.conv.body_raw_text = bbc_mods::i18n::raw(RAW_PREVIEW_INVITED);
                     root.conv.has_unread = u8::from(!MANDY_CHAT_OPEN.load(Ordering::Acquire));
                     root.bodies[2].primary_text = TXT_MSG_MANDY_REPLY;
-                    root.bodies[2].primary_raw_text = RAW_MSG_MANDY_REPLY.as_ptr();
+                    root.bodies[2].primary_raw_text = bbc_mods::i18n::raw(RAW_MSG_MANDY_REPLY);
                 }
                 play_text_alert_sound();
                 sync_chat_header_props(false, true);
@@ -3484,6 +3710,8 @@ pub fn tick() {
             }
         }
     }
+
+    tick_text_message(now);
 
     // 5. Flush any deferred chatroom refresh from main thread (`tid != ui_owner_tid`), so
     //    `NotifyPropertyChanged` safely enqueues onto the UI thread's next pump without re-entrancy.

@@ -22,6 +22,7 @@
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
+use crate::guide::{self, Guide};
 use crate::math::Vec3;
 use crate::rva::{
     ActiveProtagonist, DEFAULT_NAVMESH_FINAL_HEADING, GroupId16, JASON_MODEL_KEY, LUCIA_MODEL_KEY, MANDY_MODEL_KEY,
@@ -44,7 +45,7 @@ use crate::rva::{
 };
 use crate::undress::{FemaleNudeProfile, MaleNudeProfile};
 
-/// Describes any companion summoned through VISF (Mandy, Story Males, Fappages strippers, or Pester dates).
+/// Describes any companion summoned through Intimacy (Mandy, Story Males, Fappages strippers, or Pester dates).
 #[derive(Clone, Copy, Debug)]
 pub struct CompanionSpec {
     pub display_name: &'static str,
@@ -59,7 +60,7 @@ pub struct CompanionSpec {
     /// OR earned by Lucia when `is_paying_client == true`.
     pub rate_usd: u32,
     /// When `true`, this companion is a paying incall client booked via Lucia's reversed Fappages listing:
-    /// completing a Pole Show, Private Couch Lap Dance, or Full VIP VISF session CREDITS real cash to Lucia,
+    /// completing a Pole Show, Private Couch Lap Dance, or Full VIP Intimacy session CREDITS real cash to Lucia,
     /// and `"Send Home"` NEVER deducts cash from Lucia.
     pub is_paying_client: bool,
     /// Optional preferred incall request type when `is_paying_client == true`.
@@ -67,6 +68,8 @@ pub struct CompanionSpec {
     pub nude_profile: FemaleNudeProfile,
     /// When `Some`, this companion is a male (`mr1`) ped and uses `MaleNudeProfile` instead of `nude_profile`.
     pub male_nude_profile: Option<MaleNudeProfile>,
+    /// Her photo next to a text message; `0` = the picture Mandy has in the phone.
+    pub photo_tex_id: u64,
 }
 
 impl CompanionSpec {
@@ -91,6 +94,7 @@ impl CompanionSpec {
             client_request_kind: None,
             nude_profile: FemaleNudeProfile::mandy(),
             male_nude_profile: None,
+            photo_tex_id: 0,
         }
     }
 }
@@ -120,6 +124,9 @@ const PICKUP_ENGAGE_DIST_M: f32 = 28.0;
 /// Distance from Mandy's Key Lento house within which Mode A streams and spawns `cs_mandy` so
 /// collision/population streaming around her house is guaranteed loaded first.
 pub const PICKUP_SPAWN_RADIUS_M: f32 = 120.0;
+
+/// The line at the bottom is sent again this often, so that it never runs out on a long way.
+const WAY_LINE_REFRESH_MS: u64 = 45_000;
 
 /// Maximum time Jason has to arrive for a Mode A pickup before it expires cleanly (ms).
 const PICKUP_TIMEOUT_MS: u64 = 20 * 60 * 1000;
@@ -791,7 +798,7 @@ struct BootycallState {
     /// Paying incall client payout guards (base rate paid once; optional $250 VIP upsell paid once).
     client_paid_base: bool,
     client_paid_upsell: bool,
-    /// Set when an apartment lap dance upgrades directly into a VISF VIP Happy Ending so the
+    /// Set when an apartment lap dance upgrades directly into a Intimacy VIP Happy Ending so the
     /// scene completion credits `rate_usd + 250` (if base unpaid) or `+250` (if base already paid).
     client_upsell_scene_pending: bool,
     /// Queued real Green Wallet credits (`CInventory::AddItemAutoResolve`) from paying incall clients.
@@ -822,6 +829,12 @@ struct BootycallState {
     /// Original `CRelationshipGroup` hash of each recruited companion `(ped, handle, orig_rel_hash)`
     /// so dismissal and "Dismiss All Followers" cleanly restore ambient relationship & flags.
     recruited_history: Vec<(usize, u32, u32)>,
+    /// What to show on the way to her (see `guide.rs`).
+    guide: Guide,
+    /// The player asked to put her place on the map.
+    pending_mark: bool,
+    /// When the line at the bottom was last sent; `0` = it is not on screen.
+    way_line_ms: u64,
 }
 
 impl BootycallState {
@@ -857,6 +870,9 @@ impl BootycallState {
             flee_sample_dist: 0.0,
             last_flee_recover_ms: 0,
             recruited_history: Vec::new(),
+            guide: Guide::OFF,
+            pending_mark: false,
+            way_line_ms: 0,
         }
     }
 }
@@ -898,6 +914,7 @@ static SAFEHOUSE_INTERACTIONS: AtomicBool = AtomicBool::new(true);
 static PARTNER_PROMPTS: AtomicBool = AtomicBool::new(true);
 static CRIB_PROMPTS_VISIBLE: AtomicBool = AtomicBool::new(false);
 static DISMISS_PROMPT_VISIBLE: AtomicBool = AtomicBool::new(false);
+static MARKER_PROMPT_VISIBLE: AtomicBool = AtomicBool::new(false);
 static FURNITURE_PROMPT_VISIBLE: AtomicBool = AtomicBool::new(false);
 /// "Kiss <Name>" is on the primary button (only next to "Send <Name> Home", for a hangout companion).
 static KISS_PROMPT_VISIBLE: AtomicBool = AtomicBool::new(false);
@@ -1068,6 +1085,16 @@ pub fn crib_prompts_visible() -> bool {
         || DISMISS_PROMPT_VISIBLE.load(Ordering::Acquire)
 }
 
+/// Frame tick: the player pressed "Set Marker".
+pub fn poll_marker_prompt() {
+    if MARKER_PROMPT_VISIBLE.load(Ordering::Acquire) && crate::prompt::poll_marker_triggered() {
+        if let Ok(mut st) = STATE.lock() {
+            st.pending_mark = true;
+            HAS_SCRIPT_WORK.store(true, Ordering::Release);
+        }
+    }
+}
+
 #[inline]
 pub fn furniture_prompt_visible() -> bool {
     current_actions_allowed() && FURNITURE_PROMPT_VISIBLE.load(Ordering::Acquire)
@@ -1097,13 +1124,13 @@ pub fn active_paying_client() -> Option<(usize, &'static str, u32, crate::fappag
     Some((ped, st.active_spec.display_name, st.active_spec.rate_usd, req, st.client_paid_base))
 }
 
-/// Pure helper computing how much a paying incall client owes on completion of a VISF scene:
+/// Pure helper computing how much a paying incall client owes on completion of a Intimacy scene:
 /// - `upsell_from_lap == true` & `!paid_base`: base `rate_usd + 250` (marks both base & upsell paid)
 /// - `upsell_from_lap == true` & `paid_base && !paid_upsell`: `250` (marks upsell paid)
 /// - `upsell_from_lap == false` & `!paid_base`: base `rate_usd` (marks base paid)
 /// - `upsell_from_lap == false` & `paid_base && !paid_upsell`: `250` (marks upsell paid)
 /// - Already paid both -> `(0, false, false)` (zero double-payouts).
-pub(crate) fn compute_paying_client_visf_payout(
+pub(crate) fn compute_paying_client_intimacy_payout(
     rate_usd: u32,
     paid_base: bool,
     paid_upsell: bool,
@@ -1164,7 +1191,7 @@ pub fn credit_paying_client_cash(
     true
 }
 
-/// Marks the upcoming VISF scene as a VIP Happy Ending upsell directly from an apartment lap dance.
+/// Marks the upcoming Intimacy scene as a VIP Happy Ending upsell directly from an apartment lap dance.
 pub fn mark_apt_lap_upsell_scene_pending() {
     if let Ok(mut st) = STATE.lock() {
         if st.active_spec.is_paying_client {
@@ -1205,7 +1232,7 @@ pub fn live_partner_protag_ped() -> Option<usize> {
     (ped != 0 && is_ped_live(ped) && !is_ped_dead_or_dying(ped)).then_some(ped)
 }
 
-/// Returns the active VISF scene partner ped — prioritizing any active WhatUp!/Pester/Fappages/Flirt
+/// Returns the active Intimacy scene partner ped — prioritizing any active WhatUp!/Pester/Fappages/Flirt
 /// companion first, then any nearby live partner protagonist (`Lucia` / `Jason`).
 pub fn active_scene_partner_ped() -> Option<usize> {
     active_companion_ped().or_else(live_partner_protag_ped)
@@ -1243,7 +1270,7 @@ pub fn request_start_companion(spec: CompanionSpec) {
 }
 
 /// Adopts an ALREADY-LIVE world female ped (e.g. a woman Jason successfully flirted with inside a
-/// Vice City club or on the street) straight into VISF's native companion follow / car-ride /
+/// Vice City club or on the street) straight into Intimacy's native companion follow / car-ride /
 /// 15-safehouse / intimacy pipeline without respawning her.
 pub fn request_adopt_live_companion(ped: usize, display_name: &'static str, is_club: bool) {
     if ped == 0 {
@@ -1286,7 +1313,7 @@ pub fn on_scene_stopped(completed_normally: bool) {
         let upsell_pending = st.client_upsell_scene_pending;
         st.client_upsell_scene_pending = false;
         if completed_normally && st.active_spec.is_paying_client {
-            let (amt, mark_base, mark_upsell) = compute_paying_client_visf_payout(
+            let (amt, mark_base, mark_upsell) = compute_paying_client_intimacy_payout(
                 st.active_spec.rate_usd,
                 st.client_paid_base,
                 st.client_paid_upsell,
@@ -1312,7 +1339,7 @@ pub fn on_scene_stopped(completed_normally: bool) {
                     is_tip: false,
                 });
                 tracing::info!(
-                    "intimacy/bootycall: paying client '{}' completed VISF scene -> crediting +${amt} (title='{title}', paid_base={}, paid_upsell={})",
+                    "intimacy/bootycall: paying client '{}' completed Intimacy scene -> crediting +${amt} (title='{title}', paid_base={}, paid_upsell={})",
                     st.active_spec.display_name,
                     st.client_paid_base,
                     st.client_paid_upsell
@@ -1420,7 +1447,7 @@ pub fn tick_frame(
     }
 
     // 1b-incall. Consume native 3-choice Apartment Standing modal for Lucia's paying incall clients
-    // (Private Twerk & Strip Show vs Full VIP VISF Session — works in ANY apartment/house with or without a pole!).
+    // (Private Twerk & Strip Show vs Full VIP Intimacy Session — works in ANY apartment/house with or without a pole!).
     if let Some(choice) = crate::native_ui::take_incall_standing_choice() {
         let client_info = STATE.lock().ok().and_then(|st| {
             if !st.active_spec.is_paying_client {
@@ -1836,7 +1863,73 @@ unsafe fn leave_player_group_locked(
     }
 }
 
+/// Takes everything `guide_step_locked` shows off the screen. `world_ok`: the game's HUD may be called.
+fn guide_end(st: &mut BootycallState, world_ok: bool) {
+    st.guide = Guide::OFF;
+    st.pending_mark = false;
+    MARKER_PROMPT_VISIBLE.store(false, Ordering::Release);
+    crate::prompt::set_marker_prompt(false);
+    if st.way_line_ms != 0 {
+        st.way_line_ms = 0;
+        if world_ok {
+            crate::rva::clear_native_objective_text();
+        }
+    }
+}
+
+/// Shows what is due on the way to her: the text with her place, the offer to mark it, the line, the tip.
+unsafe fn guide_step_locked(st: &mut BootycallState, player: usize, now_ms: u64) {
+    if !st.guide.is_on() {
+        return;
+    }
+    let spec = st.active_spec;
+    let blip = match st.phase {
+        Phase::ApproachingPickup { blip_id, .. }
+        | Phase::StreamingModel { blip_id, .. }
+        | Phase::PickupWait { blip_id, .. } => blip_id,
+        _ => return guide_end(st, true),
+    };
+    let phone_open = crate::rva::is_cellphone_active();
+    let due = st.guide.step(guide::Now {
+        ms: now_ms,
+        phone_open,
+        in_car: ped_current_vehicle(player).is_some(),
+        marked: blip != 0,
+    });
+    if due.text {
+        let place = guide::in_own_words(spec.pickup_area_name);
+        let photo = if spec.photo_tex_id != 0 { spec.photo_tex_id } else { crate::phone::mandy_avatar_tex_id() };
+        crate::phone::show_text_message(
+            spec.display_name,
+            &format!("Here's my location: I'm outside {place}. Come get me ;)"),
+            photo,
+            guide::TEXT_SECS,
+        );
+        tracing::info!("intimacy/bootycall: '{}' texted her place", spec.display_name);
+    }
+    let offer = due.offer_mark && !crate::native_ui::is_modal_open() && !crate::is_scene_active();
+    // A busy prompt manager is asked again on the next tick.
+    if crate::prompt::set_marker_prompt(offer) {
+        MARKER_PROMPT_VISIBLE.store(offer, Ordering::Release);
+    }
+    if due.line && (st.way_line_ms == 0 || now_ms.saturating_sub(st.way_line_ms) >= WAY_LINE_REFRESH_MS) {
+        let line = format!("Pick up ~COLOR_MISSION_SIDE~{}~s~ outside {}.", spec.display_name, spec.pickup_area_name);
+        if crate::rva::set_native_objective_text(&line, 2 * WAY_LINE_REFRESH_MS as u32) {
+            st.way_line_ms = now_ms;
+        }
+    }
+    if due.tip {
+        unsafe { crate::rva::post_tip_locked(&waiting_text(&spec), guide::TIP_SECS) };
+    }
+}
+
+fn waiting_text(spec: &CompanionSpec) -> String {
+    let pron = if spec.is_male() { "him" } else { "her" };
+    format!("{} is waiting outside {} — go pick {pron} up.", spec.display_name, spec.pickup_area_name)
+}
+
 unsafe fn cleanup_all_locked(st: &mut BootycallState, destroy_ped: bool, reason: &str) {
+    guide_end(st, true);
     let model_key = st.active_spec.model_key;
     let effective_destroy = destroy_ped && !st.adopted_world_ped;
     crate::undress::set_protected_companion_ped(0);
@@ -1973,6 +2066,7 @@ unsafe fn cleanup_all_locked(st: &mut BootycallState, destroy_ped: bool, reason:
 /// native blip, task, or ped-destroy calls on a half-torn-down world (while still unlinking any
 /// active `CModelRequest` from `CStreaming` before dropping the pinned `Box`).
 unsafe fn reset_state_for_world_teardown_locked(st: &mut BootycallState, reason: &str) {
+    guide_end(st, false);
     crate::undress::set_protected_companion_ped(0);
     let prev_ped = ACTIVE_MANDY_PED.swap(0, Ordering::AcqRel);
     if prev_ped != 0 {
@@ -2028,6 +2122,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
     let immediate = st.pending_start
         || st.pending_adopt.is_some()
         || st.pending_dismiss
+        || st.pending_mark
         || st.pending_abort
         || st.pending_enter_scene
         || st.pending_exit_scene
@@ -2175,7 +2270,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     return;
                 }
                 // Never kick story protagonists (Jason/Lucia) out of story mission groups unless
-                // VISF explicitly recruited them.
+                // Intimacy explicitly recruited them.
                 if hist_rel.is_none() && (is_jason_ped(ped) || is_lucia_ped(ped)) {
                     return;
                 }
@@ -2259,6 +2354,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             client_request_kind: None,
             nude_profile: profile,
             male_nude_profile: None,
+            photo_tex_id: 0,
         };
         st.owner_protagonist = protag;
         st.active_spec = spec;
@@ -2435,8 +2531,12 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             if should_defer_pickup_spawn_for(mode, ppos, next_spec.pickup_pos)
                 || (next_spec.is_paying_client && mode == SpawnMode::PickupAtMandyHouse)
             {
-                let blip_id = unsafe {
-                    create_companion_pickup_blip_locked(next_spec.pickup_pos, next_spec.display_name)
+                // A date's place is marked by the player, from her text.
+                let blip_id = if next_spec.is_paying_client {
+                    unsafe { create_companion_pickup_blip_locked(next_spec.pickup_pos, next_spec.display_name) }
+                } else {
+                    st.guide = Guide::start(now_ms);
+                    0
                 };
                 let toast_msg = if next_spec.is_paying_client {
                     let req = next_spec
@@ -2447,13 +2547,10 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         next_spec.display_name, req, next_spec.rate_usd
                     )
                 } else {
-                    let pron = if next_spec.is_male() { "him" } else { "her" };
-                    format!(
-                        "{} is waiting outside {} — go pick {pron} up.",
-                        next_spec.display_name, next_spec.pickup_area_name
-                    )
+                    waiting_text(&next_spec)
                 };
-                crate::undress::request_toast(&next_spec.display_name.to_uppercase(), &toast_msg, 5.0);
+                let secs = if next_spec.is_paying_client { 5.0 } else { guide::ANNOUNCE_SECS };
+                crate::undress::request_toast(&next_spec.display_name.to_uppercase(), &toast_msg, secs);
                 st.phase = Phase::ApproachingPickup {
                     blip_id,
                     started_ms: now_ms,
@@ -2473,6 +2570,14 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         pos
                     }
                 };
+                if mode == SpawnMode::PickupAtMandyHouse {
+                    st.guide = Guide::start(now_ms);
+                    crate::undress::request_toast(
+                        &next_spec.display_name.to_uppercase(),
+                        &waiting_text(&next_spec),
+                        guide::ANNOUNCE_SECS,
+                    );
+                }
                 st.model_req = Some(PinnedPedModelReq::new_boxed());
                 st.phase = Phase::StreamingModel {
                     mode,
@@ -2694,6 +2799,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
     // 4. Process user's "Send Mandy Home" dismissal request.
     if st.pending_dismiss {
         st.pending_dismiss = false;
+        guide_end(&mut st, true);
         crate::prompt::hide_all();
         CRIB_PROMPTS_VISIBLE.store(false, Ordering::Release);
         match st.phase {
@@ -2726,6 +2832,16 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         }
         return;
     }
+
+    // 4b. The player marks the place she texted.
+    if std::mem::take(&mut st.pending_mark) {
+        if let Phase::ApproachingPickup { blip_id: 0, started_ms } = st.phase {
+            let blip_id = unsafe { create_companion_pickup_blip_locked(spec.pickup_pos, spec.display_name) };
+            st.phase = Phase::ApproachingPickup { blip_id, started_ms };
+            tracing::info!("intimacy/bootycall: marked where '{}' waits (blip_id={blip_id})", spec.display_name);
+        }
+    }
+    unsafe { guide_step_locked(&mut st, player, now_ms) };
 
     // 5. Advance current state machine phase.
     match st.phase {
@@ -2960,17 +3076,6 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
 
             match mode {
                 SpawnMode::PickupAtMandyHouse => {
-                    if existing_blip_id == 0 {
-                        let obj_pron = if spec.is_male() { "him" } else { "her" };
-                        crate::undress::request_toast(
-                            &spec.display_name.to_uppercase(),
-                            &format!(
-                                "{} is waiting outside {} — go pick {obj_pron} up.",
-                                spec.display_name, spec.pickup_area_name
-                            ),
-                            5.0,
-                        );
-                    }
                     st.phase = Phase::PickupWait {
                         mandy,
                         mandy_handle,
@@ -3039,6 +3144,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 last_blip_ms = now_ms;
             }
             if dist <= PICKUP_ENGAGE_DIST_M {
+                guide_end(&mut st, true);
                 unsafe {
                     clear_native_blip_route_locked();
                     set_native_gps_blip_locked(0);
@@ -3695,12 +3801,12 @@ fn start_dismissal_locked(
     let toast_body = if spec.is_paying_client {
         if st.client_paid_base {
             format!(
-                "{} headed out happy — open Fappages anytime to take another client.",
+                "{} headed out happy — open Slut Hub anytime to take another client.",
                 spec.display_name
             )
         } else {
             format!(
-                "{} headed home. Open Fappages anytime to take another client.",
+                "{} headed home. Open Slut Hub anytime to take another client.",
                 spec.display_name
             )
         }
@@ -3991,7 +4097,7 @@ mod tests {
     }
 
     #[test]
-    fn paying_client_visf_payout_and_upsell_never_double_pay() {
+    fn paying_client_intimacy_payout_and_upsell_never_double_pay() {
         // Locked door side check rejects the Crosstown Apartment exterior/alcove trap (-480.80, 1222.97)
         // and accepts the open inside foyer (-479.40, 1227.70) when Lucia is inside (-471, 1240).
         let lucia = Vec3::new(-471.0, 1240.3, 8.0);
@@ -4003,17 +4109,17 @@ mod tests {
             is_on_player_side_of_door(CROSSTOWN_APT_FRONT_DOOR, CROSSTOWN_APT_FOYER_INSIDE, lucia),
             "open apartment foyer must be accepted"
         );
-        // Direct VISF session (base unpaid) -> pays base rate once
-        assert_eq!(compute_paying_client_visf_payout(400, false, false, false), (400, true, false));
-        // Second VISF session after base already paid (e.g., after Pole Show or Lap Dance) -> pays $250 upsell once
-        assert_eq!(compute_paying_client_visf_payout(400, true, false, false), (250, false, true));
+        // Direct Intimacy session (base unpaid) -> pays base rate once
+        assert_eq!(compute_paying_client_intimacy_payout(400, false, false, false), (400, true, false));
+        // Second Intimacy session after base already paid (e.g., after Pole Show or Lap Dance) -> pays $250 upsell once
+        assert_eq!(compute_paying_client_intimacy_payout(400, true, false, false), (250, false, true));
         // Mid-lap-dance upsell before base paid -> pays base + $250 and marks both paid
-        assert_eq!(compute_paying_client_visf_payout(350, false, false, true), (600, true, true));
+        assert_eq!(compute_paying_client_intimacy_payout(350, false, false, true), (600, true, true));
         // Mid-lap-dance upsell after base already paid -> pays $250 upsell only
-        assert_eq!(compute_paying_client_visf_payout(350, true, false, true), (250, false, true));
+        assert_eq!(compute_paying_client_intimacy_payout(350, true, false, true), (250, false, true));
         // Already paid both base and upsell -> zero double-payout
-        assert_eq!(compute_paying_client_visf_payout(400, true, true, false), (0, false, false));
-        assert_eq!(compute_paying_client_visf_payout(400, true, true, true), (0, false, false));
+        assert_eq!(compute_paying_client_intimacy_payout(400, true, true, false), (0, false, false));
+        assert_eq!(compute_paying_client_intimacy_payout(400, true, true, true), (0, false, false));
 
         // All Lucia incall client ads (Rows 1..9) produce `is_paying_client = true` specs with VIP scaling,
         // while Row 0 (Lucia's own listing hero card) is NOT a paying client.

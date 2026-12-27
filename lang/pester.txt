@@ -1,0 +1,1126 @@
+# Pester dating app. "= text" stays the same in every language.
+
+# ---------------------------------------------------------------- jobs and places on the cards
+= Venus Fitness
+= Zenith Gym
+= Dynamix Fitness
+= Ajax Gym
+= Rico Huxley
+= Doigt d'Or (VYB)
+= Jack of Hearts VIP
+= NINE1NINE VIP
+= Real Dimez
+
+> Ajax Gym (Vice Beach)
+ru Ajax Gym (Вайс-Бич)
+es Ajax Gym (Vice Beach)
+
+> Vice Beach
+ru Вайс-Бич
+es Vice Beach
+
+> Vice Marina
+ru марина Вайс-Сити
+es marina de Vice
+
+> Downtown
+ru центр города
+es centro
+
+> Rico Huxley Penthouse
+ru пентхаус Rico Huxley
+es ático del Rico Huxley
+
+> Rico Huxley Pool
+ru бассейн Rico Huxley
+es piscina del Rico Huxley
+
+> Rico Huxley Marina
+ru марина Rico Huxley
+es marina del Rico Huxley
+
+> Rico Huxley Rooftop
+ru крыша Rico Huxley
+es azotea del Rico Huxley
+
+> Fitness Coach
+ru Фитнес-тренер
+es Entrenadora de fitness
+
+> Pilates & Glute Coach
+ru Тренер по пилатесу и ягодицам
+es Entrenadora de pilates y glúteos
+
+> Swimwear Model
+ru Модель купальников
+es Modelo de bikinis
+
+> Poolside Promoter
+ru Промоутер вечеринок у бассейна
+es Promotora de fiestas en la piscina
+
+> Yacht Hostess
+ru Хостес на яхте
+es Azafata de yate
+
+> Yoga & Wellness
+ru Йога и велнес
+es Yoga y bienestar
+
+> Spin Instructor
+ru Инструктор по сайклу
+es Instructora de spinning
+
+> Cross-Training
+ru Кросс-тренинг
+es Cross-training
+
+> Dance Cardio
+ru Танцевальное кардио
+es Cardio dance
+
+> Strength Coach
+ru Тренер по силовым
+es Entrenadora de fuerza
+
+> HIIT Trainer
+ru Тренер по HIIT
+es Entrenadora de HIIT
+
+> Athletic Model
+ru Фитнес-модель
+es Modelo fitness
+
+> Leg-Day Regular
+ru Фанатка дня ног
+es Fan del día de pierna
+
+> Zumba & Sculpt
+ru Зумба и скульптор тела
+es Zumba y tonificación
+
+> Beach Yoga
+ru Йога на пляже
+es Yoga en la playa
+
+> Bootcamp Coach
+ru Тренер буткемпа
+es Entrenadora de bootcamp
+
+> Streetwear & Fitness
+ru Стритвир и фитнес
+es Moda urbana y fitness
+
+> Powerlifting
+ru Пауэрлифтинг
+es Powerlifting
+
+> Physio & Pilates
+ru Физиотерапия и пилатес
+es Fisioterapia y pilates
+
+> VIP Coordinator  |  Rico Huxley Hotel
+ru VIP-координатор  |  отель Rico Huxley
+es Coordinadora VIP  |  hotel Rico Huxley
+
+> VIP Hostess
+ru VIP-хостес
+es Azafata VIP
+
+> Poolside Model
+ru Модель у бассейна
+es Modelo de piscina
+
+> Cabana Bartender
+ru Бармен в баре у бассейна
+es Camarera del bar de la piscina
+
+> Rooftop Promoter
+ru Промоутер вечеринок на крыше
+es Promotora de fiestas en la azotea
+
+> Dayclub DJ
+ru Диджей дневных вечеринок
+es DJ de fiestas de día
+
+> Yacht Crew
+ru Команда яхты
+es Tripulante de yate
+
+> VIP Bottle Host
+ru VIP-хостес с шампанским
+es Azafata de botellas VIP
+
+> Swimwear Stylist
+ru Стилист купальников
+es Estilista de bikinis
+
+> Poolside Hostess
+ru Хостес у бассейна
+es Azafata de piscina
+
+> Charter Hostess
+ru Хостес на чартере
+es Azafata de chárter
+
+> Luxury Concierge
+ru Консьерж класса люкс
+es Conserje de lujo
+
+> Influencer
+ru Инфлюенсер
+es Influencer
+
+> Event Producer
+ru Организатор вечеринок
+es Organizadora de eventos
+
+> VIP Host
+ru VIP-хост
+es Anfitriona VIP
+
+> Bottle Service
+ru Обслуживание VIP-столов
+es Servicio de botellas
+
+> VIP Concierge
+ru VIP-консьерж
+es Conserje VIP
+
+> VIP Dancer
+ru VIP-танцовщица
+es Bailarina VIP
+
+> VIP Entertainer
+ru VIP-артистка
+es Animadora VIP
+
+> Late-Night Host
+ru Ночная хостес
+es Anfitriona de madrugada
+
+> Nightlife Stylist
+ru Стилист ночной жизни
+es Estilista nocturna
+
+> Club Promoter
+ru Клубный промоутер
+es Relaciones públicas
+
+> VIP Party Girl
+ru VIP-тусовщица
+es Chica de fiesta VIP
+
+> Go-Go Dancer
+ru Танцовщица гоу-гоу
+es Gogó
+
+> VIP Bottle Girl
+ru Девушка с VIP-бутылками
+es Chica de las botellas VIP
+
+> Lounge Hostess
+ru Хостес лаунжа
+es Azafata del lounge
+
+> Surf Instructor
+ru Инструктор по сёрфингу
+es Instructor de surf
+
+> Personal Trainer  |  Zenith Gym
+ru Персональный тренер  |  Zenith Gym
+es Entrenadora personal  |  Zenith Gym
+
+> Personal Trainer  |  Ajax Gym
+ru Персональный тренер  |  Ajax Gym
+es Entrenador personal  |  Ajax Gym
+
+> Lifeguard
+ru Спасатель
+es Socorrista
+
+> Boxing Coach
+ru Тренер по боксу
+es Entrenador de boxeo
+
+> Music Producer
+ru Музыкальный продюсер
+es Productor musical
+
+> Yacht Captain
+ru Капитан яхты
+es Capitán de yate
+
+> Jet Ski Guide
+ru Гид на гидроциклах
+es Guía de motos de agua
+
+> Bartender  |  Crosstown
+ru Бармен  |  Кросстаун
+es Barman  |  Crosstown
+
+> Model & Photographer
+ru Модель и фотограф
+es Modelo y fotógrafo
+
+> Architect
+ru Архитектор
+es Arquitecto
+
+> Pro Wakeboarder
+ru Профи-вейкбордист
+es Wakeboarder profesional
+
+# ---------------------------------------------------------------- women
+
+# Valeria
+> Never skip leg day. Looking for a strong Vice City guy who can spot my squats and keep up with my cardio after dark.
+ru День ног не пропускаю. Ищу крепкого парня: страховать на приседе и пережить ночное кардио.
+es Nunca me salto pierna. Busco chico fuerte que me asista y aguante mi cardio nocturno.
+> Hey handsome ;) Saw we matched on Pester! Just finished legs at Ajax Gym — wanna come scoop me or should I head to your place?
+ru Привет, красавчик ;) Мы совпали в Pester! Только добила ноги в Ajax Gym. Заберёшь меня или мне к тебе?
+es Hola, guapo ;) ¡Hicimos match en Pester! Acabo de terminar pierna en Ajax Gym. ¿Me recoges o voy yo a tu casa?
+> Say less papi ;) Heading straight over to your crib right now!
+ru Ни слова больше, папи ;) Уже лечу к тебе!
+es No digas más, papi ;) ¡Voy directa a tu casa!
+> Bet ;) I'm right outside Ajax Gym on Vice Beach — come pick me up!
+ru Замётано ;) Стою у Ajax Gym в Вайс-Бич, забирай меня!
+es Hecho ;) Estoy en la puerta de Ajax Gym, en Vice Beach. ¡Ven a por mí!
+
+# Imani
+> Glasses stay on, stress stays off. Swipe right if you know how to drive fast and treat a curvy baddie right.
+ru Очки не снимаю, стресс снимаю. Вправо, если быстро ездишь и ценишь формы.
+es Las gafas se quedan, el estrés se va. A la derecha si conduces rápido y te gustan las curvas.
+> Heyyy ;) Imani from Pester! Wrapping up at Venus Fitness — you trying to link up tonight?
+ru Приве-ет ;) Это Имани из Pester! Заканчиваю в Venus Fitness. Увидимся сегодня?
+es Holaaa ;) ¡Soy Imani, de Pester! Ya acabo en Venus Fitness. ¿Quedamos esta noche?
+> Ooh say no more. Pulling up to your place in a sec ;)
+ru О-о, больше ни слова. Скоро буду у тебя ;)
+es Uh, no digas más. En nada estoy en tu casa ;)
+> Come grab me outside Venus Fitness in Ocean Beach — I'm ready!
+ru Забирай меня у Venus Fitness в Оушен-Бич, я готова!
+es Recógeme en la puerta de Venus Fitness, en Ocean Beach. ¡Estoy lista!
+
+# Kira
+> Tie-dye sets, iced matcha, and zero small talk. Let's skip the awkward coffee date and go straight to the fun part.
+ru Тай-дай, матча и ноль пустой болтовни. Пропустим неловкий кофе и сразу к интересному.
+es Tie-dye, matcha y cero charla. Saltemos el café incómodo y vamos a lo divertido.
+> Hi cutie ;) Kira from Pester! Just got off the floor at Zenith Gym — free right now?
+ru Привет, милашка ;) Кира из Pester! Только закончила смену в Zenith Gym. Свободен сейчас?
+es Hola, bombón ;) ¡Kira, de Pester! Acabo de salir de la sala en Zenith Gym. ¿Estás libre?
+> Yay! Heading right over to your place now ;)
+ru Ура! Уже еду к тебе ;)
+es ¡Bien! Voy para tu casa ahora mismo ;)
+> Pull up outside Zenith Gym Downtown — I'll hop right in!
+ru Подъезжай к Zenith Gym в центре, я сразу запрыгну!
+es Para delante de Zenith Gym, en el centro, ¡y me subo de un salto!
+
+# Chloe
+> Sun, saltwater, and terrible decisions in Vice City. Swipe right if you've got AC at your place and strong hands.
+ru Солнце, море и ужасные решения. Вправо, если есть кондиционер и крепкие руки.
+es Sol, mar y pésimas decisiones. A la derecha si tienes aire acondicionado y manos fuertes.
+> Hey handsome ;) Chloe from Pester! Still down at Ocean Beach in my bikini — wanna hang out?
+ru Привет, красавчик ;) Хлоя из Pester! Всё ещё в Оушен-Бич в бикини. Потусим?
+es Hola, guapo ;) ¡Chloe, de Pester! Sigo en Ocean Beach en bikini. ¿Quedamos?
+> Mmm yes please! On my way over to your crib right now ;)
+ru М-м-м, да, пожалуйста! Уже еду к тебе ;)
+es Mmm, ¡sí, por favor! Ya voy para tu casa ;)
+> Come scoop me by Sixth & Harper on Ocean Beach — see you in a min!
+ru Забери меня на углу Шестой и Харпер, Оушен-Бич. До скорого!
+es Recógeme en la Sexta con Harper, en Ocean Beach. ¡Nos vemos en un minuto!
+
+# Brianna
+> Gold body chains and sunset vibes. Thick in all the right places and definitely not looking for a pen pal.
+ru Золото на теле, закат в душе. Формы где надо, и друга по переписке я не ищу.
+es Cadenas doradas y atardeceres. Curvas donde tocan y no busco un amigo por carta.
+> What's good handsome ;) Brianna from Pester. Just left the pool party — wanna link up?
+ru Как дела, красавчик ;) Брианна из Pester. Только ушла с вечеринки у бассейна. Увидимся?
+es ¿Qué tal, guapo? ;) Brianna, de Pester. Acabo de salir de la fiesta de la piscina. ¿Quedamos?
+> On my way to your place right now baby. Leave the door open ;)
+ru Уже еду к тебе, малыш. Дверь не запирай ;)
+es Ya voy a tu casa, cariño. Deja la puerta abierta ;)
+> Meet me by Ocean Beach Sixth & Harper — I'm right out front!
+ru Встречай в Оушен-Бич, угол Шестой и Харпер. Я уже тут!
+es Te espero en Ocean Beach, la Sexta con Harper. ¡Ya estoy aquí!
+
+# Camila
+> Off the boat early and looking for trouble. Curves, ink, and zero filter — message me if you can handle it.
+ru Сошла с яхты и ищу приключений. Формы, тату, никаких тормозов. Пиши, если справишься.
+es Bajo del barco buscando líos. Curvas, tinta y cero filtros. Escríbeme si puedes conmigo.
+> Hola guapo ;) Camila from Pester! Ready to show me a good time tonight?
+ru Ола, красавчик ;) Камила из Pester! Готов сегодня меня развлечь?
+es Hola, guapo ;) ¡Camila, de Pester! ¿Listo para hacérmelo pasar bien esta noche?
+> Si papi ;) Heading straight to your place right now!
+ru Си, папи ;) Уже мчусь к тебе!
+es Sí, papi ;) ¡Voy directa a tu casa!
+> Come pick me up by Ocean Beach — waiting for you!
+ru Забери меня у Оушен-Бич, жду тебя!
+es Recógeme en Ocean Beach, ¡te espero!
+
+# Bailey
+> Good energy, flexible body, and bad intentions. Always down for a post-workout hangout at your place.
+ru Хорошая энергия, гибкое тело, дурные намерения. После тренировки зависнем у тебя?
+es Buena energía, cuerpo flexible, malas intenciones. ¿Plan en tu casa tras entrenar?
+> Hey! Bailey from Pester ;) Just got out of yoga at Venus Fitness — wanna hang out?
+ru Привет! Бейли из Pester ;) Только с йоги в Venus Fitness. Потусим?
+es ¡Hola! Bailey, de Pester ;) Acabo de salir de yoga en Venus Fitness. ¿Quedamos?
+> Awesome, heading straight over to your crib now ;)
+ru Супер, уже еду к тебе ;)
+es Genial, voy directa a tu casa ;)
+> Come grab me outside Venus Fitness — I'm stretching out front!
+ru Забирай меня у Venus Fitness, я тут как раз растягиваюсь!
+es Recógeme en Venus Fitness, ¡estoy estirando en la puerta!
+
+# Kat
+> High cadence, loud playlists, and zero patience for boring guys. Swipe right if you like a girl with attitude.
+ru Высокий темп, громкая музыка, ноль терпения к занудам. Вправо, если любишь с характером.
+es Ritmo alto, música a tope y cero aburridos. A la derecha si te gustan con carácter.
+> Hey trouble ;) Kat from Pester! Done teaching spin at Zenith — you free?
+ru Привет, проблема ходячая ;) Кэт из Pester! Отвела сайкл в Zenith. Ты свободен?
+es Hola, peligro ;) ¡Kat, de Pester! Ya he terminado mi clase de spinning en Zenith. ¿Estás libre?
+> Hell yeah, pulling up to your place right now ;)
+ru Ещё бы, уже подъезжаю к тебе ;)
+es Claro que sí, ya voy llegando a tu casa ;)
+> Scoop me outside Zenith Gym Downtown — don't keep me waiting!
+ru Забери меня у Zenith Gym в центре. И не заставляй ждать!
+es Recógeme en Zenith Gym, en el centro. ¡Y no me hagas esperar!
+
+# Andy
+> Tattoos, heavy lifts, and late-night drives through Vice City. Come see if you can out-lift me.
+ru Тату, большие веса и ночной Вайс-Сити. Приезжай, проверим, кто поднимет больше.
+es Tatuajes, pesas gordas y noches en coche. Ven a ver si levantas más que yo.
+> Yo ;) Andy from Pester! Just wrapped my session at Dynamix — down to chill?
+ru Йо ;) Энди из Pester! Только закончила в Dynamix. Зависнем?
+es Ey ;) ¡Andy, de Pester! Acabo de terminar en Dynamix. ¿Te apuntas a un plan tranqui?
+> Cool, heading straight over to your crib now!
+ru Круто, уже еду к тебе!
+es Genial, ¡voy directa a tu casa!
+> I'm outside Dynamix Fitness in Crosstown — pull up!
+ru Я у Dynamix Fitness в Кросстауне, подъезжай!
+es Estoy en la puerta de Dynamix Fitness, en Crosstown. ¡Vente!
+
+# Priya
+> Leopard print, full curves, and Vice City nightlife energy. Looking for a real man who appreciates thickness.
+ru Леопард, пышные формы и ночная энергия. Ищу мужчину, который знает толк в формах.
+es Leopardo, curvas y energía nocturna. Busco un hombre que sepa apreciarlas.
+> Hey handsome ;) Priya from Pester! Ready for a wild night in Vice City?
+ru Привет, красавчик ;) Прия из Pester! Готов к безумной ночи в Вайс-Сити?
+es Hola, guapo ;) ¡Priya, de Pester! ¿Listo para una noche salvaje en Vice City?
+> Mmm I'm on my way to your place right now babe ;)
+ru М-м-м, уже еду к тебе, малыш ;)
+es Mmm, ya voy para tu casa, cielo ;)
+> Come pick me up outside Dynamix Fitness in Crosstown!
+ru Забери меня у Dynamix Fitness в Кросстауне!
+es ¡Recógeme en la puerta de Dynamix Fitness, en Crosstown!
+
+# Mei
+> Quiet in the gym, definitely not quiet behind closed doors. Swipe right if you don't waste time.
+ru В зале я тихая, за закрытой дверью совсем нет. Вправо, если не тратишь время зря.
+es Callada en el gimnasio, en privado ni de broma. A la derecha si no pierdes el tiempo.
+> Hey ;) Mei from Pester! Just finished training at Zenith Gym — wanna meet up?
+ru Привет ;) Мэй из Pester! Только с тренировки в Zenith Gym. Встретимся?
+es Hola ;) ¡Mei, de Pester! Acabo de entrenar en Zenith Gym. ¿Nos vemos?
+> Heading straight over to your crib now ;)
+ru Уже еду к тебе ;)
+es Voy directa a tu casa ;)
+> Come grab me outside Zenith Gym Downtown!
+ru Забирай меня у Zenith Gym в центре!
+es ¡Recógeme en la puerta de Zenith Gym, en el centro!
+
+# Elena
+> Vice Beach born and raised. Matching sets, gold hoops, and enough stamina to wear you out twice.
+ru Родом из Вайс-Бич. Золотые кольца в ушах, а выносливости хватит вымотать тебя дважды.
+es De Vice Beach de toda la vida. Aros dorados y aguante para agotarte dos veces.
+> Hola babe ;) Elena from Pester! Just got done at Ajax Gym — wanna link?
+ru Ола, милый ;) Елена из Pester! Закончила в Ajax Gym. Увидимся?
+es Hola, cielo ;) ¡Elena, de Pester! Acabo de terminar en Ajax Gym. ¿Quedamos?
+> Say less! Heading right over to your place now ;)
+ru Больше ни слова! Уже еду к тебе ;)
+es ¡No digas más! Voy para tu casa ahora mismo ;)
+> Pull up outside Ajax Gym on Vice Beach — I'm out front!
+ru Подъезжай к Ajax Gym в Вайс-Бич, я у входа!
+es Para delante de Ajax Gym, en Vice Beach. ¡Estoy en la puerta!
+
+# Nia
+> Thick thighs save lives. Fresh out of Venus Fitness looking for a guy who knows how to unwind properly.
+ru Сочные бёдра спасают мир. Только из зала, ищу парня, который умеет расслабляться.
+es Unos buenos muslos salvan vidas. Recién salida del gym, busco con quién relajarme.
+> Hey cutie ;) Nia from Pester! Still in my gym set at Venus Fitness — wanna hang?
+ru Привет, милашка ;) Ния из Pester! Ещё в спортивном, стою у Venus Fitness. Потусим?
+es Hola, bombón ;) ¡Nia, de Pester! Sigo con la ropa de entrenar en Venus Fitness. ¿Quedamos?
+> Ooh bet ;) On my way to your place right now!
+ru О-о, замётано ;) Уже еду к тебе!
+es Uh, hecho ;) ¡Ya voy para tu casa!
+> Come scoop me outside Venus Fitness in Ocean Beach!
+ru Забери меня у Venus Fitness в Оушен-Бич!
+es ¡Recógeme en la puerta de Venus Fitness, en Ocean Beach!
+
+# Sofia
+> Post-workout glow and zero drama. Message me if you've got cold drinks and a comfortable bed.
+ru Сияю после тренировки. Пиши, если у тебя холодные напитки и удобная кровать.
+es Brillo tras entrenar y cero dramas. Escribe si tienes bebidas frías y cama cómoda.
+> Hey handsome ;) Sofia from Pester! Just finished my workout at Ajax Gym — free?
+ru Привет, красавчик ;) София из Pester! Закончила тренировку в Ajax Gym. Свободен?
+es Hola, guapo ;) ¡Sofia, de Pester! Acabo de entrenar en Ajax Gym. ¿Estás libre?
+> Heading right over to your crib now babe ;)
+ru Уже еду к тебе, милый ;)
+es Voy para tu casa ahora mismo, cielo ;)
+> Meet me outside Ajax Gym on Vice Beach — ready when you are!
+ru Встретимся у Ajax Gym в Вайс-Бич. Я готова, дело за тобой!
+es Te espero en Ajax Gym, en Vice Beach. ¡Cuando quieras!
+
+# Gabriela
+> Spicy, curvy, and always dressed in neon pink. Let's get a second workout in back at your place.
+ru Горячая, фигуристая и всегда в неоново-розовом. Давай устроим вторую тренировку у тебя.
+es Picante, con curvas y siempre de rosa neón. Hagamos una segunda sesión de entrenamiento en tu casa.
+> Hola ;) Gabriela from Pester! Ready for a private cardio session?
+ru Ола ;) Габриэла из Pester! Готов к индивидуальному кардио?
+es Hola ;) ¡Gabriela, de Pester! ¿Listo para una sesión privada de cardio?
+> Yes!! Pulling up to your crib in a minute ;)
+ru Да!! Буду у тебя через минуту ;)
+es ¡¡Sí!! En un minuto estoy en tu casa ;)
+> Come pick me up outside Venus Fitness in Ocean Beach!
+ru Заезжай за мной к Venus Fitness в Оушен-Бич!
+es ¡Ven a buscarme a Venus Fitness, en Ocean Beach!
+
+# Skylar
+> Pink hair, ocean breeze, and ridiculous flexibility. Looking for someone spontaneous tonight.
+ru Розовые волосы, морской бриз и неприличная гибкость. Ищу на вечер кого-то спонтанного.
+es Pelo rosa, brisa y flexibilidad ridícula. Busco a alguien espontáneo para hoy.
+> Heyyy ;) Skylar from Pester! Just wrapped beach yoga — wanna hang out?
+ru Приве-ет ;) Скайлар из Pester! Только с йоги на пляже. Потусим?
+es Holaaa ;) ¡Skylar, de Pester! Acabo de terminar yoga en la playa. ¿Quedamos?
+> Ooh yes! Heading over to your place right now ;)
+ru О да! Уже еду к тебе ;)
+es ¡Uh, sí! Ya voy para tu casa ;)
+> Come grab me by Ocean Beach Sixth & Harper!
+ru Забирай меня в Оушен-Бич, угол Шестой и Харпер!
+es ¡Recógeme en Ocean Beach, la Sexta con Harper!
+
+# Tasha
+> Curly crown, pearl choker, and serious curves. Swipe right if you can keep up with a real Vice City baddie.
+ru Корона из кудрей, жемчуг и серьёзные формы. Вправо, если угонишься за мной.
+es Melena rizada, perlas y curvas serias. A la derecha si me sigues el ritmo.
+> Hey handsome ;) Tasha from Pester! Done coaching at Dynamix — trying to link?
+ru Привет, красавчик ;) Таша из Pester! Отработала в Dynamix. Увидимся?
+es Hola, guapo ;) ¡Tasha, de Pester! Ya he acabado mis clases en Dynamix. ¿Quedamos?
+> Say no more baby, on my way to your crib now ;)
+ru Ни слова больше, малыш, уже еду к тебе ;)
+es No digas más, cariño, ya voy para tu casa ;)
+> Pull up outside Dynamix Fitness in Crosstown — I'm right out front!
+ru Подъезжай к Dynamix Fitness в Кросстауне, я прямо у входа!
+es Para delante de Dynamix Fitness, en Crosstown. ¡Estoy en la entrada!
+
+# Zoe
+> Red curls, gold hoops, and zero chill. Down to ride around Vice City or go straight back to yours.
+ru Рыжие кудри, золото и никаких тормозов. Можно покататься, а можно сразу к тебе.
+es Rizos rojos, aros dorados y cero calma. ¿Vuelta en coche o directos a tu casa?
+> Yo handsome ;) Zoe from Pester. Chilling outside Ajax Gym — what's the move?
+ru Йо, красавчик ;) Зои из Pester. Тусуюсь у Ajax Gym. Какие планы?
+es Ey, guapo ;) Zoe, de Pester. Estoy en la puerta de Ajax Gym. ¿Cuál es el plan?
+> Bet ;) Heading right over to your place now!
+ru Замётано ;) Уже еду к тебе!
+es Hecho ;) ¡Voy para tu casa ahora mismo!
+> Scoop me outside Ajax Gym on Vice Beach — let's ride!
+ru Забери меня у Ajax Gym в Вайс-Бич, и погнали!
+es Recógeme en Ajax Gym, en Vice Beach, ¡y a rodar!
+
+# Monique
+> Heavy squats, thick hips, and sweet smile. Looking for a real one who loves curves and late nights.
+ru Тяжёлый присед, широкие бёдра, милая улыбка. Ищу ценителя форм и бессонных ночей.
+es Sentadillas pesadas, buenas caderas y sonrisa dulce. Busco amante de curvas y trasnochar.
+> Hey baby ;) Monique from Pester! Just got done lifting at Dynamix — wanna chill?
+ru Привет, малыш ;) Моник из Pester! Только потягала железо в Dynamix. Зависнем?
+es Hola, cariño ;) ¡Monique, de Pester! Acabo de levantar hierro en Dynamix. ¿Un plan tranqui?
+> Mmm on my way over to your crib right now ;)
+ru М-м-м, уже еду к тебе ;)
+es Mmm, ya voy para tu casa ;)
+
+# Aanya
+> Great with my hands and even better company after hours. Swipe right if you need some tension relieved.
+ru Отлично работаю руками, а после смены я ещё лучше. Вправо, если надо снять напряжение.
+es Buenas manos y mejor compañía fuera de horario. A la derecha si necesitas aliviar tensión.
+> Hey handsome ;) Aanya from Pester! Just wrapped up at Zenith Gym — wanna meet up?
+ru Привет, красавчик ;) Аанья из Pester! Закончила в Zenith Gym. Встретимся?
+es Hola, guapo ;) ¡Aanya, de Pester! Acabo de terminar en Zenith Gym. ¿Nos vemos?
+> Heading straight over to your place now ;)
+ru Уже мчусь к тебе ;)
+es Voy directa a tu casa ;)
+> Come scoop me outside Zenith Gym Downtown — see you soon!
+ru Забери меня у Zenith Gym в центре. До встречи!
+es Recógeme en Zenith Gym, en el centro. ¡Nos vemos!
+
+# Nicky
+> Running guest lists at the Rico Huxley all day, looking for a Vice City guy worth sneaking off shift for.
+ru Весь день веду списки гостей. Ищу парня, ради которого стоит сбежать со смены.
+es Todo el día con listas de invitados. Busco un chico por el que valga la pena escaparse.
+> Hey ;) Nicky from Pester! Just got off VIP duty at the Rico Huxley — wanna get out of here?
+ru Привет ;) Никки из Pester! Только сдала VIP-смену в Rico Huxley. Свалим отсюда?
+es Hola ;) ¡Nicky, de Pester! Acabo de salir de mi turno VIP en el Rico Huxley. ¿Nos largamos?
+> Say less ;) Slipping out the back and heading straight to your place now!
+ru Поняла ;) Выскальзываю через чёрный ход и сразу к тебе!
+es No digas más ;) ¡Salgo por la puerta de atrás y voy directa a tu casa!
+> Pull up outside the Rico Huxley Hotel — I'll hop right in!
+ru Подъезжай к отелю Rico Huxley, сразу запрыгну!
+es Para delante del hotel Rico Huxley, ¡y me subo de un salto!
+
+# Tessa
+> Thigh-high boots, champagne splits, and zero interest in boring small talk. Swipe right if you can keep up.
+ru Ботфорты, шампанское и никакой скучной болтовни. Вправо, если не отстанешь.
+es Botas altas, champán y cero charla aburrida. A la derecha si me sigues el ritmo.
+> Hey handsome ;) Tessa from Pester! Wrapping up a penthouse party at the Rico Huxley — you up?
+ru Привет, красавчик ;) Тесса из Pester! Заканчиваю вечеринку в пентхаусе Rico Huxley. Не спишь?
+es Hola, guapo ;) ¡Tessa, de Pester! Estoy cerrando una fiesta en el ático del Rico Huxley. ¿Estás despierto?
+> Mmm yes ;) Heading straight over to your crib right now!
+ru М-м-м, да ;) Уже еду к тебе!
+es Mmm, sí ;) ¡Voy directa a tu casa!
+> Meet me out front of the Rico Huxley Hotel — I'm already in my heels!
+ru Встречай у отеля Rico Huxley, я уже на каблуках!
+es Te espero en la entrada del hotel Rico Huxley. ¡Ya llevo los tacones!
+
+# Marisol
+> Sun visor on, inhibitions off. Looking for a strong Vice City local to take me out of this cabana tonight.
+ru Козырёк надет, комплексы сняты. Ищу крепкого местного: вытащи меня из этого шезлонга.
+es Visera puesta, vergüenza fuera. Busco un chico fuerte que me saque de esta tumbona.
+> Hola guapo ;) Marisol from Pester! Still lounging by the Rico Huxley pool — wanna scoop me?
+ru Ола, красавчик ;) Марисоль из Pester! Всё ещё валяюсь у бассейна Rico Huxley. Заберёшь меня?
+es Hola, guapo ;) ¡Marisol, de Pester! Sigo tirada en la piscina del Rico Huxley. ¿Me recoges?
+> Si papi ;) Grabbing my bag and heading to your place right now!
+ru Си, папи ;) Хватаю сумку и еду к тебе!
+es Sí, papi ;) ¡Cojo el bolso y voy para tu casa!
+> Come grab me outside the Rico Huxley Hotel — I'm right by the valet!
+ru Забирай меня у отеля Rico Huxley, я возле парковщика!
+es Recógeme en el hotel Rico Huxley, ¡estoy junto al aparcacoches!
+
+# Lola
+> Yellow bikini, cute frames, and stiff Vice City rum punches. Message me if you want the VIP treatment.
+ru Жёлтое бикини, милые очки и крепкий ромовый пунш. Пиши, если хочешь VIP-обслуживания.
+es Bikini amarillo, gafas monas y ponche bien cargado. Escríbeme si quieres trato VIP.
+> Heyyy ;) Lola from Pester! Just clocked out from the Rico Huxley pool bar — free tonight?
+ru Приве-ет ;) Лола из Pester! Только закончила в баре у бассейна Rico Huxley. Свободен вечером?
+es Holaaa ;) ¡Lola, de Pester! Acabo de salir del bar de la piscina del Rico Huxley. ¿Libre esta noche?
+> Bet ;) Heading right over to your place now — don't lock the door!
+ru Замётано ;) Уже еду к тебе, дверь не запирай!
+es Hecho ;) Voy para tu casa, ¡no eches el cerrojo!
+> Pull up outside the Rico Huxley Hotel — I'm waiting out front!
+ru Подъезжай к отелю Rico Huxley, жду у входа!
+es Para delante del hotel Rico Huxley, ¡te espero en la entrada!
+
+# Sienna
+> Blonde waves, sheer dresses, and late-night Vice City drives. Skip the dinner reservation and come get me.
+ru Светлые локоны и ночной Вайс-Сити. Отменяй столик в ресторане и приезжай за мной.
+es Ondas rubias y noches en coche. Olvida la reserva para cenar y ven a por mí.
+> Hey trouble ;) Sienna from Pester! Done hosting the rooftop at Rico Huxley — wanna hang?
+ru Привет, хулиган ;) Сиенна из Pester! Закончила вечеринку на крыше Rico Huxley. Потусим?
+es Hola, peligro ;) ¡Sienna, de Pester! Ya he cerrado la fiesta de la azotea del Rico Huxley. ¿Quedamos?
+> Ooh say no more ;) Coming straight to your place right now!
+ru О-о, больше ни слова ;) Еду прямиком к тебе!
+es Uh, no digas más ;) ¡Voy derechita a tu casa!
+> Scoop me outside the Rico Huxley Hotel — see you in a minute!
+ru Забери меня у отеля Rico Huxley. Скоро увидимся!
+es Recógeme en el hotel Rico Huxley. ¡Nos vemos en un minuto!
+
+# Amara
+> Spinning house sets by the infinity pool all afternoon. Looking for a handsome distraction after my set.
+ru Весь день кручу хаус у бассейна. После сета ищу симпатичный повод отвлечься.
+es Toda la tarde pinchando house en la piscina. Busco una distracción guapa para después.
+> Hey handsome ;) Amara from Pester! Just wrapped my pool set at Rico Huxley — you free?
+ru Привет, красавчик ;) Амара из Pester! Отыграла сет у бассейна Rico Huxley. Свободен?
+es Hola, guapo ;) ¡Amara, de Pester! Acabo de terminar mi sesión en la piscina del Rico Huxley. ¿Estás libre?
+> Say less babe ;) Heading over to your crib right now!
+ru Больше ни слова, милый ;) Уже еду к тебе!
+es No digas más, cielo ;) ¡Ya voy para tu casa!
+> Come pick me up outside the Rico Huxley Hotel — I'm ready!
+ru Забирай меня у отеля Rico Huxley, я готова!
+es Recógeme en el hotel Rico Huxley. ¡Estoy lista!
+
+# Hailey
+> Neon swimwear, saltwater hair, and zero filter. Swipe right if you know how to show a blonde a wild night.
+ru Неон, морская соль и никаких фильтров. Вправо, если устроишь блондинке безумную ночь.
+es Neón, sal y cero filtros. A la derecha si sabes darle a una rubia una noche loca.
+> Heyy ;) Hailey from Pester! Just stepped off the yacht by the Rico Huxley — wanna link up?
+ru Приве-ет ;) Хейли из Pester! Только сошла с яхты у Rico Huxley. Увидимся?
+es Holaa ;) ¡Hailey, de Pester! Acabo de bajar del yate junto al Rico Huxley. ¿Quedamos?
+> Hell yeah ;) Heading straight to your place right now!
+ru Ещё бы ;) Мчу к тебе!
+es Claro que sí ;) ¡Voy directa a tu casa!
+> Pull up by the Rico Huxley Hotel — I'll be right out front!
+ru Подъезжай к отелю Rico Huxley, буду прямо у входа!
+es Ven al hotel Rico Huxley, ¡estaré en la entrada!
+
+# Naomi
+> Gold jewelry, sun-kissed melanin, and white bikinis. Looking for a confident guy who doesn't waste time.
+ru Золото, загар и белое бикини. Ищу уверенного парня, который не тянет резину.
+es Oro, piel dorada y bikini blanco. Busco un chico seguro que no pierda el tiempo.
+> What's good handsome ;) Naomi from Pester. Just left the cabanas at Rico Huxley — wanna hang?
+ru Как дела, красавчик ;) Наоми из Pester. Только ушла с пляжа Rico Huxley. Потусим?
+es ¿Qué tal, guapo? ;) Naomi, de Pester. Acabo de dejar las cabañas del Rico Huxley. ¿Quedamos?
+> On my way to your crib right now baby ;) Keep the AC on!
+ru Уже еду к тебе, малыш ;) Кондиционер не выключай!
+es Ya voy para tu casa, cariño ;) ¡Deja el aire puesto!
+> Meet me right outside the Rico Huxley Hotel — don't be late!
+ru Встречай меня у отеля Rico Huxley. И не опаздывай!
+es Te espero en la puerta del hotel Rico Huxley. ¡No llegues tarde!
+
+# Yuki
+> Styled a pool shoot all morning and now I'm bored. Come rescue me from these tourists and take me home.
+ru Всё утро одевала моделей, теперь скучаю. Спаси меня от туристов и увези домой.
+es Toda la mañana vistiendo modelos y me aburro. Rescátame de los turistas y llévame a casa.
+> Hi cutie ;) Yuki from Pester! Wrapped my shoot at the Rico Huxley pool — free right now?
+ru Привет, милашка ;) Юки из Pester! Съёмка у бассейна Rico Huxley закончилась. Свободен сейчас?
+es Hola, bombón ;) ¡Yuki, de Pester! He acabado la sesión en la piscina del Rico Huxley. ¿Estás libre?
+> Yay! Heading straight over to your place now ;)
+ru Ура! Лечу прямо к тебе ;)
+es ¡Bien! Voy directa a tu casa ;)
+> Come scoop me outside the Rico Huxley Hotel — I'm waiting!
+ru Забери меня у отеля Rico Huxley, я жду!
+es Recógeme en el hotel Rico Huxley, ¡te espero!
+
+# Carmen
+> Tan lines, white lace swimwear, and Vice City heat. Swipe right if you've got strong hands and a fast car.
+ru Следы загара, белое кружево и жара. Вправо, если руки крепкие, а машина быстрая.
+es Marcas del sol, encaje blanco y calor. A la derecha si tienes manos fuertes y coche rápido.
+> Hola handsome ;) Carmen from Pester! Just got off the pool deck at Rico Huxley — wanna meet?
+ru Ола, красавчик ;) Кармен из Pester! Только ушла от бассейна Rico Huxley. Встретимся?
+es Hola, guapo ;) ¡Carmen, de Pester! Acabo de salir de la piscina del Rico Huxley. ¿Nos vemos?
+> Si ;) Heading right over to your place now papi!
+ru Си ;) Уже еду к тебе, папи!
+es Sí ;) ¡Voy para tu casa ahora mismo, papi!
+> Pull up outside the Rico Huxley Hotel — I'll spot your ride!
+ru Подъезжай к отелю Rico Huxley, твою тачку я узнаю!
+es Para delante del hotel Rico Huxley, ¡reconoceré tu coche!
+
+# Isabella
+> Sun hat on the boat, troublemaker off the boat. Let's ditch the marina crowd and head back to yours.
+ru На яхте в шляпке, на берегу ходячая проблема. Сбежим от толпы к тебе.
+es Con sombrero en el barco, un peligro en tierra. Dejemos la marina y vamos a tu casa.
+> Hey handsome ;) Isabella from Pester! Just docked by the Rico Huxley — want some company?
+ru Привет, красавчик ;) Изабелла из Pester! Только пришвартовались у Rico Huxley. Нужна компания?
+es Hola, guapo ;) ¡Isabella, de Pester! Acabamos de atracar junto al Rico Huxley. ¿Quieres compañía?
+
+# Hannah
+> Smart in glasses, naughty out of them. Swipe right if you want a girl who knows every suite in Vice City.
+ru В очках умница, без очков проказница. Знаю каждый люкс в Вайс-Сити. Вправо?
+es Lista con gafas, traviesa sin ellas. Conozco todas las suites de Vice City. ¿A la derecha?
+> Hey ;) Hannah from Pester! Done with my shift at the Rico Huxley — wanna sneak away?
+ru Привет ;) Ханна из Pester! Смена в Rico Huxley окончена. Сбежим?
+es Hola ;) ¡Hannah, de Pester! He terminado mi turno en el Rico Huxley. ¿Nos escapamos?
+> Awesome, heading straight to your place right now ;)
+ru Супер, еду прямо к тебе ;)
+es Genial, voy directa a tu casa ;)
+> Meet me right outside the Rico Huxley Hotel — see you soon!
+ru Встречай меня у отеля Rico Huxley. До скорого!
+es Te espero en la puerta del hotel Rico Huxley. ¡Hasta ahora!
+
+# Hana
+> Hot-pink bikini, zero filter, and definitely not looking for a pen pal. Tell me when to come over.
+ru Розовое бикини, ноль фильтров, друг по переписке не нужен. Говори, когда приезжать.
+es Bikini rosa, cero filtros y no busco un amigo por carta. Dime cuándo voy.
+> Heyyy ;) Hana from Pester! Still chilling by the Rico Huxley roof pool — wanna link up?
+ru Приве-ет ;) Хана из Pester! Всё ещё отдыхаю у бассейна на крыше Rico Huxley. Увидимся?
+es Holaaa ;) ¡Hana, de Pester! Sigo en la piscina de la azotea del Rico Huxley. ¿Quedamos?
+> On my way to your place right now cutie ;)
+ru Уже еду к тебе, милашка ;)
+es Ya voy para tu casa, bombón ;)
+> Come grab me out front of the Rico Huxley Hotel!
+ru Забирай меня у входа в отель Rico Huxley!
+es ¡Recógeme en la entrada del hotel Rico Huxley!
+
+# Mina
+> Throwing private VIP parties all week — now I want a private afterparty for two. Message me first.
+ru Всю неделю устраиваю VIP-вечеринки, а теперь хочу афтепати на двоих. Пиши первым.
+es Toda la semana montando fiestas VIP y ahora quiero un after privado para dos. Escribe tú primero.
+> Hey handsome ;) Mina from Pester! Just wrapped an event at the Rico Huxley — you free?
+ru Привет, красавчик ;) Мина из Pester! Только закончила мероприятие в Rico Huxley. Свободен?
+es Hola, guapo ;) ¡Mina, de Pester! Acabo de cerrar un evento en el Rico Huxley. ¿Estás libre?
+> Perfect ;) Heading straight over to your crib now!
+ru Идеально ;) Уже еду к тебе!
+es Perfecto ;) ¡Voy directa a tu casa!
+
+# Roxy
+> Loud bass, stacked curves, and VIP tables in Crosstown. Swipe right if you can handle real Vice City energy.
+ru Громкий бас, шикарные формы и VIP-столики. Вправо, если выдержишь такую энергию.
+es Bajos a tope, curvas y mesas VIP. A la derecha si aguantas tanta energía.
+> Yo handsome ;) Roxy from Pester! Chilling at Jack of Hearts VIP — wanna slide out with me?
+ru Йо, красавчик ;) Рокси из Pester! Сижу в VIP Jack of Hearts. Свалим вместе?
+es Ey, guapo ;) ¡Roxy, de Pester! Estoy en el VIP de Jack of Hearts. ¿Nos escapamos?
+> Say less ;) Heading straight to your crib right now baby!
+ru Поняла ;) Лечу к тебе, малыш!
+es No digas más ;) ¡Voy directa a tu casa, cariño!
+> Pull up outside Jack of Hearts in Crosstown — I'm stepping out!
+ru Подъезжай к Jack of Hearts в Кросстауне, уже выхожу!
+es Para delante de Jack of Hearts, en Crosstown. ¡Ya salgo!
+
+# Bae-Luxe
+> Metallic dress, thigh-high boots, and all eyes on me. Looking for a real one to spoil me after the club.
+ru Металлик, ботфорты, и все смотрят на меня. Ищу того, кто побалует меня после клуба.
+es Vestido metalizado y todas las miradas en mí. Busco quien me mime después del club.
+> Heyyy ;) Bae-Luxe from Pester! Wrapping up my night at NINE1NINE — you tryna link?
+ru Приве-ет ;) Bae-Luxe из Pester! Заканчиваю вечер в NINE1NINE. Увидимся?
+es Holaaa ;) ¡Bae-Luxe, de Pester! Estoy acabando la noche en NINE1NINE. ¿Quedamos?
+> Ooh bet ;) Pulling up to your place right now!
+ru О-о, замётано ;) Уже подъезжаю к тебе!
+es Uh, hecho ;) ¡Ya voy llegando a tu casa!
+> Come scoop me outside NINE1NINE — I'm right by the velvet rope!
+ru Забери меня у NINE1NINE, я у бархатного каната!
+es Recógeme en NINE1NINE, ¡estoy junto al cordón de terciopelo!
+
+# Cerise
+> Long braids, fitted denim, and zero drama. Let's ditch the loud bass at The Vault and go somewhere quieter.
+ru Длинные косы, джинсы в обтяжку, без драм. Сбежим от грохота в клубе туда, где потише?
+es Trenzas largas, vaqueros ceñidos y cero dramas. ¿Nos vamos a un sitio más tranquilo?
+> Hey handsome ;) Cerise from Pester! Just got a break at The Vault — wanna hang tonight?
+ru Привет, красавчик ;) Сериз из Pester! У меня перерыв в The Vault. Потусим сегодня?
+es Hola, guapo ;) ¡Cerise, de Pester! Tengo un descanso en The Vault. ¿Quedamos esta noche?
+> Say no more ;) Heading straight over to your crib now!
+ru Ни слова больше ;) Уже еду к тебе!
+es No digas más ;) ¡Voy directa a tu casa!
+> Pull up outside The Vault — I'll meet you at the curb!
+ru Подъезжай к The Vault, встречу тебя у обочины!
+es Para delante de The Vault, ¡te espero en la acera!
+
+# Giselle
+> All-white fit, thigh-high boots, and Vice Beach nightlife. Swipe right if you know how to treat a queen.
+ru Вся в белом, ботфорты, ночь в Вайс-Бич. Вправо, если умеешь обращаться с королевой.
+es Toda de blanco y de noche en Vice Beach. A la derecha si sabes tratar a una reina.
+> Hola guapo ;) Giselle from Pester! Done with VIP tables at Doigt d'Or — wanna come get me?
+ru Ола, красавчик ;) Жизель из Pester! Закончила с VIP-столами в Doigt d'Or. Заедешь за мной?
+es Hola, guapo ;) ¡Giselle, de Pester! Ya he acabado con las mesas VIP en Doigt d'Or. ¿Vienes a por mí?
+> Come pick me up outside Doigt d'Or on Vice Beach — waiting on you!
+ru Забери меня у Doigt d'Or в Вайс-Бич, жду тебя!
+es Recógeme en Doigt d'Or, en Vice Beach. ¡Te espero!
+
+# Sora
+> Red leather dress, cute glasses, and bad intentions after midnight. Message me if you're still awake.
+ru Красная кожа, милые очки и дурные намерения после полуночи. Пиши, если не спишь.
+es Cuero rojo, gafas monas y malas intenciones tras medianoche. Escribe si estás despierto.
+> Hey cutie ;) Sora from Pester! Just wrapped at Shore Club — want to head back to yours?
+ru Привет, милашка ;) Сора из Pester! Закончила в Shore Club. Поедем к тебе?
+es Hola, bombón ;) ¡Sora, de Pester! Acabo de terminar en Shore Club. ¿Vamos a tu casa?
+> Mmm yes ;) Heading straight over to your place right now!
+ru М-м-м, да ;) Еду прямо к тебе!
+es Mmm, sí ;) ¡Voy directa a tu casa!
+> Scoop me right outside Shore Club — I'll hop right in!
+ru Забери меня у Shore Club, сразу запрыгну!
+es Recógeme en Shore Club, ¡me subo de un salto!
+
+# Bianca
+> Emerald lace, Latin curves, and midnight shifts at Delights. Always down for a private afterparty.
+ru Изумрудное кружево, латинские формы, ночные смены. Всегда за приватную афтепати.
+es Encaje esmeralda, curvas latinas y turnos de noche. Siempre lista para un after privado.
+> Hey papi ;) Bianca from Pester! Just finished my set at Delights — wanna hang out?
+ru Привет, папи ;) Бьянка из Pester! Только станцевала в Delights. Потусим?
+es Hola, papi ;) ¡Bianca, de Pester! Acabo de bailar en Delights. ¿Quedamos?
+> Ooh yes ;) Heading straight over to your crib right now!
+ru О да ;) Уже мчу к тебе!
+es Uh, sí ;) ¡Voy directa a tu casa!
+> Come grab me outside Delights Cabaret — I'm ready to bounce!
+ru Забирай меня у Delights Cabaret, я готова сваливать!
+es Recógeme en Delights Cabaret, ¡estoy lista para largarme!
+
+# Amber
+> Strawberry-blonde waves, neon cyan sets, and zero shyness. Swipe right if you want an unforgettable night.
+ru Рыжеватые локоны, неон и ни капли стеснения. Вправо, если хочешь незабываемую ночь.
+es Rubio fresa, neón y cero timidez. A la derecha si quieres una noche inolvidable.
+> Hey handsome ;) Amber from Pester! Off stage early at Delights — free right now?
+ru Привет, красавчик ;) Эмбер из Pester! Рано ушла со сцены в Delights. Свободен сейчас?
+es Hola, guapo ;) ¡Amber, de Pester! Hoy bajo pronto del escenario en Delights. ¿Estás libre?
+> Hell yeah ;) On my way to your place right now!
+ru Ещё бы ;) Уже еду к тебе!
+es Claro que sí ;) ¡Ya voy para tu casa!
+> Pull up outside Delights Cabaret — I'll be right out front!
+ru Подъезжай к Delights Cabaret, буду у входа!
+es Para delante de Delights Cabaret, ¡estaré en la entrada!
+
+# Simone
+> White thigh-highs, velvet booths, and late nights in Crosstown. Message me if you're ready to play.
+ru Белые чулки, бархатные диваны и поздние ночи в Кросстауне. Пиши, если готов поиграть.
+es Medias blancas, terciopelo y madrugadas en Crosstown. Escríbeme si quieres jugar.
+> Heyyy ;) Simone from Pester! Wrapping up at Jack of Hearts — wanna take me home?
+ru Приве-ет ;) Симона из Pester! Заканчиваю в Jack of Hearts. Отвезёшь меня домой?
+es Holaaa ;) ¡Simone, de Pester! Ya acabo en Jack of Hearts. ¿Me llevas a casa?
+> Say less baby ;) Heading straight over to your crib now!
+ru Поняла, малыш ;) Уже еду к тебе!
+es No digas más, cariño ;) ¡Voy directa a tu casa!
+> Come scoop me outside Jack of Hearts in Crosstown!
+ru Забери меня у Jack of Hearts в Кросстауне!
+es ¡Recógeme en Jack of Hearts, en Crosstown!
+
+# Raven
+> Jet-black hair, fishnets, and dark neon nights. Looking for a dangerous Vice City guy to keep me up.
+ru Чёрные волосы, сетка и тёмный неон. Ищу опасного парня, который не даст мне уснуть.
+es Pelo negro, rejilla y neón oscuro. Busco un chico peligroso que no me deje dormir.
+> Hey trouble ;) Raven from Pester! Just got off at The Vault — still awake?
+ru Привет, проблема ;) Рэйвен из Pester! Только сменилась в The Vault. Ещё не спишь?
+es Hola, peligro ;) ¡Raven, de Pester! Acabo de salir de The Vault. ¿Sigues despierto?
+> Mmm bet ;) Heading straight to your place right now!
+ru М-м-м, замётано ;) Уже еду к тебе!
+es Mmm, hecho ;) ¡Voy directa a tu casa!
+> Meet me outside The Vault — I'm stepping out the side door!
+ru Встречай у The Vault, выхожу через боковую дверь!
+es Te espero en The Vault, ¡salgo por la puerta lateral!
+
+# Jade
+> Satin mini dress, thigh ink, and VIP wristbands. Let's leave the dance floor and make our own fun.
+ru Атласное мини, тату на бедре, VIP-браслеты. Уйдём с танцпола и повеселимся сами.
+es Minivestido, tatuaje en el muslo y pulsera VIP. Dejemos la pista y hagamos nuestra fiesta.
+> Hey handsome ;) Jade from Pester! At NINE1NINE right now — wanna come steal me away?
+ru Привет, красавчик ;) Джейд из Pester! Я сейчас в NINE1NINE. Приедешь меня украсть?
+es Hola, guapo ;) ¡Jade, de Pester! Ahora estoy en NINE1NINE. ¿Vienes a secuestrarme?
+> Yes please ;) Heading straight over to your crib now!
+ru Да, пожалуйста ;) Уже еду к тебе!
+es Sí, por favor ;) ¡Voy directa a tu casa!
+> Pull up outside NINE1NINE — I'm right out front!
+ru Подъезжай к NINE1NINE, я прямо у входа!
+es Para delante de NINE1NINE, ¡estoy en la entrada!
+
+# Kendra
+> Glossy black leather dress and thick curves. Swipe right if you know how to keep a Vice City baddie happy.
+ru Блестящая чёрная кожа и пышные формы. Вправо, если знаешь, чем порадовать красотку.
+es Cuero negro brillante y buenas curvas. A la derecha si sabes tener contenta a una diva.
+> What's up handsome ;) Kendra from Pester! Wrapping up at Shore Club — wanna link?
+ru Как жизнь, красавчик ;) Кендра из Pester! Заканчиваю в Shore Club. Увидимся?
+es ¿Qué pasa, guapo? ;) ¡Kendra, de Pester! Ya acabo en Shore Club. ¿Quedamos?
+> On my way to your place right now baby ;)
+ru Уже еду к тебе, малыш ;)
+es Ya voy para tu casa, cariño ;)
+> Come pick me up outside Shore Club — I'm ready!
+ru Забирай меня у Shore Club, я готова!
+es Recógeme en Shore Club, ¡estoy lista!
+
+# Nyla
+> Fiery orange waves, loud music, and zero filter. Come scoop me from Crosstown and let's get wild.
+ru Огненные локоны, громкая музыка, ноль фильтров. Забери меня, и оторвёмся.
+es Ondas naranja fuego, música a tope y cero filtros. Recógeme y desmadrémonos.
+> Heyyy ;) Nyla from Pester! Just left the dance floor at Jack of Hearts — you free?
+ru Приве-ет ;) Найла из Pester! Только с танцпола Jack of Hearts. Свободен?
+es Holaaa ;) ¡Nyla, de Pester! Acabo de dejar la pista de Jack of Hearts. ¿Estás libre?
+> Bet ;) Heading straight to your crib right now!
+ru Замётано ;) Мчу к тебе!
+es Hecho ;) ¡Voy directa a tu casa!
+> Scoop me outside Jack of Hearts in Crosstown!
+ru Подхвати меня у Jack of Hearts в Кросстауне!
+es ¡Recógeme en la puerta de Jack of Hearts, en Crosstown!
+
+# Paloma
+> Thigh-high boots, inked curves, and Vice City heat. Swipe right if you want the after-hours experience.
+ru Ботфорты, тату и жара. Вправо, если хочешь узнать, что бывает после закрытия.
+es Botas altas, tinta y calor. A la derecha si quieres saber qué pasa después del cierre.
+> Hola papi ;) Paloma from Pester! Just got off shift at Jack of Hearts — wanna chill?
+ru Ола, папи ;) Палома из Pester! Только сменилась в Jack of Hearts. Зависнем?
+es Hola, papi ;) ¡Paloma, de Pester! Acabo de salir del turno en Jack of Hearts. ¿Un plan tranqui?
+> Si ;) Heading right over to your place now baby!
+ru Си ;) Уже еду к тебе, малыш!
+es Sí ;) ¡Voy para tu casa ahora mismo, cariño!
+> Pull up outside Jack of Hearts in Crosstown — waiting on you!
+ru Подъезжай к Jack of Hearts в Кросстауне, жду тебя!
+es Para delante de Jack of Hearts, en Crosstown. ¡Te espero!
+
+# Celeste
+> Crimson thigh-high boots, fishnets, and zero chill. Message me if you can keep up past 3 AM.
+ru Алые ботфорты, сетка и никаких тормозов. Пиши, если не выдохнешься после трёх ночи.
+es Botas carmesí, rejilla y cero calma. Escríbeme si aguantas hasta pasadas las tres.
+> Hey handsome ;) Celeste from Pester! Done dancing at Doigt d'Or — wanna take me home?
+ru Привет, красавчик ;) Селеста из Pester! Натанцевалась в Doigt d'Or. Отвезёшь меня домой?
+es Hola, guapo ;) ¡Celeste, de Pester! Ya he terminado de bailar en Doigt d'Or. ¿Me llevas a casa?
+> Come grab me outside Doigt d'Or on Vice Beach!
+ru Забирай меня у Doigt d'Or в Вайс-Бич!
+es ¡Recógeme en Doigt d'Or, en Vice Beach!
+
+# Chanel
+> Gold choker, thick curves, and Vice Beach bottle service. Ready to ditch this club for a real man.
+ru Золотой чокер, пышные формы и VIP-столы. Готова бросить клуб ради настоящего мужчины.
+es Gargantilla de oro y botellas VIP. Lista para dejar el club por un hombre de verdad.
+> Hey fine thing ;) Chanel from Pester! Off shift at Doigt d'Or — wanna hang tonight?
+ru Привет, сладкий ;) Шанель из Pester! Сменилась в Doigt d'Or. Потусим сегодня?
+es Hola, bombón ;) ¡Chanel, de Pester! Ya he salido de Doigt d'Or. ¿Quedamos esta noche?
+> Say less ;) Coming straight over to your place right now!
+ru Поняла ;) Еду прямо к тебе!
+es No digas más ;) ¡Voy derechita a tu casa!
+> Meet me right outside Doigt d'Or on Vice Beach!
+ru Встречай меня у Doigt d'Or в Вайс-Бич!
+es ¡Te espero en la puerta de Doigt d'Or, en Vice Beach!
+
+# Audrey
+> Classy on the guest list, naughty behind closed doors. Swipe right if you want to skip the line.
+ru На входе элегантна, за закрытой дверью проказница. Вправо, если хочешь без очереди.
+es Elegante en la puerta, traviesa en privado. A la derecha si quieres saltarte la cola.
+> Hey ;) Audrey from Pester! Just closed out the guest list at Doigt d'Or — free tonight?
+ru Привет ;) Одри из Pester! Закрыла список гостей в Doigt d'Or. Свободен вечером?
+es Hola ;) ¡Audrey, de Pester! Acabo de cerrar la lista de Doigt d'Or. ¿Libre esta noche?
+> Awesome ;) Heading straight over to your crib now!
+ru Супер ;) Уже лечу к тебе!
+es Genial ;) ¡Voy directa a tu casa!
+> Pull up outside Doigt d'Or on Vice Beach — see you in a sec!
+ru Подъезжай к Doigt d'Or в Вайс-Бич. Сейчас увидимся!
+es Para delante de Doigt d'Or, en Vice Beach. ¡Nos vemos enseguida!
+
+# ---------------------------------------------------------------- men (Lucia's deck)
+
+# Mateo
+> Morning waves, sunset drinks, and late-night company. Swipe right if you don't mind saltwater and strong hands.
+ru Утром волны, вечером коктейли, ночью компания. Вправо, если любишь крепкие руки.
+es Olas de día, copas al atardecer, compañía de noche. A la derecha si te gustan manos fuertes.
+> Hola guapa ;) Mateo from Pester! Just got off the water at Ocean Beach — wanna link up?
+ru Ола, красотка ;) Матео из Pester! Только вышел из воды в Оушен-Бич. Увидимся?
+es Hola, guapa ;) ¡Mateo, de Pester! Acabo de salir del agua en Ocean Beach. ¿Quedamos?
+> Grabbing a towel and heading straight to your place ;)
+ru Хватаю полотенце и еду к тебе ;)
+es Cojo una toalla y voy directo a tu casa ;)
+> Come scoop me on Ocean Beach Promenade — I'm right by the boardwalk!
+ru Забери меня на набережной Оушен-Бич, я у променада!
+es Recógeme en el paseo marítimo de Ocean Beach, ¡estoy junto a la pasarela!
+
+# Devon
+> 6'2" Vice Beach trainer. I'll push you past your limits in the gym and keep you up all night after.
+ru Тренер, рост 188. В зале выжму из тебя максимум, а потом не дам спать всю ночь.
+es Entrenador, 1,88. En el gimnasio te llevo al límite y luego no te dejo dormir.
+> Hey gorgeous ;) Devon from Pester. Just wrapped up my last session at Ajax Gym — free tonight?
+ru Привет, красавица ;) Девон из Pester. Закончил последнюю тренировку в Ajax Gym. Свободна вечером?
+es Hola, preciosa ;) Devon, de Pester. Acabo de terminar mi última clase en Ajax Gym. ¿Libre esta noche?
+> On my way to your place right now babe ;)
+ru Уже в пути к тебе, детка ;)
+es Ya voy de camino a tu casa, nena ;)
+> Pull up outside Ajax Gym on Vice Beach — I'll hop right in.
+ru Подъезжай к Ajax Gym в Вайс-Бич, сразу запрыгну.
+es Para delante de Ajax Gym, en Vice Beach, y me subo de un salto.
+
+# Luke
+> Sun-tanned, laid-back, and off shift at sundown. Looking for a fiery Vice City local to show me around.
+ru Загорелый, спокойный, свободен с заката. Ищу огненную местную, которая покажет мне город.
+es Bronceado, tranquilo y libre al ponerse el sol. Busco una chica con fuego que me enseñe Vice City.
+> Hey ;) Luke from Pester! Just finished up near Venus Fitness — want some company?
+ru Привет ;) Люк из Pester! Закончил возле Venus Fitness. Нужна компания?
+es Hola ;) ¡Luke, de Pester! Acabo de terminar cerca de Venus Fitness. ¿Quieres compañía?
+> Heading over to your crib now ;)
+ru Еду к тебе ;)
+es Ya voy para tu casa ;)
+> I'm out front of Venus Fitness on South Beach — come grab me!
+ru Я у входа в Venus Fitness в Саут-Бич, забирай меня!
+es Estoy delante de Venus Fitness, en South Beach. ¡Ven a por mí!
+
+# Rafa
+> Crosstown boxer with heavy hands and a soft spot for Latina trouble. Let's skip the small talk.
+ru Боксёр с тяжёлой рукой и слабостью к латинским проблемам. Обойдёмся без болтовни.
+es Boxeador de mano pesada y debilidad por las latinas peligrosas. Sin charlas.
+> Que pasa mami ;) Rafa from Pester. Just wrapped sparring at Dynamix — wanna link?
+ru Ке паса, мами ;) Рафа из Pester. Только закончил спарринг в Dynamix. Увидимся?
+es ¿Qué pasa, mami? ;) Rafa, de Pester. Acabo de terminar el sparring en Dynamix. ¿Quedamos?
+> Headed straight to your door right now ;)
+ru Еду прямо к твоей двери ;)
+es Voy directo a tu puerta ;)
+> Pull up outside Dynamix Fitness in Crosstown — waiting on you.
+ru Подъезжай к Dynamix Fitness в Кросстауне, жду тебя.
+es Para delante de Dynamix Fitness, en Crosstown. Te espero.
+
+# Darius
+> Late studio nights, fast cars, and zero drama. Swipe right if you want a real man who knows how to please you.
+ru Ночи в студии, быстрые машины, без драм. Вправо, если нужен тот, кто умеет порадовать.
+es Noches de estudio, coches rápidos y cero dramas. A la derecha si buscas quien sepa complacerte.
+> Hey fine thing ;) Darius from Pester. Just left the studio Downtown — wanna chill?
+ru Привет, красотка ;) Дариус из Pester. Только со студии в центре. Зависнем?
+es Hola, bombón ;) Darius, de Pester. Acabo de salir del estudio, en el centro. ¿Un plan tranqui?
+> Sliding over to your place right now ;)
+ru Уже качу к тебе ;)
+es Ya me deslizo hacia tu casa ;)
+> Catch me right outside Zenith Gym Downtown.
+ru Лови меня у Zenith Gym в центре.
+es Me encuentras en la puerta de Zenith Gym, en el centro.
+
+# Kenji
+> Spent all day on the bay, now looking for somebody to spend the night with. Good vibes only.
+ru Весь день провёл в заливе, теперь ищу, с кем провести ночь. Только хорошее настроение.
+es Todo el día en la bahía y ahora busco con quién pasar la noche. Solo buen rollo.
+> Hey ;) Kenji from Pester! Just docked by Ocean Beach — want to hang out?
+ru Привет ;) Кендзи из Pester! Только пришвартовался у Оушен-Бич. Потусим?
+es Hola ;) ¡Kenji, de Pester! Acabo de atracar en Ocean Beach. ¿Quedamos?
+> Walking over to your crib now ;)
+ru Уже иду к тебе ;)
+es Voy andando a tu casa ;)
+> I'm right on Ocean Beach Promenade — pull up!
+ru Я на набережной Оушен-Бич, подъезжай!
+es Estoy en el paseo marítimo de Ocean Beach. ¡Vente!
+
+# Cole
+> Sun, adrenaline, and zero strings attached. Tell me where to meet and I'm there.
+ru Солнце, адреналин и никаких обязательств. Скажи, где встретиться, и я там.
+es Sol, adrenalina y sin ataduras. Dime dónde y allí estaré.
+> Hey gorgeous ;) Cole from Pester. Off the water early — wanna meet up?
+ru Привет, красавица ;) Коул из Pester. Рано закончил на воде. Встретимся?
+es Hola, preciosa ;) Cole, de Pester. Hoy he salido pronto del agua. ¿Nos vemos?
+> On my way to your place right now ;)
+ru Уже в пути к тебе ;)
+es Ya voy de camino a tu casa ;)
+> Come scoop me outside Venus Fitness South Beach.
+ru Забери меня у Venus Fitness в Саут-Бич.
+es Recógeme en Venus Fitness, en South Beach.
+
+# Santi
+> VIP tables all night, private afterparties till sunrise. Let's make bad decisions together.
+ru Всю ночь VIP-столики, до рассвета приватные афтепати. Давай вместе принимать плохие решения.
+es Mesas VIP toda la noche y afters privados hasta el amanecer. Tomemos malas decisiones juntos.
+> Hola linda ;) Santi from Pester. Ready to ditch the crowd and head to yours?
+ru Ола, линда ;) Санти из Pester. Сбежим от толпы к тебе?
+es Hola, linda ;) Santi, de Pester. ¿Dejamos a la gente y vamos a tu casa?
+> Heading right over to your place now ;)
+ru Выезжаю к тебе ;)
+es Salgo para tu casa ;)
+> Meet me right outside Ajax Gym on Vice Beach.
+ru Встречай меня у Ajax Gym в Вайс-Бич.
+es Te espero en la puerta de Ajax Gym, en Vice Beach.
+
+# Marcus
+> I pour stiff drinks and I don't miss. Swipe right if you want to get spoiled tonight.
+ru Наливаю крепко и мимо не лью. Свайпай вправо, если хочешь, чтобы тебя сегодня побаловали.
+es Sirvo copas cargadas y nunca fallo. Desliza a la derecha si quieres que te mimen esta noche.
+> What's up beautiful ;) Marcus from Pester. Just got off shift — wanna link up?
+ru Как дела, красавица ;) Маркус из Pester. Только сменился. Увидимся?
+es ¿Qué tal, preciosa? ;) Marcus, de Pester. Acabo de salir del turno. ¿Quedamos?
+> On my way to your door now ;)
+ru Еду к твоей двери ;)
+es Voy camino de tu puerta ;)
+> Pull up outside Dynamix Fitness Crosstown.
+ru Подъезжай к Dynamix Fitness в Кросстауне.
+es Para delante de Dynamix Fitness, en Crosstown.
+
+# Nico
+> In Vice City for the week and looking for a gorgeous woman to keep me busy.
+ru Я в Вайс-Сити на неделю и ищу шикарную женщину, с которой некогда скучать.
+es Estoy en Vice City una semana y busco una mujer espectacular que me tenga ocupado.
+> Hey ;) Nico from Pester! Walking Ocean Beach right now — want to meet up?
+ru Привет ;) Нико из Pester! Гуляю по Оушен-Бич. Встретимся?
+es Hola ;) ¡Nico, de Pester! Estoy paseando por Ocean Beach. ¿Nos vemos?
+> Heading straight to your place now ;)
+ru Еду прямо к тебе ;)
+es Voy directo a tu casa ;)
+> Come scoop me on Ocean Beach Promenade.
+ru Забери меня на набережной Оушен-Бич.
+es Recógeme en el paseo marítimo de Ocean Beach.
+
+# Tariq
+> Work hard, lift heavy, play harder. Let's grab a drink or head straight back to your place.
+ru Много работаю, много поднимаю, ещё больше отдыхаю. Выпьем где-нибудь или сразу к тебе?
+es Trabajo duro, levanto pesado y disfruto más todavía. ¿Tomamos algo o vamos directos a tu casa?
+> Hey stunning ;) Tariq from Pester. Just wrapped up at Zenith Gym — free now?
+ru Привет, ослепительная ;) Тарик из Pester. Закончил в Zenith Gym. Свободна?
+es Hola, espectacular ;) Tariq, de Pester. Acabo de terminar en Zenith Gym. ¿Estás libre?
+> Headed straight over to your place now ;)
+ru Выдвигаюсь прямо к тебе ;)
+es Salgo directo a tu casa ;)
+> Pull up outside Zenith Gym Downtown — I'll step right out.
+ru Подъезжай к Zenith Gym в центре, сразу выйду.
+es Para delante de Zenith Gym, en el centro, y salgo enseguida.
+
+# Dylan
+> Endless stamina and always down for spontaneous nights. Message me first ;)
+ru Бесконечная выносливость, и я всегда за спонтанные ночи. Пиши первой ;)
+es Aguante infinito y siempre dispuesto a noches espontáneas. Escribe tú primero ;)
+> Hey ;) Dylan from Pester! Just got off the beach — want to spend tonight together?
+ru Привет ;) Дилан из Pester! Только с пляжа. Проведём ночь вместе?
+es Hola ;) ¡Dylan, de Pester! Acabo de salir de la playa. ¿Pasamos la noche juntos?
+> On my way to your crib right now ;)
+ru Уже мчу к тебе ;)
+es Ya voy volando a tu casa ;)
+> Come pick me up outside Ajax Gym on Vice Beach!
+ru Забери меня у Ajax Gym в Вайс-Бич!
+es ¡Recógeme en Ajax Gym, en Vice Beach!

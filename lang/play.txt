@@ -1,0 +1,1765 @@
+# Dialogs, prompts, toasts, objectives, map marks.
+# {0} a captured piece, translated on its own; {0#} a number; {0:gen/dat/acc/ins/with} the Russian case
+# ("with" = instrumental with its с/со); {0?m|f} picks by the gender of a name.
+
+# ---------------------------------------------------------------- choice dialogs
+
+> MANDY
+ru МЭНДИ
+es MANDY
+
+> Mandy opens the cigar box in the kitchen and leans in close. How do you want to spend time with her?
+ru Мэнди открывает на кухне коробку из-под сигар и придвигается совсем близко. Как проведёте время?
+es Mandy abre la caja de puros en la cocina y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+
+> Mandy leans in close at your place. How do you want to spend time with her?
+ru Мэнди у тебя дома и придвигается совсем близко. Как проведёте время?
+es Mandy está en tu casa y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+
+> She leans in close at your place. How do you want to spend time with her?
+ru Она у тебя дома и придвигается совсем близко. Как проведёте время?
+es Está en tu casa y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+
+> {0} leans in close. How do you want to spend time with her?
+ru {0} придвигается совсем близко. Как проведёте время?
+es {0} se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+
+> {0} leans in close. How do you want to spend time with him?
+ru {0} придвигается совсем близко. Как проведёте время?
+es {0} se te acerca mucho. ¿Cómo quieres pasar el rato con él?
+
+> Have Sex (Her Bikini)
+ru Заняться сексом (она в бикини)
+es Tener sexo (ella en bikini)
+
+> Have Sex (Her Outfit)
+ru Заняться сексом (она в своей одежде)
+es Tener sexo (ella con su ropa)
+
+> Have Sex (Keep Outfits)
+ru Заняться сексом (не раздеваясь)
+es Tener sexo (sin desvestirse)
+
+> Have Sex (Completely Nude)
+ru Заняться сексом (без одежды)
+es Tener sexo (sin ropa)
+
+> Not Now
+ru Не сейчас
+es Ahora no
+
+> SLUT HUB
+ru SLUT HUB
+es SLUT HUB
+
+> STREET CLIENT
+ru КЛИЕНТ НА УЛИЦЕ
+es CLIENTE DE LA CALLE
+
+> The driver rolls down his window and asks what you're offering. Set your rate:
+ru Водитель опускает стекло и спрашивает, что предлагаешь. Назови цену:
+es El conductor baja la ventanilla y pregunta qué ofreces. Pon tu precio:
+
+> Car Session (Keep Outfit) - ${0#}
+ru В машине, не раздеваясь: ${0}
+es En el coche, con ropa: ${0}
+
+> Car Session (Naked) - ${0#}
+ru В машине, без одежды: ${0}
+es En el coche, sin ropa: ${0}
+
+> Wave Him Off
+ru Отшить его
+es Pasar de él
+
+> THE JACK OF HEARTS
+ru THE JACK OF HEARTS
+es THE JACK OF HEARTS
+
+> Ready to clock in for your stripper shift? Choose your stage outfit:
+ru Готова выйти на смену? Выбери, в чём пойдёшь на сцену:
+es ¿Lista para empezar el turno? Elige qué llevarás en el escenario:
+
+> Clock In (Stage Lingerie)
+ru Выйти на смену (сценическое бельё)
+es Empezar el turno (lencería)
+
+> Clock In (Keep Current Outfit)
+ru Выйти на смену (в своей одежде)
+es Empezar el turno (con tu ropa)
+
+> PRIVATE DANCE
+ru ПРИВАТНЫЙ ТАНЕЦ
+es BAILE PRIVADO
+
+> Invite this patron to a VIP booth? Set your offer:
+ru Позвать этого гостя в VIP-кабинку? Что предложишь:
+es ¿Invitas a este cliente a un reservado VIP? Haz tu oferta:
+
+> Standard Lap Dance - ${0#}
+ru Приватный танец: ${0}
+es Baile privado: ${0}
+
+> VIP Happy Ending - ${0#}
+ru VIP со счастливым концом: ${0}
+es VIP con final feliz: ${0}
+
+> Never Mind
+ru Передумать
+es Olvídalo
+
+> VIP BOOTH
+ru VIP-КАБИНКА
+es RESERVADO VIP
+
+> He's hooked on your dance. Take it further right here in the VIP booth?
+ru Он с тебя глаз не сводит. Продолжить прямо здесь, в кабинке?
+es No te quita los ojos de encima. ¿Vais a más aquí mismo, en el reservado?
+
+> Offer Happy Ending (+${0#})
+ru Предложить счастливый конец (+${0})
+es Ofrecer final feliz (+${0})
+
+> Strip / Tease Layer
+ru Снять ещё что-нибудь
+es Quitarse algo más
+
+> Strip Top (Topless)
+ru Снять верх
+es Quitarse la parte de arriba
+
+> Strip Completely Nude
+ru Снять всё
+es Quitárselo todo
+
+> Restore Outfit
+ru Одеться
+es Vestirse
+
+> Restore Stage Outfit
+ru Снова надеть сценический наряд
+es Volver a ponerse el traje de escena
+
+> Keep Dancing
+ru Танцевать дальше
+es Seguir bailando
+
+> SLUT HUB — MY ESCORT LISTING
+ru SLUT HUB — МОЁ ОБЪЯВЛЕНИЕ
+es SLUT HUB — MI ANUNCIO
+
+> Manage your Lucia incall listing on Slut Hub. Clients will message you for private apartment pole shows, couch lap dances, and full VIP sessions.
+ru Объявление Лусии на Slut Hub. Клиенты пишут, чтобы посмотреть танец на шесте у неё дома, получить приватный танец на диване или полный VIP.
+es El anuncio de Lucia en Slut Hub. Los clientes escriben por un show en la barra de su casa, un baile privado en el sofá o el VIP completo.
+
+> Current status: {0}. Choose your Slut Hub incall rates or pause incoming requests:
+ru Сейчас: {0}. Выбери расценки или поставь заявки на паузу:
+es Ahora: {0}. Elige tus tarifas o pausa las solicitudes:
+
+> ONLINE — Standard Rates ($250-$450)
+ru в сети, обычные цены ($250-$450)
+es en línea, tarifas normales ($250-$450)
+
+> ONLINE — VIP High-Roller Rates ($400-$750)
+ru в сети, VIP-цены для толстых кошельков ($400-$750)
+es en línea, tarifas VIP para bolsillos llenos ($400-$750)
+
+> PAUSED — Listing Offline
+ru на паузе, объявление скрыто
+es en pausa, anuncio oculto
+
+> Go Online — Standard Rates ($250-$450)
+ru Выйти в сеть: обычные цены ($250-$450)
+es Conectarse: tarifas normales ($250-$450)
+
+> Go Online — VIP Rates ($400-$750)
+ru Выйти в сеть: VIP-цены ($400-$750)
+es Conectarse: tarifas VIP ($400-$750)
+
+> Pause My Listing (Offline)
+ru Поставить на паузу
+es Pausar mi anuncio
+
+> APARTMENT CLIENT
+ru КЛИЕНТ НА ДОМУ
+es CLIENTE EN CASA
+
+> {0} is ready on your couch. Give him a private lap dance or jump straight into a full VIP session:
+ru {0} уже на твоём диване. Приватный танец или сразу полный VIP?
+es {0} ya está en tu sofá. ¿Un baile privado o directamente el VIP completo?
+
+> Give Private Lap Dance (Bonus Show)
+ru Приватный танец (бонусом)
+es Baile privado (de regalo)
+
+> Give Private Lap Dance (+${0#})
+ru Приватный танец (+${0})
+es Baile privado (+${0})
+
+> Full VIP Session (+${0#} Upsell)
+ru Полный VIP (доплата +${0})
+es VIP completo (extra de +${0})
+
+> Full VIP Session (+${0#})
+ru Полный VIP (+${0})
+es VIP completo (+${0})
+
+> {0} is ready for a private show at your place. Twerk & strip for cash tips, or start a full VIP session:
+ru {0} ждёт приватного шоу у тебя дома. Тверк и стриптиз за чаевые или сразу полный VIP?
+es {0} espera un show privado en tu casa. ¿Twerking y striptease por propinas o el VIP completo?
+
+> Private Twerk & Strip Show (+3D Tips)
+ru Приватный тверк и стриптиз (+ чаевые)
+es Twerking y striptease privado (+ propinas)
+
+> Private Twerk & Strip Show (+${0#} + Tips)
+ru Приватный тверк и стриптиз (+${0} + чаевые)
+es Twerking y striptease privado (+${0} + propinas)
+
+# ---------------------------------------------------------------- prompts
+
+> Spend Time With {0}
+ru Провести время {0:with}
+es Pasar el rato con {0}
+
+> Send {0} Home
+ru Отправить {0:acc} домой
+es Enviar a {0} a casa
+
+> Entertain {0} (Dance / VIP)
+ru Развлечь {0:acc} (танец / VIP)
+es Entretener a {0} (baile / VIP)
+
+> Kiss {0}
+ru Поцеловать {0:acc}
+es Besar a {0}
+
+> Hug {0}
+ru Обнять {0:acc}
+es Abrazar a {0}
+
+> Dance with {0}
+ru Танцевать {0:with}
+es Bailar con {0}
+
+> Use Bed with {0}
+ru На кровать {0:with}
+es A la cama con {0}
+
+> Use Couch with {0}
+ru На диван {0:with}
+es Al sofá con {0}
+
+> Use Chair with {0}
+ru На стул {0:with}
+es A la silla con {0}
+
+> Use Table with {0}
+ru На стол {0:with}
+es A la mesa con {0}
+
+> Use Counter with {0}
+ru На стойку {0:with}
+es A la encimera con {0}
+
+> Use Wall with {0}
+ru К стене {0:with}
+es Contra la pared con {0}
+
+> Use Front Seat with {0}
+ru На переднее сиденье {0:with}
+es Al asiento delantero con {0}
+
+> Use Backseat with {0}
+ru На заднее сиденье {0:with}
+es Al asiento trasero con {0}
+
+> Use Car Hood with {0}
+ru На капот {0:with}
+es Al capó con {0}
+
+> Use Car Trunk with {0}
+ru На багажник {0:with}
+es Al maletero con {0}
+
+> Use Car Side with {0}
+ru У борта машины {0:with}
+es Contra el coche con {0}
+
+> Use Truck Bed with {0}
+ru В кузов {0:with}
+es A la caja de la camioneta con {0}
+
+> Front Seat with {0}
+ru На переднем сиденье {0:with}
+es En el asiento delantero con {0}
+
+> Backseat with {0}
+ru На заднем сиденье {0:with}
+es En el asiento trasero con {0}
+
+> Truck Bed with {0}
+ru В кузове {0:with}
+es En la caja de la camioneta con {0}
+
+> Start with {0}
+ru Начать {0:with}
+es Empezar con {0}
+
+> Text to Book
+ru Написать и заказать
+es Escribir y reservar
+
+> Text {0} to Book (${1#})
+ru Написать {0:dat} (${1})
+es Escribir a {0} (${1})
+
+> Accept {0} (+${1#})
+ru Принять {0:acc} (+${1})
+es Aceptar a {0} (+${1})
+
+> Manage My Escort Listing
+ru Управлять объявлением
+es Gestionar mi anuncio
+
+> Dance on Pole
+ru Танцевать на шесте
+es Bailar en la barra
+
+> Dance on Pole for Client
+ru Танцевать на шесте для клиента
+es Bailar en la barra para el cliente
+
+> Strip / Restore Outfit
+ru Раздеться / одеться
+es Desvestirse / vestirse
+
+> Stop Dancing
+ru Закончить танец
+es Dejar de bailar
+
+> Next Pole Move
+ru Следующий трюк
+es Siguiente movimiento
+
+> Strip Top
+ru Снять верх
+es Quitarse la parte de arriba
+
+> Strip Naked
+ru Снять всё
+es Quitárselo todo
+
+> Put Outfit Back On
+ru Одеться
+es Vestirse
+
+> Next Dance Style
+ru Сменить танец
+es Cambiar de baile
+
+> Finish Show
+ru Закончить шоу
+es Terminar el show
+
+> Next Twerk Style
+ru Сменить стиль тверка
+es Cambiar de estilo de twerking
+
+> Stop Twerking
+ru Закончить тверк
+es Dejar el twerking
+
+> Negotiate with Client
+ru Поторговаться с клиентом
+es Negociar con el cliente
+
+> Wave Client Off
+ru Отшить клиента
+es Pasar del cliente
+
+> Get In Passenger Seat
+ru Сесть к нему в машину
+es Subir al coche
+
+> Tell Client to Park Here
+ru Попросить остановиться здесь
+es Decirle que aparque aquí
+
+> Cancel & Send Client Away
+ru Отменить и отправить его прочь
+es Cancelar y mandarlo a paseo
+
+> Next Lap Move
+ru Следующее движение
+es Siguiente movimiento de baile
+
+> VIP Happy Ending / Strip
+ru Счастливый конец / раздеться
+es Final feliz / desvestirse
+
+> Finish Dance
+ru Закончить танец
+es Terminar el baile
+
+> Finish Dance (Collect Cash)
+ru Закончить танец (забрать деньги)
+es Terminar el baile (cobrar)
+
+> Finish Dance (+${0#})
+ru Закончить танец (+${0})
+es Terminar el baile (+${0})
+
+> Clock In (Strip Club)
+ru Выйти на смену
+es Empezar el turno
+
+> Clock In at Jack of Hearts
+ru Выйти на смену в Jack of Hearts
+es Empezar el turno en Jack of Hearts
+
+> Perform on Stage Pole
+ru Танцевать у шеста на сцене
+es Bailar en la barra del escenario
+
+> Offer Private Dance
+ru Предложить приватный танец
+es Ofrecer un baile privado
+
+> Clock Out
+ru Закончить смену
+es Terminar el turno
+
+> Leave Private Booth
+ru Выйти из кабинки
+es Salir del reservado
+
+> Another Private Dance
+ru Ещё один приватный танец
+es Otro baile privado
+
+> Flirt
+ru Флирт
+es Ligar
+
+> Flirt ({0})
+ru Флирт ({0})
+es Ligar ({0})
+
+> Greet
+ru Поздороваться
+es Saludar
+
+> Antagonize
+ru Разозлить
+es Provocar
+
+# ---------------------------------------------------------------- dates: toasts
+
+> VICE CITY
+ru ВАЙС-СИТИ
+es VICE CITY
+
+> {0} is waiting outside {1} — go pick her up.
+ru {0} ждёт возле {1}. Поезжай за ней!
+es {0} te espera en {1}. ¡Ve a recogerla!
+
+> {0} is waiting outside {1} — go pick him up.
+ru {0} ждёт возле {1}. Поезжай за ним!
+es {0} te espera en {1}. ¡Ve a recogerlo!
+
+> Here's my location: I'm outside {0}. Come get me ;)
+ru Лови геолокацию: жду возле {0}. Приезжай за мной ;)
+es Te paso mi ubicación: estoy en {0}. Ven a buscarme ;)
+
+> Pick up ~COLOR_MISSION_SIDE~{0}~s~ outside {1}.
+ru Забери ~COLOR_MISSION_SIDE~{0:acc}~s~ возле {1}.
+es Recoge a ~COLOR_MISSION_SIDE~{0}~s~ en {1}.
+
+> Set Marker
+ru Поставить метку
+es Poner marcador
+
+> Head back to your Crosstown apartment — {0} will meet you there for {1} (+${2#}).
+ru Возвращайся в квартиру в Кросстауне: {0} придёт туда. Заказ: {1} (+${2}).
+es Vuelve a tu apartamento de Crosstown: {0} irá allí. Pedido: {1} (+${2}).
+
+> {0} couldn't make it right now — try again.
+ru {0} сейчас не может. Попробуй ещё раз.
+es {0} no puede ahora. Inténtalo otra vez.
+
+> {0} couldn't make it right now — try another listing.
+ru {0} сейчас не может. Попробуй другое объявление.
+es {0} no puede ahora. Prueba con otro anuncio.
+
+> {0} just got to your place for {1} (+${2#})!
+ru {0} уже у тебя. Заказ: {1} (+${2})!
+es {0} ya está en tu casa. Pedido: {1} (+${2}).
+
+> {0} is here at your place for {1} (+${2#})!
+ru {0} уже у тебя дома. Заказ: {1} (+${2})!
+es {0} ya está en tu casa. Pedido: {1} (+${2}).
+
+> {0} met you outside — bring him inside your apartment for {1} (+${2#})!
+ru {0} ждал тебя у входа. Веди его в квартиру. Заказ: {1} (+${2})!
+es {0} te esperaba fuera. Llévalo a tu apartamento. Pedido: {1} (+${2}).
+
+> {0} just got to your place — she's heading in.
+ru {0} уже у тебя, заходит.
+es {0} ha llegado a tu casa y está entrando.
+
+> {0} just got to your place — he's heading in.
+ru {0} уже у тебя, заходит.
+es {0} ha llegado a tu casa y está entrando.
+
+> {0} just pulled up outside your place — she's heading over.
+ru {0} уже возле твоего дома, сейчас подойдёт.
+es {0} acaba de llegar y ya va hacia ti.
+
+> {0} just pulled up outside your place — he's heading over.
+ru {0} уже возле твоего дома, сейчас подойдёт.
+es {0} acaba de llegar y ya va hacia ti.
+
+> {0} is coming with you — take her back to your place.
+ru {0} идёт с тобой. Вези её к себе.
+es {0} va contigo. Llévala a tu casa.
+
+> {0} is coming with you — take him back to your place.
+ru {0} идёт с тобой. Вези его к себе.
+es {0} va contigo. Llévalo a tu casa.
+
+> You left {0} behind.
+ru {0} за тобой не {0?успел|успела}.
+es {0} se quedó atrás.
+
+> {0} headed out happy — open Slut Hub anytime to take another client.
+ru {0} уходит довольный. Следующего клиента можно взять в Slut Hub.
+es {0} se va contento. Abre Slut Hub cuando quieras otro cliente.
+
+> {0} headed home. Open Slut Hub anytime to take another client.
+ru {0} уезжает домой. Следующего клиента можно взять в Slut Hub.
+es {0} se va a casa. Abre Slut Hub cuando quieras otro cliente.
+
+> Paid {0} ${1#} — she's heading home. Hit her up again anytime.
+ru {0} получает ${1} и едет домой. Пиши ей в любое время.
+es {0} cobra ${1} y se va a casa. Escríbele cuando quieras.
+
+> Paid {0} ${1#} — he's heading home. Hit him up again anytime.
+ru {0} получает ${1} и едет домой. Пиши ему в любое время.
+es {0} cobra ${1} y se va a casa. Escríbele cuando quieras.
+
+> {0} is heading home. Hit her up again anytime.
+ru {0} едет домой. Пиши ей в любое время.
+es {0} se va a casa. Escríbele cuando quieras.
+
+> {0} is heading home. Hit him up again anytime.
+ru {0} едет домой. Пиши ему в любое время.
+es {0} se va a casa. Escríbele cuando quieras.
+
+> +${0#} tip from {1}! (Cash: ${2#})
+ru {1} даёт на чай +${0}! (Наличные: ${2})
+es {1} te da +${0} de propina. (Efectivo: ${2})
+
+> {0} paid you +${1#} (Cash: ${2#})
+ru {0} платит тебе +${1} (Наличные: ${2})
+es {0} te paga +${1} (Efectivo: ${2})
+
+> VIP UPSELL PAYOUT
+ru ДОПЛАТА ЗА VIP
+es EXTRA POR EL VIP
+
+> CLIENT PAYOUT
+ru ОПЛАТА ОТ КЛИЕНТА
+es PAGO DEL CLIENTE
+
+> FOLLOWERS
+ru СПУТНИКИ
+es ACOMPAÑANTES
+
+> No active followers found.
+ru За тобой никто не ходит.
+es Nadie te está siguiendo.
+
+> Dismissed 1 follower.
+ru Отпущен один спутник.
+es Se ha ido 1 acompañante.
+
+> Dismissed {0#} followers.
+ru Отпущено спутников: {0}.
+es Acompañantes despedidos: {0}.
+
+> Private Pole Show
+ru танец на шесте
+es show en la barra
+
+> Private Couch Lap Dance
+ru приватный танец на диване
+es baile privado en el sofá
+
+> Full VIP Incall
+ru полный VIP на дому
+es VIP completo en casa
+
+> VIP Incall
+ru VIP на дому
+es VIP en casa
+
+> Private Lap Dance
+ru приватный танец
+es baile privado
+
+# where a date waits: Russian genitive after "возле", Spanish after "en"
+
+> her place in Key Lento
+ru своего дома в Ки-Ленто
+es su casa de Key Lento
+
+> my place in Key Lento
+ru моего дома в Ки-Ленто
+es mi casa de Key Lento
+
+> my houseboat on the bay
+ru моего плавучего дома в заливе
+es mi casa flotante de la bahía
+
+> my boatyard in Key Lento
+ru моей пристани в Ки-Ленто
+es mi astillero de Key Lento
+
+> the spot where we met
+ru места, где мы познакомились
+es el sitio donde nos conocimos
+
+> the club
+ru клуба
+es el club
+
+> Vice City
+ru Вайс-Сити
+es Vice City
+
+> the spot where you met
+ru места вашей встречи
+es el sitio donde os conocisteis
+
+> The Jack of Hearts in Crosstown
+ru The Jack of Hearts в Кросстауне
+es The Jack of Hearts, en Crosstown
+
+> Delights Cabaret in Port Gellhorn
+ru Delights Cabaret в Порт-Геллхорне
+es Delights Cabaret, en Port Gellhorn
+
+> NINE1NINE in Downtown Vice City
+ru NINE1NINE в центре Вайс-Сити
+es NINE1NINE, en el centro de Vice City
+
+> Shore Club in Vice City
+ru Shore Club в Вайс-Сити
+es Shore Club, en Vice City
+
+> your Crosstown Apartment
+ru твоей квартиры в Кросстауне
+es tu apartamento de Crosstown
+
+> your apartment
+ru твоей квартиры
+es tu apartamento
+
+> his houseboat on the bay
+ru своего плавучего дома в заливе
+es su casa flotante de la bahía
+
+> Brian's Boatworks in Key Lento
+ru пристани Брайана в Ки-Ленто
+es el astillero de Brian, en Key Lento
+
+> The Rusty Anchor in Key Lento
+ru The Rusty Anchor в Ки-Ленто
+es The Rusty Anchor, en Key Lento
+
+> Ajax Gym in Vice Beach
+ru Ajax Gym в Вайс-Бич
+es Ajax Gym, en Vice Beach
+
+> Ajax Gym on Vice Beach
+ru Ajax Gym в Вайс-Бич
+es Ajax Gym, en Vice Beach
+
+> Venus Fitness in Ocean Beach
+ru Venus Fitness в Оушен-Бич
+es Venus Fitness, en Ocean Beach
+
+> Venus Fitness on South Beach
+ru Venus Fitness в Саут-Бич
+es Venus Fitness, en South Beach
+
+> Zenith Gym in Downtown Vice City
+ru Zenith Gym в центре Вайс-Сити
+es Zenith Gym, en el centro de Vice City
+
+> Dynamix Fitness in Crosstown
+ru Dynamix Fitness в Кросстауне
+es Dynamix Fitness, en Crosstown
+
+> Ocean Beach Boardwalk
+ru променада Оушен-Бич
+es el paseo de Ocean Beach
+
+> Ocean Beach Promenade
+ru набережной Оушен-Бич
+es el paseo marítimo de Ocean Beach
+
+> Ocean Beach in Vice Beach
+ru пляжа Оушен-Бич
+es la playa de Ocean Beach
+
+> Rico Huxley Hotel
+ru отеля Rico Huxley
+es el hotel Rico Huxley
+
+> The Jack of Hearts
+ru The Jack of Hearts
+es The Jack of Hearts
+
+> NINE1NINE Nightclub
+ru клуба NINE1NINE
+es el club NINE1NINE
+
+> The Vault Nightclub
+ru клуба The Vault
+es el club The Vault
+
+> Doigt d'Or (VYB Club)
+ru Doigt d'Or (клуб VYB)
+es Doigt d'Or (club VYB)
+
+> Shore Club
+ru Shore Club
+es Shore Club
+
+> Delights Cabaret
+ru Delights Cabaret
+es Delights Cabaret
+
+# map marks
+
+> Jason's Place
+ru Дом Джейсона
+es Casa de Jason
+
+> Your Place
+ru Твой дом
+es Tu casa
+
+> VIP Booth
+ru VIP-кабинка
+es Reservado VIP
+
+> Quiet Side Street
+ru Тихий переулок
+es Callejón tranquilo
+
+> Quiet Spot
+ru Тихое место
+es Sitio tranquilo
+
+> Vice Beach Quiet Pull-Off
+ru Тихий съезд в Вайс-Бич
+es Apartadero tranquilo de Vice Beach
+
+> Ocean View Back Lot
+ru Задний двор с видом на океан
+es Aparcamiento trasero con vistas al mar
+
+> Key Lento Cove Pull-Off
+ru Съезд к бухте Ки-Ленто
+es Apartadero de la cala de Key Lento
+
+> Keys Causeway Overlook
+ru Смотровая у дамбы на островах
+es Mirador de la carretera de los Cayos
+
+> Port Gellhorn Motel Back Lot
+ru Двор мотеля в Порт-Геллхорне
+es Patio del motel de Port Gellhorn
+
+> Port Gellhorn Dock Yard
+ru Доки Порт-Геллхорна
+es Muelles de Port Gellhorn
+
+> Bayside Marina Lot
+ru Парковка у марины Бэйсайд
+es Aparcamiento de la marina Bayside
+
+> South Beach Alley
+ru Переулок в Саут-Бич
+es Callejón de South Beach
+
+> Starlet Motel Parking
+ru Парковка мотеля Starlet
+es Aparcamiento del motel Starlet
+
+> Ambrosia Industrial Lot
+ru Промзона Амброзии
+es Polígono industrial de Ambrosia
+
+# ---------------------------------------------------------------- pole, twerk, street clients
+
+> PRIVATE DANCE SHOW
+ru ПРИВАТНОЕ ШОУ
+es SHOW PRIVADO
+
+> Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash
+ru Танец для клиента! [Y/E] сменить танец, [X/G] раздеться, [B] закончить и забрать деньги
+es ¡Bailas para tu cliente! [Y/E] cambiar de baile, [X/G] desvestirse, [B] terminar y cobrar
+
+> STRIPPER POLE
+ru ШЕСТ
+es BARRA
+
+> Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move
+ru Танец на шесте! [Y/E] следующий трюк, [X/G] раздеться, [B] закончить | RB+стики: подвинуться
+es ¡En la barra! [Y/E] siguiente movimiento, [X/G] desvestirse, [B] parar | RB+sticks: moverse
+
+> Follow the ~COLOR_MISSION_SIDE~client~s~ back to his car and press [Y/E] to get in.
+ru Иди за ~COLOR_MISSION_SIDE~клиентом~s~ к его машине и нажми [Y/E], чтобы сесть.
+es Sigue al ~COLOR_MISSION_SIDE~cliente~s~ hasta su coche y pulsa [Y/E] para subir.
+
+> Deal agreed (${0#}, {1}). Follow him back to his car!
+ru Договорились (${0}, {1}). Иди за ним к машине!
+es Trato hecho (${0}, {1}). ¡Síguelo hasta el coche!
+
+> Naked
+ru без одежды
+es sin ropa
+
+> Keep Outfit
+ru не раздеваясь
+es con ropa
+
+> Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~.
+ru Тверкай у дороги, чтобы привлечь ~COLOR_MISSION_SIDE~клиента~s~.
+es Haz twerking junto a la calle para atraer a un ~COLOR_MISSION_SIDE~cliente~s~.
+
+> STREET SOLICITING
+ru В ПОИСКАХ КЛИЕНТА
+es BUSCANDO CLIENTES
+
+> Twerking on the street! Wait for a guy to pull up.
+ru Ты тверкаешь у дороги. Подожди, пока кто-нибудь притормозит.
+es Haces twerking en la calle. Espera a que alguien pare.
+
+> TWERK
+ru ТВЕРК
+es TWERKING
+
+> Twerking! [Y/E] Next Style, [B] Stop
+ru Тверк! [Y/E] сменить стиль, [B] закончить
+es ¡Twerking! [Y/E] cambiar de estilo, [B] parar
+
+> OUTFIT
+ru ОДЕЖДА
+es ROPA
+
+> Stage outfit restored
+ru Сценический наряд снова на тебе
+es Vuelves a llevar el traje de escena
+
+> Outfit restored
+ru Ты снова в своей одежде
+es Vuelves a llevar tu ropa
+
+> Top removed
+ru Верх снят
+es Sin la parte de arriba
+
+> Full nude
+ru Одежды больше нет
+es Sin nada de ropa
+
+> A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over.
+ru ~COLOR_MISSION_SIDE~Клиент~s~ тебя заметил. Подожди, пока он остановится.
+es Un ~COLOR_MISSION_SIDE~cliente~s~ te ha visto. Espera a que pare.
+
+> CLIENT APPROACHING
+ru КЛИЕНТ ЕДЕТ
+es SE ACERCA UN CLIENTE
+
+> A guy spotted you and is pulling over!
+ru Кто-то заметил тебя и притормаживает!
+es ¡Un tipo te ha visto y está parando!
+
+> {0} spotted you and is pulling up!
+ru {0} заметил тебя и притормаживает!
+es ¡{0} te ha visto y está parando!
+
+> A ~COLOR_MISSION_SIDE~client~s~ pulled over and is walking over to you.
+ru ~COLOR_MISSION_SIDE~Клиент~s~ остановился и идёт к тебе.
+es Un ~COLOR_MISSION_SIDE~cliente~s~ ha parado y viene hacia ti.
+
+> CLIENT PULLED OVER
+ru КЛИЕНТ ОСТАНОВИЛСЯ
+es EL CLIENTE HA PARADO
+
+> A guy stopped his car and is walking over to talk to you!
+ru Он вышел из машины и идёт к тебе поговорить!
+es ¡Ha bajado del coche y viene a hablar contigo!
+
+> Talk to the ~COLOR_MISSION_SIDE~client~s~ to negotiate.
+ru Поговори с ~COLOR_MISSION_SIDE~клиентом~s~ о цене.
+es Habla del precio con el ~COLOR_MISSION_SIDE~cliente~s~.
+
+> CLIENT READY
+ru КЛИЕНТ ЖДЁТ
+es EL CLIENTE ESPERA
+
+> Press [Y/E] to negotiate, or [X/G] to wave him off.
+ru [Y/E] поторговаться, [X/G] отшить.
+es [Y/E] negociar, [X/G] pasar de él.
+
+> Drive to a ~COLOR_MISSION_SIDE~secluded spot~s~ and park.
+ru Езжай в ~COLOR_MISSION_SIDE~укромное место~s~ и припаркуйся.
+es Conduce hasta un ~COLOR_MISSION_SIDE~sitio apartado~s~ y aparca.
+
+> Ride with the ~COLOR_MISSION_SIDE~client~s~ to a secluded spot.
+ru Доедь с ~COLOR_MISSION_SIDE~клиентом~s~ до укромного места.
+es Ve con el ~COLOR_MISSION_SIDE~cliente~s~ hasta un sitio apartado.
+
+> Parking for your session...
+ru Паркуемся...
+es Aparcando...
+
+> Start inside the car, or step out and lead the ~COLOR_MISSION_SIDE~client~s~ to a spot (hood, wall, or street).
+ru Начни прямо в машине или выйди и отведи ~COLOR_MISSION_SIDE~клиента~s~, куда хочешь: капот, стена, улица.
+es Empieza en el coche o baja y lleva al ~COLOR_MISSION_SIDE~cliente~s~ adonde quieras: capó, pared o calle.
+
+> SECLUDED SPOT
+ru УКРОМНОЕ МЕСТО
+es SITIO APARTADO
+
+> Start in the car, or step out so he follows you to the hood, a wall, or the street!
+ru Начни в машине или выйди, и он пойдёт за тобой: к капоту, к стене или просто на улицу.
+es Empieza en el coche o baja y te seguirá al capó, a una pared o a la calle.
+
+> Lead the ~COLOR_MISSION_SIDE~client~s~ to the car hood, a wall, or any street spot and press [Y/E].
+ru Отведи ~COLOR_MISSION_SIDE~клиента~s~ к капоту, к стене или в любое место на улице и нажми [Y/E].
+es Lleva al ~COLOR_MISSION_SIDE~cliente~s~ al capó, a una pared o a cualquier sitio de la calle y pulsa [Y/E].
+
+> You called it off. Client is heading back to his car.
+ru Ты передумала. Клиент возвращается к машине.
+es Has cambiado de idea. El cliente vuelve a su coche.
+
+> ESCORT PAYOUT
+ru ОПЛАТА
+es PAGO
+
+> Client paid you +${0#} (Cash: ${1#})
+ru Клиент заплатил +${0} (Наличные: ${1})
+es El cliente te paga +${0} (Efectivo: ${1})
+
+# ---------------------------------------------------------------- strip club
+
+> Give your ~COLOR_MISSION_SIDE~client~s~ a private lap dance — or press [X/G] to upsell a ~COLOR_MONEY~VIP Happy Ending~s~.
+ru Станцуй ~COLOR_MISSION_SIDE~клиенту~s~ приватный танец или нажми [X/G] и предложи ~COLOR_MONEY~счастливый конец~s~.
+es Haz un baile privado a tu ~COLOR_MISSION_SIDE~cliente~s~ o pulsa [X/G] y ofrécele un ~COLOR_MONEY~final feliz~s~.
+
+> PRIVATE LAP DANCE
+ru ПРИВАТНЫЙ ТАНЕЦ
+es BAILE PRIVADO
+
+> Dancing for {0}! [Y/E] Next Move | [X/G] VIP Happy Ending (+$250) / Strip | [B] Finish | RB+Sticks: Move
+ru {0} смотрит твой танец! [Y/E] следующее движение | [X/G] счастливый конец (+$250) / раздеться | [B] закончить | RB+стики: подвинуться
+es ¡Bailas para {0}! [Y/E] siguiente movimiento | [X/G] final feliz (+$250) / desvestirse | [B] terminar | RB+sticks: moverse
+
+> SHIFT COMPLETE
+ru СМЕНА ОКОНЧЕНА
+es TURNO TERMINADO
+
+> Clocked out! Earned ${0#} (${1#} tips, {2#} dances, {3#} VIP)
+ru Смена окончена! Заработано ${0} (чаевые: ${1}, танцы: {2}, VIP: {3})
+es ¡Fin del turno! Has ganado ${0} (propinas: ${1}, bailes: {2}, VIP: {3})
+
+> VIP PAYOUT
+ru ОПЛАТА ЗА VIP
+es PAGO DEL VIP
+
+> You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor.
+ru Ты в ~COLOR_MISSION_SIDE~VIP-кабинке~s~. Нажми [Y/E], чтобы ~COLOR_MISSION_SIDE~выйти~s~ обратно в зал.
+es Estás en el ~COLOR_MISSION_SIDE~reservado VIP~s~. Pulsa [Y/E] para ~COLOR_MISSION_SIDE~salir~s~ y volver a la sala.
+
+> Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~.
+ru Танцуй у ~COLOR_MISSION_SIDE~шеста~s~ за чаевые или пригласи гостя на ~COLOR_MISSION_SIDE~приватный танец~s~.
+es Baila en la ~COLOR_MISSION_SIDE~barra~s~ por propinas o invita a un cliente a un ~COLOR_MISSION_SIDE~baile privado~s~.
+
+> Jump onto the ~COLOR_MISSION_SIDE~stage~s~ to work the pole for tips, or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~.
+ru Запрыгивай на ~COLOR_MISSION_SIDE~сцену~s~ и танцуй у шеста за чаевые или пригласи гостя на ~COLOR_MISSION_SIDE~приватный танец~s~.
+es Sube al ~COLOR_MISSION_SIDE~escenario~s~ y baila en la barra por propinas o invita a un cliente a un ~COLOR_MISSION_SIDE~baile privado~s~.
+
+> SHIFT STARTED
+ru СМЕНА НАЧАЛАСЬ
+es EMPIEZA EL TURNO
+
+> Clocked in at {0}! Jump up on stage to work the poles, or approach a guy for a private dance.
+ru Ты на смене в {0}! Поднимайся на сцену к шесту или подойди к гостю и предложи приватный танец.
+es ¡Turno en {0}! Sube al escenario a bailar en la barra o acércate a un cliente y ofrécele un baile privado.
+
+> No private VIP booth seat found nearby right now.
+ru Свободной VIP-кабинки поблизости сейчас нет.
+es Ahora mismo no hay reservados VIP libres cerca.
+
+> VIP TEASE
+ru VIP-СТРИПТИЗ
+es STRIPTEASE VIP
+
+> Top removed!
+ru Верх снят!
+es ¡Fuera la parte de arriba!
+
+> Fully nude!
+ru Одежды больше нет!
+es ¡Fuera toda la ropa!
+
+> DANCE TIP
+ru ЧАЕВЫЕ ЗА ТАНЕЦ
+es PROPINA POR EL BAILE
+
+> POLE TIP
+ru ЧАЕВЫЕ ЗА ШЕСТ
+es PROPINA POR LA BARRA
+
+> PRIVATE DANCE PAYOUT
+ru ОПЛАТА ЗА ПРИВАТНОЕ ШОУ
+es PAGO DEL SHOW PRIVADO
+
+> POLE SHOW PAYOUT
+ru ОПЛАТА ЗА ШЕСТ
+es PAGO DEL SHOW EN LA BARRA
+
+> LAP DANCE PAYOUT
+ru ОПЛАТА ЗА ТАНЕЦ
+es PAGO DEL BAILE
+
+> LAP DANCE
+ru ПРИВАТНЫЙ ТАНЕЦ
+es BAILE PRIVADO
+
+> STAGE TIP
+ru ЧАЕВЫЕ СО СЦЕНЫ
+es PROPINA DEL ESCENARIO
+
+> Perform on the ~COLOR_MISSION_SIDE~stage pole~s~ to hype the crowd and earn ~COLOR_MONEY~cash tips~s~.
+ru Танцуй у ~COLOR_MISSION_SIDE~шеста~s~, заводи зал и собирай ~COLOR_MONEY~чаевые~s~.
+es Baila en la ~COLOR_MISSION_SIDE~barra~s~, anima a la sala y gana ~COLOR_MONEY~propinas~s~.
+
+> Enjoy the ~COLOR_MISSION_SIDE~private lap dance~s~ — or press [X/G] to offer a ~COLOR_MONEY~VIP Happy Ending~s~.
+ru Продолжай ~COLOR_MISSION_SIDE~приватный танец~s~ или нажми [X/G] и предложи ~COLOR_MONEY~счастливый конец~s~.
+es Sigue con el ~COLOR_MISSION_SIDE~baile privado~s~ o pulsa [X/G] y ofrece un ~COLOR_MONEY~final feliz~s~.
+
+> PRIVATE VIP BOOTH
+ru VIP-КАБИНКА
+es RESERVADO VIP
+
+> [Y/E] Next Move  |  [X/G] VIP Happy Ending (+$250)  |  [B] Finish  |  RB+Sticks: Move
+ru [Y/E] следующее движение  |  [X/G] счастливый конец (+$250)  |  [B] закончить  |  RB+стики: подвинуться
+es [Y/E] siguiente movimiento  |  [X/G] final feliz (+$250)  |  [B] terminar  |  RB+sticks: moverse
+
+> BACK ON THE FLOOR
+ru СНОВА В ЗАЛЕ
+es DE VUELTA EN LA SALA
+
+> Returned to the main club floor.
+ru Ты вернулась в общий зал.
+es Has vuelto a la sala principal.
+
+> +${0#} tip from the crowd! (Shift Tips: ${1#} | Cash: ${2#})
+ru Зал накидал +${0}! (За смену: ${1} | Наличные: ${2})
+es ¡La sala te lanza +${0}! (Turno: ${1} | Efectivo: ${2})
+
+> Earned +${0#} (Cash: ${1#})
+ru Заработано +${0} (Наличные: ${1})
+es Has ganado +${0} (Efectivo: ${1})
+
+# ---------------------------------------------------------------- scenes
+
+> INTIMACY
+ru INTIMACY
+es INTIMACY
+
+> Wait until your date is following you and both of you are free.
+ru Подожди, пока девушка пойдёт за тобой и вы оба освободитесь.
+es Espera a que tu cita te siga y los dos estéis libres.
+
+> Flirt with her or invite her first.
+ru Сначала пофлиртуй с ней или пригласи её.
+es Primero liga con ella o invítala.
+
+> Your date is no longer here.
+ru Её уже здесь нет.
+es Tu cita ya no está aquí.
+
+> INTIMACY - MISSING PACK
+ru INTIMACY: НЕТ НАБОРА
+es INTIMACY: FALTA UN PAQUETE
+
+> INTIMACY - MISSING PACKS
+ru INTIMACY: НЕТ НАБОРОВ
+es INTIMACY: FALTAN PAQUETES
+
+> No '{0}' furniture animation pack found in mods\intimacy\packs\!
+ru В папке mods\intimacy\packs\ нет набора «{0}»!
+es No hay ningún paquete «{0}» en mods\intimacy\packs\.
+
+> Animation packs not found! Extract mods\intimacy\packs\ into your LARP folder or reinstall via BBC Mod Manager.
+ru Наборы анимаций не найдены! Верни папку mods\intimacy\packs\ в каталог игры.
+es ¡No hay paquetes de animaciones! Vuelve a poner la carpeta mods\intimacy\packs\ junto al juego.
+
+> {0} [1/{1#}] | [/]: stage | \/Ins (L1/LB+X/A): pack | L1/LB+Circle/B: exit
+ru {0} [1/{1}] | [ ]: поза | \/Ins (L1/LB+X/A): набор | L1/LB+круг/B: выход
+es {0} [1/{1}] | [ ]: postura | \/Ins (L1/LB+X/A): paquete | L1/LB+círculo/B: salir
+
+> [Bed] {0}
+ru [Кровать] {0}
+es [Cama] {0}
+
+> [Couch] {0}
+ru [Диван] {0}
+es [Sofá] {0}
+
+> [Chair] {0}
+ru [Стул] {0}
+es [Silla] {0}
+
+> [Table] {0}
+ru [Стол] {0}
+es [Mesa] {0}
+
+> [Wall] {0}
+ru [Стена] {0}
+es [Pared] {0}
+
+> [Front Seat] {0}
+ru [Переднее сиденье] {0}
+es [Asiento delantero] {0}
+
+> [Backseat] {0}
+ru [Заднее сиденье] {0}
+es [Asiento trasero] {0}
+
+> Pack {0#}/{1#}: {2} | {3}
+ru Набор {0}/{1}: {2} | {3}
+es Paquete {0}/{1}: {2} | {3}
+
+> {0} [Keep Outfits]
+ru {0} [в одежде]
+es {0} [con ropa]
+
+> {0} [Bikini]
+ru {0} [бикини]
+es {0} [bikini]
+
+> {0} [Nude]
+ru {0} [без одежды]
+es {0} [sin ropa]
+
+> {0} (Pack {1#}/{2#}) — {3} [{4#}/{5#}]
+ru {0} (набор {1}/{2}) — {3} [{4}/{5}]
+es {0} (paquete {1}/{2}) — {3} [{4}/{5}]
+
+> {0} [{1#}/{2#}] (Pack {3#}/{4#})
+ru {0} [{1}/{2}] (набор {3}/{4})
+es {0} [{1}/{2}] (paquete {3}/{4})
+
+> {0} [{1#}/{2#}]
+ru {0} [{1}/{2}]
+es {0} [{1}/{2}]
+
+> Scene ended - outfits & controls restored
+ru Сцена окончена, одежда и управление вернулись
+es Escena terminada: ropa y controles restaurados
+
+> Ending scene...
+ru Заканчиваем...
+es Terminando...
+
+> No partner NPC nearby
+ru Рядом никого нет
+es No hay nadie cerca
+
+> No partner NPC nearby (within 8m)
+ru В радиусе 8 м никого нет
+es No hay nadie a menos de 8 m
+
+> Speed: {0}x
+ru Скорость: {0}x
+es Velocidad: {0}x
+
+> CAMERA
+ru КАМЕРА
+es CÁMARA
+
+> Game Camera
+ru Игровая камера
+es Cámara del juego
+
+> Scene Free Orbit
+ru Свободный облёт
+es Órbita libre
+
+> Cinematic Close-Up
+ru Крупный план
+es Primer plano
+
+> {0} POV
+ru От лица {0:gen}
+es Vista de {0}
+
+> Keep Outfits
+ru В одежде
+es Con ropa
+
+> Mandy's Bikini
+ru Бикини Мэнди
+es El bikini de Mandy
+
+> Partner's Outfit
+ru В её одежде
+es Con su ropa
+
+> Original Outfits
+ru Как были одеты
+es Ropa original
+
+> Top Off
+ru Без верха
+es Sin la parte de arriba
+
+> Completely Nude
+ru Без одежды
+es Sin nada de ropa
+
+> POSITION
+ru ПОЗИЦИЯ
+es POSICIÓN
+
+> Pole dance position reset
+ru Позиция у шеста сброшена
+es Posición en la barra restablecida
+
+> Lap dance position reset
+ru Позиция танца сброшена
+es Posición del baile restablecida
+
+> Scene position reset
+ru Сцена на исходном месте
+es Escena en su sitio original
+
+> Actor position reset
+ru Персонаж на исходном месте
+es Personaje en su sitio original
+
+> Nudge target: {0}
+ru Двигаем: {0}
+es Mover: {0}
+
+> Whole Scene (Both)
+ru вся сцена
+es toda la escena
+
+> Player (Lucia)
+ru Лусия
+es Lucia
+
+> Player (Jason)
+ru Джейсон
+es Jason
+
+> ACCESSORY
+ru АКСЕССУАР
+es ACCESORIO
+
+> ViceHook is unavailable.
+ru ViceHook не найден.
+es No se encuentra ViceHook.
+
+> Strap-on (short)
+ru Страпон (короткий)
+es Strap-on (corto)
+
+> Strap-on (long)
+ru Страпон (длинный)
+es Strap-on (largo)
+
+> Angle {0} deg
+ru Угол {0}°
+es Ángulo {0}°
+
+> Model unavailable. Try Num 1 or Num 3.
+ru Модель недоступна. Попробуй Num 1 или Num 3.
+es Modelo no disponible. Prueba Num 1 o Num 3.
+
+> KISS
+ru ПОЦЕЛУЙ
+es BESO
+
+> The ground is too uneven here.
+ru Здесь слишком неровно.
+es El suelo está muy desnivelado.
+
+> There's no room for that here.
+ru Здесь слишком тесно.
+es Aquí no hay sitio.
+
+> She smiles and stays close to you.
+ru Она улыбается и остаётся рядом.
+es Sonríe y se queda a tu lado.
+
+> She holds you a little longer than she had to.
+ru Она обнимает чуть дольше, чем нужно.
+es Te abraza un poco más de lo necesario.
+
+> She laughs and catches her breath.
+ru Она смеётся и переводит дух.
+es Se ríe y recupera el aliento.
+
+> She takes your hand and doesn't let go.
+ru Она берёт тебя за руку и не отпускает.
+es Te coge de la mano y no la suelta.
+
+# ---------------------------------------------------------------- flirting
+
+> CLUB FLIRT
+ru ФЛИРТ В КЛУБЕ
+es LIGUE EN EL CLUB
+
+> VICE CITY FLIRT
+ru ФЛИРТ В ВАЙС-СИТИ
+es LIGUE EN VICE CITY
+
+> FLIRT
+ru ФЛИРТ
+es LIGUE
+
+> Jack of Hearts
+ru Jack of Hearts
+es Jack of Hearts
+
+> NINE1NINE
+ru NINE1NINE
+es NINE1NINE
+
+> The Vault
+ru The Vault
+es The Vault
+
+> Doigt d'Or
+ru Doigt d'Or
+es Doigt d'Or
+
+> Malibu Club
+ru Malibu Club
+es Malibu Club
+
+> Vice Strip Club
+ru Vice Strip Club
+es Vice Strip Club
+
+> The Rusty Anchor
+ru The Rusty Anchor
+es The Rusty Anchor
+
+> Thirty Wolf
+ru Thirty Wolf
+es Thirty Wolf
+
+> Jacob's Tavern
+ru Jacob's Tavern
+es Jacob's Tavern
+
+> She catches your eye. How do you play it?
+ru Вы встретились взглядом. Как подкатишь?
+es Cruzáis la mirada. ¿Cómo le entras?
+
+> Smooth Flirt (Safer)
+ru Мягко (надёжнее)
+es Con tacto (más seguro)
+
+> Bold Invite Home (Riskier)
+ru Сразу позвать домой (рискованно)
+es Invitarla a casa ya (arriesgado)
+
+> Walk Away
+ru Уйти
+es Irse
+
+> She catches your eye across the club floor. How do you make your move?
+ru Она ловит твой взгляд через весь танцпол. Твой ход?
+es Te mira desde el otro lado de la pista. ¿Cómo le entras?
+
+> You catch her eye on the street. Shoot your shot:
+ru Вы переглянулись на улице. Твой шанс:
+es Os cruzáis la mirada en la calle. Es tu momento:
+
+> Smooth Line — Offer Her a Drink
+ru Мягко: угостить её коктейлем
+es Con tacto: invitarla a una copa
+
+> Smooth Compliment — Invite Her Along
+ru Мягко: сделать комплимент и позвать с собой
+es Con tacto: un cumplido y que venga contigo
+
+> Smooth Line — Offer a Drink & Invite Her Out
+ru Мягко: угостить и позвать прогуляться
+es Con tacto: una copa y a dar una vuelta
+
+> Smooth Compliment — Spit Game & Invite Her
+ru Мягко: комплимент, пара шуток, приглашение
+es Con tacto: un cumplido, un poco de labia y la invitas
+
+> Bold Move — Ask Her to Ditch Her Plans
+ru Смело: предложить бросить все планы
+es Con morro: que deje sus planes por ti
+
+> Bold Move — Ask to Take Her Straight Home
+ru Смело: предложить сразу поехать к тебе
+es Con morro: proponerle ir directos a tu casa
+
+> Bold Move — Invite Her Straight Back to Yours
+ru Смело: сразу позвать к себе
+es Con morro: invitarla ya a tu casa
+
+> INTEREST {0#} / {1#}
+ru ИНТЕРЕС {0} / {1}
+es INTERÉS {0} / {1}
+
+> REJECTED AT THE CLUB
+ru ОТШИЛИ В КЛУБЕ
+es CALABAZAS EN EL CLUB
+
+> REJECTED
+ru ОТШИЛИ
+es CALABAZAS
+
+> REPLY
+ru ОТВЕТ
+es RESPUESTA
+
+> Hi there!
+ru Привет!
+es ¡Hola!
+
+> Get away from me!
+ru Да отстань ты от меня!
+es ¡Déjame en paz!
+
+> She's into you — she's leaving the club with you! Take her back to your place.
+ru Ты ей понравился, она уходит из клуба с тобой! Вези её к себе.
+es Le gustas: ¡se va del club contigo! Llévala a tu casa.
+
+> Smooth work! She's following you out of the club — head to your car or crib.
+ru Чисто сработано! Она выходит из клуба за тобой. Веди её в машину или домой.
+es ¡Qué arte! Sale del club contigo. Llévala al coche o a casa.
+
+> You charmed her right off the floor — lead her outside and take her home.
+ru Она ушла с танцпола ради тебя. Веди её на улицу и вези домой.
+es La has sacado de la pista con pura labia. Sal con ella y llévala a casa.
+
+> Smooth rizz! She's coming with you — take her back to your place (or find a quiet car/wall).
+ru Вот это харизма! Она идёт с тобой. Вези её к себе или найди тихое местечко.
+es ¡Menudo rollo tienes! Se va contigo. Llévala a casa o busca un rincón tranquilo.
+
+> She's all yours — lead her to your car and head back to your crib.
+ru Она твоя. Веди её к машине, и поезжайте к тебе.
+es Es toda tuya. Llévala al coche y tirad para tu casa.
+
+> Clean pickup! She's following you now — GPS set to your nearest safehouse.
+ru Красиво подкатил! Она идёт за тобой, маршрут до ближайшего дома уже на карте.
+es ¡Ligue limpio! Ya te sigue, y el GPS marca tu casa más cercana.
+
+> "Not tonight, honey. Save the lines for someone else."
+ru «Не сегодня, дорогуша. Прибереги свои подкаты для другой».
+es «Esta noche no, cariño. Guárdate el numerito para otra».
+
+> She rolls her eyes and waves you off across the club floor.
+ru Она закатывает глаза и отмахивается от тебя на весь клуб.
+es Pone los ojos en blanco y te despacha delante de todo el club.
+
+> "Nice try, big guy. I'm not leaving the club with you."
+ru «Хорошая попытка, здоровяк. Но с тобой я никуда не пойду».
+es «Buen intento, grandullón. Contigo no me voy a ningún lado».
+
+> Rejected! She laughs you off and turns back to the music.
+ru Мимо! Она смеётся и снова поворачивается к музыке.
+es ¡Fallaste! Se ríe y vuelve a la música.
+
+> "Keep walking, pal. Not interested."
+ru «Иди куда шёл, приятель. Не интересно».
+es «Sigue tu camino, amigo. No me interesa».
+
+> She scoffs, shakes her head, and brushes right past you.
+ru Она фыркает, качает головой и проходит мимо.
+es Resopla, niega con la cabeza y pasa de largo.
+
+> "Seriously? Try that line on someone else."
+ru «Серьёзно? Испытай этот подкат на ком-нибудь другом».
+es «¿En serio? Prueba esa frase con otra».
+
+> Curved! She waves you off and keeps moving down the block.
+ru Отворот-поворот! Она отмахивается и идёт дальше.
+es ¡Cobra! Te aparta con la mano y sigue calle abajo.
+
+> She likes your style. She's coming along: show her the city.
+ru Ей нравится твой стиль. Она идёт с тобой, покажи ей город.
+es Le gusta tu estilo. Se viene contigo: enséñale la ciudad.
+
+> You clicked right away. She's following you, so take her for a drive.
+ru Вы сразу нашли общий язык. Она идёт с тобой, прокати её по городу.
+es Habéis conectado al instante. Te sigue: llévala a dar una vuelta.
+
+> She laughs and links arms with you. The night is yours.
+ru Она смеётся и берёт тебя под руку. Эта ночь ваша.
+es Se ríe y te coge del brazo. La noche es vuestra.
+
+> "You're sweet, but not tonight."
+ru «Ты милая, но не сегодня».
+es «Eres un encanto, pero esta noche no».
+
+> She smiles, shakes her head and moves on.
+ru Она улыбается, качает головой и идёт дальше.
+es Sonríe, niega con la cabeza y sigue su camino.
+
+> "Sorry, I've got plans." She waves and walks off.
+ru «Прости, у меня планы». Она машет рукой и уходит.
+es «Lo siento, tengo planes». Se despide con la mano y se va.
+
+> "In your dreams, creep! Get lost!"
+ru «Мечтай, извращенец! Проваливай!»
+es «¡Ni en sueños, baboso! ¡Piérdete!»
+
+> She flips you off and walks straight away.
+ru Она показывает тебе средний палец и уходит.
+es Te enseña el dedo y se larga.
+
+> "Way too forward. Back off!"
+ru «Полегче на поворотах. Отвали!»
+es «Vas demasiado rápido. ¡Aparta!»
+
+> "Wow. Try that again, slower."
+ru «Ого. А теперь то же самое, но помедленнее».
+es «Vaya. Repítelo, pero más despacio».
+
+> "Straight to that? You'll have to do better."
+ru «Так сразу? Придётся постараться получше».
+es «¿Así, de golpe? Tendrás que esforzarte más».
+
+> "Cute. But it's not going to be that easy."
+ru «Мило. Но так просто не получится».
+es «Qué mono. Pero no va a ser tan fácil».
+
+> "Hm. Not sold yet. What else you got?"
+ru «Хм. Пока не впечатляет. Что ещё у тебя есть?»
+es «Mmm. Aún no me convences. ¿Qué más tienes?»
+
+> "That line? Really? Okay, talk to me."
+ru «И это твой подкат? Серьёзно? Ладно, рассказывай».
+es «¿Esa frase? ¿De verdad? Venga, cuéntame».
+
+> She smiles. That landed.
+ru Она улыбается. Попал в точку.
+es Sonríe. Has acertado.
+
+> She laughs. Keep going.
+ru Она смеётся. Продолжай.
+es Se ríe. Sigue así.
+
+> She steps a little closer.
+ru Она подходит чуть ближе.
+es Se acerca un poco más.
+
+> She looks away. Wrong move.
+ru Она отводит взгляд. Мимо.
+es Aparta la mirada. Mal movimiento.
+
+> "Uh... okay." That didn't land.
+ru «Э-э… ладно». Не зашло.
+es «Eh... vale». No ha colado.
+
+> She checks her phone. You're losing her.
+ru Она проверяет телефон. Ты её теряешь.
+es Mira el móvil. La estás perdiendo.
+
+> "Let me guess, you say that to every girl out here."
+ru «Дай угадаю: ты всем девушкам это говоришь».
+es «A ver si adivino: eso se lo dices a todas».
+
+> "Only the ones who'd call me out on it."
+ru «Только тем, кто меня на этом поймает».
+es «Solo a las que me pillan».
+
+> "Yeah, and it usually works."
+ru «Ага, и обычно срабатывает».
+es «Sí, y suele funcionar».
+
+> "I've had a really long day. I'm not in the mood for games."
+ru «У меня был очень длинный день. Мне не до игр».
+es «He tenido un día larguísimo. No estoy para jueguecitos».
+
+> "Fair. Want to tell me about it?"
+ru «Понимаю. Хочешь рассказать?»
+es «Normal. ¿Quieres contármelo?»
+
+> "Come on, smile a little."
+ru «Да ладно, улыбнись хоть чуть-чуть».
+es «Venga, sonríe un poco».
+
+> "So what do you even do?" She sounds actually curious.
+ru «И чем ты вообще занимаешься?» Кажется, ей правда интересно.
+es «¿Y tú a qué te dedicas?» Parece curiosidad de verdad.
+
+> "Odd jobs. Nothing I'd brag about."
+ru «Да так, подработки. Хвастаться нечем».
+es «Chapuzas. Nada de lo que presumir».
+
+> "I'm kind of a big deal around here."
+ru «Я тут, вообще-то, важная шишка».
+es «Por aquí soy todo un personaje».
+
+> "Okay, make me laugh. You've got one shot."
+ru «Ладно, рассмеши меня. Одна попытка».
+es «Vale, hazme reír. Tienes un intento».
+
+> "I practiced this in the mirror. It went better there."
+ru «Я репетировал перед зеркалом. Там выходило лучше».
+es «Lo ensayé delante del espejo. Allí salía mejor».
+
+> "I'm not really the funny type."
+ru «Да я как-то не по шуткам».
+es «No soy muy gracioso, la verdad».
+
+> She looks you up and down. "You always dress like that?"
+ru Она оглядывает тебя с ног до головы. «Ты всегда так одеваешься?»
+es Te mira de arriba abajo. «¿Siempre vistes así?»
+
+> "This is me making an effort."
+ru «Это я ещё старался».
+es «Y eso que hoy me he esforzado».
+
+> "You're one to talk."
+ru «На себя посмотри».
+es «Pues anda que tú».
+
+> "My friends are waiting for me, you know."
+ru «Меня, между прочим, подруги ждут».
+es «Oye, que me esperan mis amigas».
+
+> "Then I'll be quick. One minute, and you decide."
+ru «Тогда я быстро. Одна минута, а дальше решаешь ты».
+es «Seré rápido. Un minuto y decides tú».
+
+> "Forget them, they can wait."
+ru «Забудь про них, подождут».
+es «Olvídate de ellas, que esperen».
+
+> "My ex had that same confidence. Didn't end well."
+ru «У моего бывшего была такая же самоуверенность. Кончилось плохо».
+es «Mi ex iba así de sobrado. No acabó bien».
+
+> "Then let's go slow. No pressure."
+ru «Тогда не будем спешить. Без давления».
+es «Pues vamos despacio. Sin presión».
+
+> "Sounds like he couldn't handle you."
+ru «Похоже, он с тобой просто не справился».
+es «Se ve que no pudo contigo».
+
+> "I just moved here. I barely know the city."
+ru «Я только переехала. Города почти не знаю».
+es «Acabo de mudarme. Casi no conozco la ciudad».
+
+> "What made you pick Vice City?"
+ru «А почему именно Вайс-Сити?»
+es «¿Y por qué elegiste Vice City?»
+
+> "It's easy. Just stick with me."
+ru «Всё просто: держись меня».
+es «Es fácil. Tú pégate a mí».
+
+> She tries not to smile. "You don't give up, do you?"
+ru Она старается не улыбаться. «Ты не сдаёшься, да?»
+es Intenta no sonreír. «No te rindes, ¿eh?»
+
+> "Say the word and I'm gone. But you're smiling."
+ru «Одно слово, и я уйду. Но ты улыбаешься».
+es «Dímelo y me voy. Pero estás sonriendo».
+
+> "Never. I always get what I want."
+ru «Никогда. Я всегда получаю, что хочу».
+es «Nunca. Siempre consigo lo que quiero».
+
+> "I like people who do crazy stuff. You look kind of safe."
+ru «Люблю тех, кто творит безумства. А ты какой-то… безопасный».
+es «Me gusta la gente que hace locuras. Tú pareces muy formal».
+
+> "Give me a day and I'll ruin that opinion."
+ru «Дай мне один день, и ты передумаешь».
+es «Dame un día y te cambio esa opinión».
+
+> "Safe is good. I'm in bed by ten."
+ru «Безопасный это хорошо. Я в десять уже сплю».
+es «Ser formal está bien. A las diez ya estoy durmiendo».
+
+> "I hate when people only talk about themselves."
+ru «Ненавижу, когда люди говорят только о себе».
+es «Odio a la gente que solo habla de sí misma».
+
+> "Then your turn. What are you into?"
+ru «Тогда твоя очередь. Что любишь ты?»
+es «Pues te toca. ¿Qué te gusta a ti?»
+
+> "Same. Like this one time, I..."
+ru «Я тоже. Вот у меня однажды был случай…»
+es «Yo igual. Mira, una vez yo...»
+
+> "You seem nervous." She says it kindly.
+ru «Ты, кажется, волнуешься». Она говорит это по-доброму.
+es «Pareces nervioso». Lo dice con cariño.
+
+> "A little. You're kind of intimidating."
+ru «Немного. Ты слегка пугаешь».
+es «Un poco. Impones bastante».
+
+> "Me? Nervous? Please."
+ru «Я? Волнуюсь? Я тебя умоляю».
+es «¿Yo? ¿Nervioso? Por favor».
+
+# what the current lap dance move is called
+
+> Front Lap Dance
+ru Лицом к нему
+es De cara a él
+
+> Front Tease Flourish
+ru Лицом к нему: дразнит
+es De cara a él: provocando
+
+> Rear Lap Grind
+ru Спиной к нему
+es De espaldas a él
+
+> Rear Twerk Flourish
+ru Спиной к нему: тверк
+es De espaldas a él: twerking
+
+> On-Top Straddle
+ru Верхом
+es A horcajadas
+
+> On-Top Flourish
+ru Верхом: дразнит
+es A horcajadas: provocando
+
+> VIP Hands-On Tease
+ru VIP: руки можно
+es VIP: con las manos
+
+= Intimacy

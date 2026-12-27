@@ -163,7 +163,7 @@ unsafe fn cstr_eq(mut ptr: *const u8, expected: &[u8]) -> bool {
 }
 
 /// Non-invasive read-only IAT tap on the host runner's `user32!GetRawInputData` slot.
-/// Lets VISF orbit camera read raw mouse deltas when `CAPTURE_ACTIVE` is true without ever calling
+/// Lets Intimacy orbit camera read raw mouse deltas when `CAPTURE_ACTIVE` is true without ever calling
 /// `RegisterRawInputDevices` or disturbing VODKA's dedicated raw-input aiming thread.
 unsafe fn patch_host_iat_get_raw_input_data() -> bool {
     let base = unsafe { GetModuleHandleW(std::ptr::null()) } as usize;

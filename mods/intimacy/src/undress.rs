@@ -87,7 +87,7 @@ static LAST_LOCK_KEEP_MS: AtomicU64 = AtomicU64::new(0);
 /// `CEntity::SetPosition` (`0x1452AE150`) overwrites are blocked unless `ALLOW_LOCKED_MOVE` is set.
 static LOCKED_POS_PEDS: [AtomicUsize; 2] = [AtomicUsize::new(0), AtomicUsize::new(0)];
 static BLOCKED_POS_WRITES: AtomicU64 = AtomicU64::new(0);
-/// Active non-player VISF scene/modal partner `CPed*` pointers protected from ambient
+/// Active non-player Intimacy scene/modal partner `CPed*` pointers protected from ambient
 /// `CPedPopulation` / scenario recycling (`CanPedBeDeleted` `0x1450C1070` and
 /// `CEntity::QueueDestroy` `0x1409EA7E0`) so nudist-beach & street scenario NPCs never despawn
 /// mid-scene without leaking permanent mission-entity slots.
@@ -1462,10 +1462,10 @@ pub fn request_pole_unlock(ped: usize, exit_pos: Vec3, exit_yaw: f32) {
 
 /// Queues a native in-game Type 1 on-screen feed notification to display on the next script tick.
 pub fn request_toast(title: &str, body: &str, duration_secs: f32) {
-    let Ok(t) = CString::new(title.replace('\0', "")) else { return };
-    let Ok(b) = CString::new(body.replace('\0', "")) else { return };
+    let Ok(t) = CString::new(bbc_mods::i18n::tr(title).replace('\0', "")) else { return };
+    let Ok(b) = CString::new(bbc_mods::i18n::tr(body).replace('\0', "")) else { return };
     let Ok(mut st) = STATE.lock() else { return };
-    // Keep only the newest pending VISF notification. Modal choices have their own queue.
+    // Keep only the newest pending Intimacy notification. Modal choices have their own queue.
     st.toasts.clear();
     st.toasts.push_back(ToastMsg { title: t, body: b, duration: duration_secs });
     HAS_WORK.store(true, Ordering::Release);
@@ -2147,7 +2147,8 @@ fn pump_one_locked(now_ms: u64, allow_entity_cmds: bool) {
             Vec::new()
         };
         let prop_cmds: Vec<PropCmd> = if allow_entity_cmds { st.prop_cmds.drain(..).collect() } else { Vec::new() };
-        let toasts: Vec<ToastMsg> = st.toasts.drain(..).collect();
+        let toasts: Vec<ToastMsg> =
+            if crate::strangers::taking_photo(now_ms) { Vec::new() } else { st.toasts.drain(..).collect() };
         let modal_cmds: Vec<ModalCmd> = st.modal_cmds.drain(..).collect();
         (cmds, prop_cmds, toasts, modal_cmds)
     };
@@ -2654,7 +2655,7 @@ pub extern "win64" fn hook_entity_set_position(this: usize, pos_ptr: usize, upd_
 
 /// Detour of `CanPedBeDeleted(CPed*, u8 allow_flag) -> u8` (`0x1450C1070`).
 /// Prevents `CPedPopulation` and scenario cleanup (`0x144A7xxxx`) from selecting an active
-/// VISF ambient/nudist-beach partner for recycling while the scene or choice modal is running.
+/// Intimacy ambient/nudist-beach partner for recycling while the scene or choice modal is running.
 pub extern "win64" fn hook_can_ped_be_deleted(ped: usize, allow_flag: u8) -> u8 {
     if is_protected_scene_ped(ped) {
         let n = BLOCKED_CAN_DELETE.fetch_add(1, Ordering::Relaxed);
@@ -2675,7 +2676,7 @@ pub extern "win64" fn hook_can_ped_be_deleted(ped: usize, allow_flag: u8) -> u8 
 }
 
 /// Detour of `CEntity::QueueDestroy(CEntity*) -> u8` (`0x1409EA7E0`).
-/// Backstop guard across all 86 entity-despawn callers so a protected VISF ambient/nudist-beach
+/// Backstop guard across all 86 entity-despawn callers so a protected Intimacy ambient/nudist-beach
 /// partner can never be queued for destruction mid-scene. Returns `0` (same native return value
 /// as the function's built-in already-queued guard).
 pub extern "win64" fn hook_queue_destroy_entity(entity: usize) -> u8 {
@@ -2762,7 +2763,7 @@ pub extern "win64" fn hook_req_apply(ped: usize, req_id: u32, cb_ok: usize, cb_f
 
 /// Local fix: the game's own `APPLY_OUTFIT`, past Protagonist Swap's hook on it; 0 unless that hook is
 /// there. That hook replaces outfits by its own rules (always, with its wardrobe setting off), so
-/// VISF's own requests that undress Lucia go straight to the game.
+/// Intimacy's own requests that undress Lucia go straight to the game.
 static DIRECT_APPLY_OUTFIT: AtomicUsize = AtomicUsize::new(0);
 
 /// Whether `found` is how Protagonist Swap's `hook_entry` leaves an entry: `jmp rel32`, then `nop`
@@ -2779,7 +2780,7 @@ fn direct_entry_code(entry: &[u8], resume: usize) -> Vec<u8> {
     code
 }
 
-/// Called once, before VISF places its own hooks. The swap mod itself checks the 19 bytes it covers.
+/// Called once, before Intimacy places its own hooks. The swap mod itself checks the 19 bytes it covers.
 pub fn prepare_direct_apply_outfit(base: usize) {
     use windows_sys::Win32::System::Memory::{
         MEM_COMMIT, MEM_RESERVE, PAGE_EXECUTE_READ, PAGE_READWRITE, VirtualAlloc, VirtualProtect,
@@ -2841,7 +2842,7 @@ pub extern "win64" fn hook_apply_outfit(
         return 0;
     }
     let direct = DIRECT_APPLY_OUTFIT.load(Ordering::Acquire);
-    // Only while VISF still holds her clothes: a restore empties those lists before it is queued, and
+    // Only while Intimacy still holds her clothes: a restore empties those lists before it is queued, and
     // goes by the swap's rules again, so a character or outfit picked meanwhile is what she gets.
     let orig_addr = if direct != 0
         && ALLOW_OUTFIT_APPLY.with(|c| c.get())
@@ -3117,7 +3118,7 @@ mod tests {
 
     #[test]
     fn stage_lingerie_replaces_default_lucia_and_mandy_street_clothes_with_full_stripper_outfit() {
-        // Exact 5 pieces worn by default-spawned Lucia in live visf.log (jacket, pants, default bra, sneakers, socks)
+        // Exact 5 pieces worn by default-spawned Lucia in live intimacy.log (jacket, pants, default bra, sneakers, socks)
         let default_lucia = [
             Piece { item: 0x7BFE_B245, variant: BASE_VARIANT, slot: 0xB82D_0DBA }, // jacket
             Piece { item: 0xD88C_531C, variant: 0x0CA9_532A, slot: 0x1D4C_528A }, // pants

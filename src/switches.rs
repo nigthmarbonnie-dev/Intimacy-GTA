@@ -279,6 +279,13 @@ pub fn groups() -> Vec<(&'static str, Vec<SwitchEntry>)> {
     out
 }
 
+/// Turns a switch on when `mods.ini` says nothing about it yet (a fresh install).
+pub fn on_by_default(key: &str) {
+    if saved_text(key).is_none() {
+        set(key, true);
+    }
+}
+
 /// Sets a switch by key; false for an unknown key. Cheap: the file is written later, off this thread.
 pub fn set(key: &str, on: bool) -> bool {
     let found = switches().iter().find(|s| s.key == key).copied();
@@ -320,6 +327,12 @@ pub fn resolved_ini_path() -> Option<PathBuf> {
 }
 
 fn saved_value(key: &str) -> Option<bool> {
+    let v = saved_text(key)?;
+    Some(v == "1" || v.eq_ignore_ascii_case("on") || v.eq_ignore_ascii_case("true"))
+}
+
+/// The value of `key` in `mods.ini` as it is written there.
+pub(crate) fn saved_text(key: &str) -> Option<String> {
     let text = std::fs::read_to_string(ini_path()?).ok()?;
     for line in text.lines() {
         let line = line.trim();
@@ -329,8 +342,7 @@ fn saved_value(key: &str) -> Option<bool> {
         if let Some((k, v)) = line.split_once('=')
             && k.trim() == key
         {
-            let v = v.trim();
-            return Some(v == "1" || v.eq_ignore_ascii_case("on") || v.eq_ignore_ascii_case("true"));
+            return Some(v.trim().to_owned());
         }
     }
     None
@@ -344,6 +356,7 @@ fn text() -> String {
             out.push_str(&format!("{} = {}\n", s.key, u8::from(s.get())));
         }
     }
+    out.push_str(&format!("\n; Language: en, ru, es\n{} = {}\n", crate::i18n::INI_KEY, crate::i18n::lang().code()));
     out
 }
 
@@ -379,6 +392,23 @@ fn start_saver() {
     });
 }
 
+/// Registers the language row; the choice is kept in `mods.ini` with the switches.
+pub fn register_language(group: &'static str) {
+    use crate::i18n::{INI_KEY, LANGS, Lang, lang, set_lang};
+    register_choice(Choice {
+        group,
+        key: INI_KEY,
+        label: "Language",
+        help: "Language of the Intimacy mod: menu, dialogue, phone chats and prompts. Changes at once, no restart needed.",
+        values: || LANGS.iter().map(|l| l.own_name().to_owned()).collect(),
+        get: || lang() as usize,
+        set: |i| {
+            set_lang(LANGS.get(i).copied().unwrap_or(Lang::En));
+            wake_saver();
+        },
+    });
+}
+
 fn wake_saver() {
     if let Some(saver) = SAVER.get() {
         // try_lock: the UI thread never waits on the saver.
@@ -409,10 +439,10 @@ mod tests {
             Some(PathBuf::from(r"C:\Games\XboxTitle\test-builds\vodka-fappages-test"))
         );
 
-        let larp_exe = Path::new(r"C:\Games\XboxTitle\test-builds\visf-fappages-test\Larp\bin\larp.exe");
+        let larp_exe = Path::new(r"C:\Games\XboxTitle\test-builds\intimacy-fappages-test\Larp\bin\larp.exe");
         assert_eq!(
             launcher_root_from_exe(larp_exe),
-            Some(PathBuf::from(r"C:\Games\XboxTitle\test-builds\visf-fappages-test\Larp"))
+            Some(PathBuf::from(r"C:\Games\XboxTitle\test-builds\intimacy-fappages-test\Larp"))
         );
     }
 }

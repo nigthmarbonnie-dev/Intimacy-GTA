@@ -16,6 +16,7 @@
 //! - `Numpad 1` / `Numpad 3`: Adjust Jason's erection angle down / up (`-35..+45 deg`)
 //! - `F10` or `Backspace`: End scene cleanly, restore outfits & camera, hand mission back cleanly
 
+mod accessory;
 mod audio;
 mod bootycall;
 mod camera;
@@ -28,10 +29,13 @@ mod flirt;
 mod furniture;
 mod furniture_catalog;
 mod gamepad;
+mod guide;
 mod haptics;
 mod keybinds;
 mod fit;
 mod kiss;
+#[cfg(test)]
+mod lang_tests;
 mod mandy_sink;
 mod math;
 mod mouse;
@@ -318,11 +322,10 @@ static SESSION: Mutex<SceneSession> = Mutex::new(SceneSession {
     strip_level: StripLevel::None,
 });
 
-/// Role-decoupled pairing for VISF scenes:
+/// Role-decoupled pairing for Intimacy scenes:
 /// - **Jason + Female Partner:** `actor0 = Jason (mr1)`, `actor1 = Partner (fr1)`, `player_is_actor1 = false`.
 /// - **Lucia + Male Partner:** `actor0 = Partner (mr1)`, `actor1 = Lucia (fr1)`, `player_is_actor1 = true`.
-/// - Lucia and her date keep the same clip slots and exit order as Lucia and a male partner.
-///   The companion's profile is independent of which track she plays.
+/// - With a female date Lucia leads in slot 0. Both slots use female profiles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct SceneRoles {
     actor0: usize,
@@ -335,7 +338,7 @@ impl SceneRoles {
     fn outfit_levels(self, level: StripLevel) -> [StripLevel; 2] {
         let first = match (level, self.player_is_actor1, self.two_women) {
             (StripLevel::Bikini, true, false) => StripLevel::BottomsOnly,
-            (StripLevel::Bikini, false, _) => StripLevel::Full,
+            (StripLevel::Bikini, false, false) => StripLevel::Full,
             _ => level,
         };
         [first, level]
@@ -357,10 +360,10 @@ impl SceneRoles {
 
 #[inline]
 fn resolve_scene_roles_for(player: usize, partner: usize, player_is_lucia: bool, is_date: bool) -> SceneRoles {
-    if player_is_lucia {
-        SceneRoles { actor0: partner, actor1: player, player_is_actor1: true, two_women: is_date }
+    if player_is_lucia && !is_date {
+        SceneRoles { actor0: partner, actor1: player, player_is_actor1: true, two_women: false }
     } else {
-        SceneRoles { actor0: player, actor1: partner, player_is_actor1: false, two_women: false }
+        SceneRoles { actor0: player, actor1: partner, player_is_actor1: false, two_women: player_is_lucia && is_date }
     }
 }
 
@@ -373,6 +376,14 @@ struct KeyLatch {
     prev: [bool; 256],
     cur: [bool; 256],
     wheel: i32,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum AccessoryKey {
+    Cycle(bool),
+    Tilt(i16),
+    Ignore,
+    Other,
 }
 
 impl KeyLatch {
@@ -470,6 +481,21 @@ impl KeyLatch {
     fn action_pressed_ex(&self, b: &keybinds::Bindings, a: keybinds::Action, exclude_mods: &[i32]) -> bool {
         let kp = b.get(a);
         self.chord_pressed_ex(kp.0, exclude_mods) || self.chord_pressed_ex(kp.1, exclude_mods)
+    }
+
+    // The default angle bindings are Num 1 and Num 3. On a date these two
+    // keys select a model. Alt with either key keeps the angle control.
+    fn accessory_key(&self) -> AccessoryKey {
+        let back = self.pressed(0x61);
+        let next = self.pressed(0x63);
+        if !back && !next {return AccessoryKey::Other}
+        if self.held(0x61) && self.held(0x63) {return AccessoryKey::Ignore}
+        if self.held(0x10) || self.held(0x11) {return AccessoryKey::Other}
+        if self.held(keybinds::VK_MENU) {
+            AccessoryKey::Tilt(if next {5} else {-5})
+        } else {
+            AccessoryKey::Cycle(next)
+        }
     }
 
     #[inline]
@@ -722,7 +748,8 @@ fn ready_for_scene(roles: SceneRoles) -> bool {
     if roles.two_women {
         if !kiss::is_active() && !fit::is_settling(now_ms())
             && !flirt::is_lucia_working() && !rva::is_on_mission()
-            && !rva::is_ped_dead_or_dying(roles.actor1)
+            && local_player_ped() == Some(roles.actor0) && rva::is_lucia_ped(roles.actor0)
+            && !rva::is_ped_dead_or_dying(roles.actor0)
             && bootycall::date_ready_for_scene(partner)
         {
             return true;
@@ -753,7 +780,7 @@ fn select_start_pack(
             return Some(i);
         }
     }
-    select_matching_pack_index(packs, preferred, anchor, roles.player_is_actor1, manual)
+    select_matching_pack_index(packs, preferred, anchor, roles.player_is_actor1 || roles.two_women, manual)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -805,7 +832,7 @@ fn start_scene(
                 );
                 native_ui::dismiss_kitchen_choice_modal();
                 undress::request_toast(
-                    "VISF - MISSING PACK",
+                    "INTIMACY - MISSING PACK",
                     &format!("No '{want}' furniture animation pack found in mods\\intimacy\\packs\\!"),
                     6.0,
                 );
@@ -817,7 +844,7 @@ fn start_scene(
                 native_ui::dismiss_kitchen_choice_modal();
                 mandy_sink::release_modal_pause_token();
                 undress::request_toast(
-                    "VISF - MISSING PACKS",
+                    "INTIMACY - MISSING PACKS",
                     "Animation packs not found! Extract mods\\intimacy\\packs\\ into your LARP folder or reinstall via BBC Mod Manager.",
                     8.0,
                 );
@@ -920,7 +947,9 @@ fn start_scene(
     }
 
     let companion_name = bootycall::active_companion_name();
-    if player_is_actor1 {
+    if two_women {
+        camera::set_pov_labels("Lucia POV", &format!("{companion_name} POV"));
+    } else if player_is_actor1 {
         camera::set_pov_labels(&format!("{companion_name} POV"), "Lucia POV");
     } else {
         let fem_pov = if is_mandy_ped(actor1) {
@@ -988,7 +1017,10 @@ fn start_scene(
     audio::start_scene_audio(actor0, actor1, two_women, &stage_id, &stage_label, oral_mouth_open, oral_role, speed, now);
     face::start_scene(&stage_id, &stage_label, oral_mouth_open, oral_role, speed, now);
     DIAG_FOLLOWUP_AT_MS.store(now + 4500, Ordering::Relaxed);
-    let outfit_tag = if bikini_mode && player_is_actor1 {
+    if two_women {
+        accessory::begin(actor0);
+    }
+    let outfit_tag = if bikini_mode && (player_is_actor1 || two_women) {
         " [Keep Outfits]"
     } else if bikini_mode {
         " [Bikini]"
@@ -1220,6 +1252,7 @@ fn switch_stage(delta: isize, whole_pack: bool) {
 
 fn stop_scene(reason: &str) {
     SCENE_ACTIVE.store(false, Ordering::Release);
+    accessory::end();
     PENDING_USER_EXIT_AT_MS.store(0, Ordering::Release);
     if let Ok(mut imp) = PELVIS_IMPACT.lock() {
         imp.reset();
@@ -1273,7 +1306,7 @@ fn stop_scene(reason: &str) {
     tracing::info!("intimacy: scene STOPPED ({reason}); outfits & camera restored");
 }
 
-/// Launches VISF's native scene for Lucia's Street Escort loop once the male client has parked at a
+/// Launches Intimacy's native scene for Lucia's Street Escort loop once the male client has parked at a
 /// secluded spot — supports inside-car (`CarFront`, `CarRear`), pickup `TruckBed`, exterior parked
 /// car (`CarHood`, `CarTrunk`, `CarSide`), alley/building `Wall`, indoor furniture, OR open public
 /// street (`target == None`, `WorldProbe`-adjusted at Lucia's standing position).
@@ -1355,8 +1388,13 @@ pub(crate) fn start_escort_scene(
     ok
 }
 
+/// Match mouse and both controller layouts. Focus itself never activates a social action.
+fn focus_held(keys: &KeyLatch, pad: &gamepad::PadState) -> bool {
+    keys.held(keybinds::VK_RBUTTON) || pad.any_held(gamepad::BTN_LT | gamepad::BTN_RT)
+}
+
 /// Runs once per frame from the `PropagateFrame` camera tick.
-fn tick_frame() {
+fn tick_frame(frame: usize) {
     let now = now_ms();
     let prev = LAST_TICK_MS.swap(now, Ordering::Relaxed);
     let dt = if prev == 0 { 0.016 } else { ((now.saturating_sub(prev)) as f32 / 1000.0).clamp(0.001, 0.1) };
@@ -1385,9 +1423,9 @@ fn tick_frame() {
             stop_scene("actor despawned");
             return;
         }
-        if two_women && (local_player_ped() != Some(actor1)
-            || bootycall::active_companion_ped() != Some(actor0)
-            || !bootycall::is_hangout_companion(actor0)
+        if two_women && (local_player_ped() != Some(actor0) || !rva::is_lucia_ped(actor0)
+            || bootycall::active_companion_ped() != Some(actor1)
+            || !bootycall::is_hangout_companion(actor1)
             || rva::is_ped_dead_or_dying(actor0) || rva::is_ped_dead_or_dying(actor1))
         {
             stop_scene("date no longer active");
@@ -1592,6 +1630,9 @@ fn tick_frame() {
         crib_kb_mods.as_slice(),
         &keys,
     );
+    if !active && !game_paused {
+        bootycall::poll_marker_prompt();
+    }
     bootycall::tick_frame(
         (prompt_primary && allow_native_primary) || spend_custom,
         (prompt_secondary && allow_native_secondary) || dismiss_crib,
@@ -1610,7 +1651,7 @@ fn tick_frame() {
         !active && !game_paused && pad.bind_pressed_ex(gamepad::BTN_LB, gamepad::BTN_DPAD_DOWN, 0);
     strip_club::tick_frame(true, game_paused, active);
     escort::tick_frame(true, game_paused, active, kb_twerk_toggle || pad_twerk_toggle);
-    flirt::tick_frame(true, game_paused, active);
+    flirt::tick_frame(foreground, game_paused, active, focus_held(&keys, &pad), frame);
 
     if !active {
         let post_diag = POST_EXIT_DIAG_AT_MS.load(Ordering::Acquire);
@@ -1817,7 +1858,7 @@ fn tick_frame() {
                         if !ready_for_scene(roles) {
                             return;
                         }
-                        let is_lucia = roles.player_is_actor1;
+                        let is_lucia = roles.player_is_actor1 || roles.two_women;
                         let in_house = !is_lucia && mandy_sink::is_in_mandy_house(ppos);
                         if in_house {
                             undress::request_freeze_for_modal(player, ped);
@@ -1853,7 +1894,7 @@ fn tick_frame() {
                         let yaw = entity_yaw(player);
                         let anchor = rva::adjust_anchor_for_boundaries(ppos, yaw);
                         let roles = resolve_scene_roles(player, ped);
-                        let in_house = !roles.player_is_actor1 && mandy_sink::is_in_mandy_house(ppos);
+                        let in_house = !roles.player_is_actor1 && !roles.two_women && mandy_sink::is_in_mandy_house(ppos);
                         let choice = if shift_held { OutfitChoice::MandyBikini } else { OutfitChoice::Auto };
                         start_scene(
                             roles,
@@ -1980,7 +2021,7 @@ fn tick_frame() {
             roles.apply_outfit(next);
         }
         let toast_label = if bikini_mode {
-            if roles.player_is_actor1 {
+            if roles.player_is_actor1 || roles.two_women {
                 "Keep Outfits"
             } else {
                 if is_mandy_ped(actor1) { "Mandy's Bikini" } else { "Partner's Outfit" }
@@ -2081,6 +2122,7 @@ fn tick_frame() {
             (1, true) => "Player (Lucia)",
             (0, true) => "Partner",
             (1, false) => "Partner",
+            (0, false) if two_women => "Player (Lucia)",
             _ => "Player (Jason)",
         };
         scene_toast("POSITION", &format!("Nudge target: {lbl}"), 2.0);
@@ -2149,13 +2191,26 @@ fn tick_frame() {
     }
 
     // Live erection angle adjustment (KB default Numpad 1/3 + optional KB+M combo or controller binds)
-    if !two_women && (check_kb_scene(keybinds::Action::ErectDown, &mut wheel_consumed)
-        || pad_act_ex(keybinds::PadAction::ErectDown, scene_mods))
+    if two_women {
+        match keys.accessory_key() {
+            AccessoryKey::Cycle(forward) => accessory::cycle(forward),
+            AccessoryKey::Tilt(delta) => accessory::tilt(delta),
+            AccessoryKey::Ignore => {}
+            AccessoryKey::Other => {
+                let down = check_kb_scene(keybinds::Action::ErectDown, &mut wheel_consumed)
+                    || pad_act_ex(keybinds::PadAction::ErectDown, scene_mods);
+                let up = check_kb_scene(keybinds::Action::ErectUp, &mut wheel_consumed)
+                    || pad_act_ex(keybinds::PadAction::ErectUp, scene_mods);
+                if down != up { accessory::tilt(if up {5} else {-5}); }
+            }
+        }
+    } else if check_kb_scene(keybinds::Action::ErectDown, &mut wheel_consumed)
+        || pad_act_ex(keybinds::PadAction::ErectDown, scene_mods)
     {
         let deg = skeleton::adjust_penis_bend(-5.0);
         tracing::info!("intimacy: penis bend -> {deg:+.0} deg");
-    } else if !two_women && (check_kb_scene(keybinds::Action::ErectUp, &mut wheel_consumed)
-        || pad_act_ex(keybinds::PadAction::ErectUp, scene_mods))
+    } else if check_kb_scene(keybinds::Action::ErectUp, &mut wheel_consumed)
+        || pad_act_ex(keybinds::PadAction::ErectUp, scene_mods)
     {
         let deg = skeleton::adjust_penis_bend(5.0);
         tracing::info!("intimacy: penis bend -> {deg:+.0} deg");
@@ -2276,7 +2331,7 @@ fn tick_frame() {
 }
 
 extern "C" fn hook_propagate_frame_with_tick(frame: usize) {
-    tick_frame();
+    tick_frame(frame);
     camera::hook_propagate_frame(frame);
 }
 
@@ -2290,11 +2345,12 @@ fn env_on(name: &str) -> Option<bool> {
 fn register_switches() {
     use bbc_mods::switches::{Choice, Switch, register, register_choice};
 
+    bbc_mods::switches::register_language("Intimacy");
     register(Switch {
         group: "Intimacy",
         key: "intimacy.enabled",
-        label: "Intimacy Framework",
-        help: "Enable paired animation framework (F7 after Mandy's sink, F8 replay near Mandy/NPC, [ ] stages, F6 camera, F10 exit).",
+        label: "Intimacy Mod",
+        help: "Turns the whole mod on or off: scenes, dates, phone apps and prompts. The keys are listed at the bottom of this page.",
         get: || ENABLED.load(Ordering::Relaxed),
         set: |on| {
             ENABLED.store(on, Ordering::Relaxed);
@@ -2326,15 +2382,15 @@ fn register_switches() {
         group: "Intimacy",
         key: "intimacy.strip_club_job",
         label: "Strip Club Job (The Jack of Hearts)",
-        help: "Let Lucia/Mandy/Vicki clock in at The Jack of Hearts, perform stage pole shifts for live patron crowd tips, invite customers to native VIP lap dances, and offer VISF VIP happy endings for real Wallet cash.",
+        help: "Let Lucia/Mandy/Vicki clock in at The Jack of Hearts, perform stage pole shifts for live patron crowd tips, invite customers to native VIP lap dances, and offer VIP happy endings for real Wallet cash.",
         get: strip_club::enabled,
         set: strip_club::set_enabled,
     });
     register_choice(Choice {
         group: "Intimacy",
         key: "intimacy.lucia_fappages_mode",
-        label: "Lucia Fappages Mode",
-        help: "Choose whether Lucia's Fappages app lists her as an escort/dancer taking paying apartment incall clients (earn cash + 3D tips) or hires male escorts (pay cash).",
+        label: "Lucia Slut Hub Mode",
+        help: "Choose whether Lucia's Slut Hub app lists her as an escort/dancer taking paying apartment incall clients (earn cash + 3D tips) or hires male escorts (pay cash).",
         values: || vec![
             "Take Paying Clients (Earn Cash)".to_owned(),
             "Hire Male Escorts (Pay Cash)".to_owned(),
@@ -2446,7 +2502,7 @@ fn register_switches() {
         group: "Intimacy",
         key: "intimacy.flirt",
         label: "Club & Street Flirting",
-        help: "Flirt with women in clubs and on the street as Jason or Lucia. After a successful flirt, Lucia can kiss, dance or start a scene with her date.",
+        help: "On foot, hold right mouse or a controller trigger and center the camera on a nearby pedestrian. Greet, antagonize or flirt when available.",
         get: || flirt::is_enabled(),
         set: |on| flirt::set_enabled(on),
     });
@@ -2552,7 +2608,7 @@ fn register_switches() {
         group: "Intimacy",
         key: "intimacy.key_preset",
         label: "KB+M Preset",
-        help: "Switch all VISF keyboard & mouse binds at once (Default Full KB, TKL/60% without Numpad, VODKA-Safe without F7/F10, or Custom in intimacy-keys.ini / BBC Mod Manager).",
+        help: "Switch all Intimacy keyboard & mouse binds at once (Default Full KB, TKL/60% without Numpad, VODKA-Safe without F7/F10, or Custom in intimacy-keys.ini / BBC Mod Manager).",
         values: || vec![
             keybinds::Preset::Default.label().to_owned(),
             keybinds::Preset::Tkl.label().to_owned(),
@@ -2567,7 +2623,7 @@ fn register_switches() {
         group: "Intimacy",
         key: "intimacy.controller_swap",
         label: "Controller Preset",
-        help: "Switch all VISF controller binds at once (Standard L1/LB Actions & R1/RB Move, Swapped R1/RB Actions & L1/LB Move, or Custom in BBC Mod Manager). Supports Xbox and PlayStation DualSense.",
+        help: "Switch all Intimacy controller binds at once (Standard L1/LB Actions & R1/RB Move, Swapped R1/RB Actions & L1/LB Move, or Custom in BBC Mod Manager). Supports Xbox and PlayStation DualSense.",
         values: || vec![
             "Standard (L1/LB Actions / R1/RB Move)".to_owned(),
             "Swapped (R1/RB Actions / L1/LB Move)".to_owned(),
@@ -2863,11 +2919,17 @@ fn register_switches() {
         get: || keybinds::choice_get(keybinds::Action::ErectDown),
         set: |i| keybinds::choice_set(keybinds::Action::ErectDown, i),
     });
+    // Whoever installs this mod wants it running; an `off` chosen in the menu stays off.
+    for key in ["intimacy.enabled", "intimacy.strangers"] {
+        bbc_mods::switches::on_by_default(key);
+    }
 }
 
 /// Installs the Intimacy Framework hooks before the title starts.
 pub fn install(base: usize) {
     let _ = START_INSTANT.set(Instant::now());
+    bbc_mods::i18n::init();
+    bbc_mods::i18n::on_change(phone::refresh_raw_texts);
     keybinds::init();
     if env_on("BBC_MOD_INTIMACY") == Some(false) {
         tracing::info!("intimacy: disabled by BBC_MOD_INTIMACY=0 (no hooks placed)");
@@ -3263,10 +3325,26 @@ mod anchor_filter_tests {
     use super::*;
 
     #[test]
+    fn date_key_cycles_or_tilts_never_both() {
+        use keybinds::{Action,Bindings,Preset,VK_MENU};
+        let defaults=Bindings::for_preset(Preset::Default);
+        for (vk, forward, action) in [(0x61,false,Action::ErectDown),(0x63,true,Action::ErectUp)] {
+            let one=KeyLatch::from_test_state(&[],&[vk],0);
+            assert!(one.action_pressed_ex(&defaults,action,&[]));
+            assert_eq!(one.accessory_key(),AccessoryKey::Cycle(forward));
+            let alt=KeyLatch::from_test_state(&[],&[VK_MENU,vk],0);
+            assert_eq!(alt.accessory_key(),AccessoryKey::Tilt(if forward {5} else {-5}));
+            assert_eq!(KeyLatch::from_test_state(&[vk],&[vk],0).accessory_key(),AccessoryKey::Other);
+        }
+        assert_eq!(KeyLatch::from_test_state(&[],&[0x61,0x63],0).accessory_key(),AccessoryKey::Ignore);
+        assert_eq!(KeyLatch::from_test_state(&[],&[VK_MENU,0x21],0).accessory_key(),AccessoryKey::Other);
+    }
+
+    #[test]
     fn date_roles_preserve_outfit_mapping_for_both_original_pairs() {
         use StripLevel::*;
         let pair = resolve_scene_roles_for(11, 22, true, true);
-        assert_eq!(pair, SceneRoles { actor0: 22, actor1: 11, player_is_actor1: true, two_women: true });
+        assert_eq!(pair, SceneRoles { actor0: 11, actor1: 22, player_is_actor1: false, two_women: true });
         let j = resolve_scene_roles_for(11, 22, false, false);
         let l = resolve_scene_roles_for(11, 22, true, false);
         assert!(!j.two_women && !l.two_women);
@@ -3482,6 +3560,21 @@ mod tests {
     use crate::gamepad::{BTN_LB, BTN_LT, BTN_X, BTN_Y, PadState};
     use crate::keybinds::PadBind;
     use crate::prompt::slots_share_physical_button;
+
+    #[test]
+    fn focus_uses_mouse_and_both_controller_triggers_without_requiring_a_new_press() {
+        use super::{KeyLatch, focus_held};
+        use crate::keybinds::{VK_LBUTTON, VK_RBUTTON};
+        use crate::gamepad::BTN_RT;
+        let empty = KeyLatch::from_test_state(&[], &[], 0);
+        assert!(!focus_held(&empty, &PadState::from_masks(BTN_RT, BTN_X)));
+        let mouse = |vk| KeyLatch::from_test_state(&[vk], &[vk], 0);
+        assert!(focus_held(&mouse(VK_RBUTTON), &PadState::new()));
+        assert!(!focus_held(&mouse(VK_LBUTTON), &PadState::new()));
+        for btn in [BTN_LT, BTN_RT, BTN_RT | BTN_Y] {
+            assert!(focus_held(&empty, &PadState::from_masks(btn, btn)));
+        }
+    }
 
     #[test]
     fn unfocused_window_keeps_iopad_live_while_foreground_kbm_suppresses_it() {

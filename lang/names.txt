@@ -1,0 +1,177 @@
+# Names. "@ English | Russian | gender [| Spanish]"
+# A * after the Russian name: decline it by rule. Several forms separated by "/": nom/gen/dat/acc/ins.
+# Without either the name does not change. Spanish keeps the English spelling unless given.
+
+# Pester, women
+@ Valeria | Валерия* | f
+@ Imani | Имани | f
+@ Kira | Кира* | f
+@ Chloe | Хлоя* | f
+@ Brianna | Брианна* | f
+@ Camila | Камила* | f
+@ Bailey | Бейли | f
+@ Kat | Кэт | f
+@ Andy | Энди | f
+@ Priya | Прия* | f
+@ Mei | Мэй | f
+@ Elena | Елена* | f
+@ Nia | Ния* | f
+@ Sofia | София* | f
+@ Gabriela | Габриэла* | f
+@ Skylar | Скайлар | f
+@ Tasha | Таша* | f
+@ Zoe | Зои | f
+@ Monique | Моник | f
+@ Aanya | Аанья* | f
+@ Nicky | Никки | f
+@ Tessa | Тесса* | f
+@ Marisol | Марисоль | f
+@ Lola | Лола* | f
+@ Sienna | Сиенна* | f
+@ Amara | Амара* | f
+@ Hailey | Хейли | f
+@ Naomi | Наоми | f
+@ Yuki | Юки | f
+@ Carmen | Кармен | f
+@ Isabella | Изабелла* | f
+@ Hannah | Ханна* | f
+@ Hana | Хана* | f
+@ Mina | Мина* | f
+@ Roxy | Рокси | f
+@ Bae-Luxe | Bae-Luxe | f
+@ Cerise | Сериз | f
+@ Giselle | Жизель/Жизели/Жизели/Жизель/Жизелью | f
+@ Sora | Сора* | f
+@ Bianca | Бьянка* | f
+@ Amber | Эмбер | f
+@ Simone | Симона* | f
+@ Raven | Рэйвен | f
+@ Jade | Джейд | f
+@ Kendra | Кендра* | f
+@ Nyla | Найла* | f
+@ Paloma | Палома* | f
+@ Celeste | Селеста* | f
+@ Chanel | Шанель/Шанели/Шанели/Шанель/Шанелью | f
+@ Audrey | Одри | f
+
+# Pester, men
+@ Mateo | Матео | m
+@ Devon | Девон* | m
+@ Luke | Люк* | m
+@ Rafa | Рафа* | m
+@ Darius | Дариус* | m
+@ Kenji | Кендзи | m
+@ Cole | Коул* | m
+@ Santi | Санти | m
+@ Marcus | Маркус* | m
+@ Nico | Нико | m
+@ Tariq | Тарик* | m
+@ Dylan | Дилан* | m
+
+# Fappages
+@ Pricilla Pace | Присцилла Пейс/Присциллы Пейс/Присцилле Пейс/Присциллу Пейс/Присциллой Пейс | f
+@ MonaLi$a | MonaLi$a | f
+@ Vicki | Вики | f
+@ Lexi Campbell | Лекси Кэмпбелл | f
+@ Zaria | Зария* | f
+@ Vanessa | Ванесса* | f
+@ Jada Watts | Джада Уоттс/Джады Уоттс/Джаде Уоттс/Джаду Уоттс/Джадой Уоттс | f
+@ Malena | Малена* | f
+@ Nicole | Николь | f
+@ Serena | Серена* | f
+@ Mario | Марио | m
+@ Lance | Лэнс* | m
+@ Lucky | Лаки | m
+@ Andre | Андре | m
+@ John | Джон* | m
+@ Giorgio | Джорджио | m
+@ Omar | Омар* | m
+@ Juicy | Джуси | m
+@ TipDollaz | TipDollaz | m
+@ Rocco | Рокко | m
+@ My Listing | Моё объявление | f | Mi anuncio
+
+# Story contacts
+@ Jason | Джейсон* | m
+@ Lucia | Лусия* | f
+@ Mandy | Мэнди | f
+@ Raul | Рауль/Рауля/Раулю/Рауля/Раулем | m
+@ Raul Bautista | Рауль Баутиста/Рауля Баутисты/Раулю Баутисте/Рауля Баутисту/Раулем Баутистой | m
+@ Boobie | Буби | m
+@ Boobie Ike | Буби Айк/Буби Айка/Буби Айку/Буби Айка/Буби Айком | m
+@ Dre'Quan | Дре'куан* | m
+@ Dre'Quan Priest | Дре'куан Прист/Дре'куана Приста/Дре'куану Присту/Дре'куана Приста/Дре'куаном Пристом | m
+@ Brian | Брайан* | m
+@ Brian Heder | Брайан Хедер/Брайана Хедера/Брайану Хедеру/Брайана Хедера/Брайаном Хедером | m
+@ Cal | Кэл* | m
+@ Cal Hampton | Кэл Хэмптон/Кэла Хэмптона/Кэлу Хэмптону/Кэла Хэмптона/Кэлом Хэмптоном | m
+@ Partner | Партнёр* | m | Tu pareja
+@ Client | Клиент* | m | Cliente
+@ Club Date | Девушка из клуба/Девушки из клуба/Девушке из клуба/Девушку из клуба/Девушкой из клуба | f | La chica del club
+@ Vice City Date | Девушка из Вайс-Сити/Девушки из Вайс-Сити/Девушке из Вайс-Сити/Девушку из Вайс-Сити/Девушкой из Вайс-Сити | f | La chica de Vice City
+
+# Strangers
+@ Rosie | Рози | f
+@ Dani | Дани | f
+@ Marina | Марина* | f
+@ Tiana | Тиана* | f
+@ Jess | Джесс | f
+@ Noelle | Ноэль | f
+@ Alana | Алана* | f
+@ Brooke | Брук | f
+@ Carla | Карла* | f
+@ Dahlia | Далия* | f
+@ Erika | Эрика* | f
+@ Faith | Фейт | f
+@ Gemma | Джемма* | f
+@ Holly | Холли | f
+@ Inez | Инес | f
+@ Jolene | Джолин | f
+@ Kayla | Кайла* | f
+@ Leah | Лия* | f
+@ Maya | Майя* | f
+@ Nadia | Надя* | f
+@ Olivia | Оливия* | f
+@ Paige | Пейдж | f
+@ Quinn | Куинн | f
+@ Renee | Рене | f
+@ Sasha | Саша* | f
+@ Tori | Тори | f
+@ Uma | Ума* | f
+@ Vera | Вера* | f
+@ Wendy | Венди | f
+@ Ximena | Химена* | f
+@ Yara | Яра* | f
+@ Zara | Зара* | f
+@ Abby | Эбби | f
+@ Bella | Белла* | f
+@ Corinne | Коринн | f
+@ Delia | Делия* | f
+@ Esme | Эсме | f
+@ Fiona | Фиона* | f
+@ Grace | Грейс | f
+@ Heidi | Хайди | f
+@ Ivy | Айви | f
+@ Joanna | Джоанна* | f
+@ Keira | Кейра* | f
+@ Lena | Лена* | f
+@ Molly | Молли | f
+@ Nina | Нина* | f
+@ Opal | Опал | f
+@ Penny | Пенни | f
+@ Rhea | Рея* | f
+@ Stella | Стелла* | f
+@ Trina | Трина* | f
+@ Valentina | Валентина* | f
+@ Willow | Уиллоу | f
+@ Yvonne | Ивонн | f
+@ Aaliyah | Алия* | f
+@ Blair | Блэр | f
+@ Carmela | Кармела* | f
+@ Destiny | Дестини | f
+@ Eva | Ева* | f
+@ Frankie | Фрэнки | f
+@ Gwen | Гвен | f
+@ Iris | Айрис | f
+@ Josie | Джози | f
+@ Kelsey | Келси | f

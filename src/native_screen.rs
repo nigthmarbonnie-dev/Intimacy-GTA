@@ -12,6 +12,7 @@ use std::mem::offset_of;
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
 
+use crate::i18n::{tr, tr_quiet};
 use crate::switches;
 
 // `settings screen` detours: prologues verified against the supported executable (0 RIP-relative).
@@ -36,7 +37,6 @@ const RVA_GET_BINDING_CTX: usize = 0x0078_7A40;
 const RVA_BIND_CATEGORIES: usize = 0x0038_AB60;
 const HASH_SETTINGS_SCREEN_TITLE: u32 = 0x7021_D371;
 const BINDING_CATEGORIES_KEY: u32 = 0xB565_DA65;
-const ICON_TAB: u32 = 0xC399_A717;
 
 // Our text hashes: `0xBEBE_0000 | slot` (slot = hash & 0x7FF; bit 0x800 flips to make the
 // screen fetch a changed text again). Slot 0x07 is the sidebar label (`pause_entries`).
@@ -101,7 +101,7 @@ pub(crate) fn text_for(hash: u32) -> Option<*const c_char> {
 
 fn static_text(hash: u32) -> Option<*const c_char> {
     match hash & !HASH_GEN_BIT {
-        HASH_TITLE_MODS => Some(c"MOD SETTINGS".as_ptr()),
+        HASH_TITLE_MODS => Some(crate::i18n::raw(c"MOD SETTINGS")),
         _ => None,
     }
 }
@@ -172,8 +172,8 @@ fn push_choice_row(
     }
     let current = c.get().min(values.len() - 1);
     // The value now is shown in the label ("Lucia plays as: Vicki").
-    let label_slot = alloc_slot(next, &format!("{}: {}", c.label, values[current]));
-    let desc_slot = alloc_slot(next, c.help);
+    let label_slot = alloc_slot(next, &format!("{}: {}", tr(c.label), tr_quiet(&values[current])));
+    let desc_slot = alloc_slot(next, &tr(c.help));
     target_rows.push(screen.rows.len());
     screen.rows.push(Row {
         source: Source::ModChoice(c.key),
@@ -194,13 +194,13 @@ fn push_switch_row(
     screen: &mut Screen,
 ) {
     let on = t.get();
-    let label_slot = alloc_slot(next, t.label);
-    let desc_slot = alloc_slot(next, t.help);
+    let label_slot = alloc_slot(next, &tr(t.label));
+    let desc_slot = alloc_slot(next, &tr(t.help));
     target_rows.push(screen.rows.len());
     screen.rows.push(Row {
         source: Source::Mod(t.key),
         on_index: 1,
-        values: vec!["Off".to_owned(), "On".to_owned()],
+        values: vec![tr("Off").into_owned(), tr("On").into_owned()],
         current: usize::from(on),
         switch: true,
         enabled: true,
@@ -216,7 +216,7 @@ fn build(kind: u32) -> Screen {
     let mut screen = Screen { kind, ..Default::default() };
     if kind == SCREEN_MODS {
         for (group, list, choices) in switches::tabs() {
-            let title = alloc_slot(&mut next, group);
+            let title = alloc_slot(&mut next, &tr_quiet(group));
             let is_pad_key = |k: &str| k.contains(".pad_") || k.ends_with(".controller_swap");
             let is_kbm_key = |k: &str| k.contains(".key_");
             let has_keybind_sections = choices.iter().any(|c| is_pad_key(c.key) || is_kbm_key(c.key));
@@ -231,7 +231,7 @@ fn build(kind: u32) -> Screen {
                     push_switch_row(&mut next, t, &mut main_rows, &mut screen);
                 }
                 if !main_rows.is_empty() {
-                    let title_slot = alloc_slot(&mut next, &group.to_uppercase());
+                    let title_slot = alloc_slot(&mut next, &tr_quiet(&group.to_uppercase()));
                     sections.push(ScreenSection { title_slot, rows: main_rows });
                 }
 
@@ -240,7 +240,7 @@ fn build(kind: u32) -> Screen {
                     push_choice_row(&mut next, c, &mut pad_rows, &mut screen);
                 }
                 if !pad_rows.is_empty() {
-                    let title_slot = alloc_slot(&mut next, "CONTROLLER KEYBINDS");
+                    let title_slot = alloc_slot(&mut next, &tr("CONTROLLER KEYBINDS"));
                     sections.push(ScreenSection { title_slot, rows: pad_rows });
                 }
 
@@ -249,13 +249,13 @@ fn build(kind: u32) -> Screen {
                     push_choice_row(&mut next, c, &mut kbm_rows, &mut screen);
                 }
                 if !kbm_rows.is_empty() {
-                    let title_slot = alloc_slot(&mut next, "KEYBOARD & MOUSE KEYBINDS");
+                    let title_slot = alloc_slot(&mut next, &tr("KEYBOARD & MOUSE KEYBINDS"));
                     sections.push(ScreenSection { title_slot, rows: kbm_rows });
                 }
 
                 screen.tabs.push(ScreenTab { cat_id: HASH_PREFIX | title, sections });
             } else {
-                let title_slot = alloc_slot(&mut next, &group.to_uppercase());
+                let title_slot = alloc_slot(&mut next, &tr_quiet(&group.to_uppercase()));
                 let mut rows = Vec::new();
                 for c in choices {
                     push_choice_row(&mut next, c, &mut rows, &mut screen);
@@ -378,7 +378,7 @@ const HASH_SLIDER_MAX_MINUS_MIN: u32 = 0x3790_F4F2; // (+0x7C)
 // freshly updated string for the same underlying slot (`hash & 0x07FF`).
 const TEXT_SLOTS: usize = 2048;
 const TEXT_RINGS: usize = 4;
-const TEXT_CAP: usize = 256;
+const TEXT_CAP: usize = 768;
 
 struct TextSlot {
     active: AtomicU8,
@@ -1211,7 +1211,8 @@ pub(crate) unsafe extern "system" fn hook_fill_tabs(this: *mut c_void) {
         let ctx = get_binding_ctx();
         bind_categories((this as usize + 0x1B6C) as *mut c_void, -1, ctx, (this as usize + 0xE00) as *mut c_void, &binding_key);
         for cat in &cats {
-            add_category(this, cat, *cat, ICON_TAB, *cat);
+            // The fourth value is the tab's text: the stock tabs pass their own label there.
+            add_category(this, cat, *cat, *cat, *cat);
         }
     }
     tracing::info!(screen = kind, tabs = cats.len(), "native_screen: our Settings screen opened");
@@ -1266,11 +1267,15 @@ pub(crate) unsafe extern "system" fn hook_fill_rows(page_model: *mut c_void, cat
             })
             .collect()
     };
+    // The title shows the highest order first.
+    let sections = plan.len();
     for (order, (title_slot, rows)) in plan.into_iter().enumerate() {
+        let count_rows = rows.len();
         let sec = unsafe {
-            find_or_create(page_model, &SectionInfo { header_gxt_hash: HASH_PREFIX | title_slot, sort_order: order as u32 })
+            find_or_create(page_model, &SectionInfo { header_gxt_hash: HASH_PREFIX | title_slot, sort_order: (sections - 1 - order) as u32 })
         };
         for (n, (ix, switch, count, enabled, label_slot, desc_slot)) in rows.into_iter().enumerate() {
+            let n = count_rows - 1 - n;
             let label = HASH_PREFIX | label_slot;
             let desc = HASH_PREFIX | desc_slot;
             let item = if switch {

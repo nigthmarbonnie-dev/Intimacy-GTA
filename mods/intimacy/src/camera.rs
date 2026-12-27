@@ -949,6 +949,15 @@ unsafe fn lift_frame(frame: usize) {
     l.written = Some((pack_world_pos(at), pos, fwd));
 }
 
+/// Read the camera being presented, including seat, transition and first-person views.
+/// Never retain a pointer to a transient engine frame.
+pub(crate) fn view_ray(frame: usize) -> Option<(Vec3, Vec3)> {
+    if !is_valid_ptr(frame) { return None; }
+    let pos = unsafe { crate::rva::rd::<[u32; 4]>(frame + F_POS) }?;
+    let [x, y, z] = unsafe { crate::rva::rd::<[f32; 3]>(frame + F_FORWARD) }?;
+    Some((crate::math::unpack_world_pos(pos), Vec3::new(x, y, z)))
+}
+
 /// Detour of `camManager::PropagateFrame(camFrame*)`.
 pub extern "C" fn hook_propagate_frame(frame: usize) {
     if is_valid_ptr(frame) {

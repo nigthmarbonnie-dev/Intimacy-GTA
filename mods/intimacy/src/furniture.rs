@@ -1886,7 +1886,7 @@ pub fn vip_seat_priority_tier(
 /// (`CScenarioPoint` world position + outward scenario heading `h` where RAGE `+Y = (-sin(h), cos(h))`).
 ///
 /// Returns `(outward_unit, anchor_pos, anchor_yaw)` matching `FurnitureKind::Couch`:
-/// - `anchor_yaw = yaw_for_local_neg_y(outward)` so VISF `.panim` (`local -Y = outward`) AND
+/// - `anchor_yaw = yaw_for_local_neg_y(outward)` so Intimacy `.panim` (`local -Y = outward`) AND
 ///   native paired `1m_1f` Lap Dance (`lap_yaw = anchor_yaw + PI == scenario_heading_rad`) BOTH
 ///   face directly outward into the open center of the U-shaped VIP booth.
 /// - `anchor_pos.z = floor_z + PED_STANDING_HALF_HEIGHT + (seat_h - 0.46).clamp(-0.12, 0.18)`.
@@ -2387,9 +2387,9 @@ mod tests {
         );
         assert!((out1.x * out1.x + out1.y * out1.y - 1.0).abs() < 1e-5);
         assert!(out1.x < -0.30 && out1.y < -0.90, "Booth #1 must face SSW into booth center");
-        // VISF Couch local -Y must align with outward vector
-        let visf_out1 = Vec3::new(0.0, -1.0, 0.0).rotate_z(yaw1);
-        assert!((visf_out1.x - out1.x).abs() < 1e-4 && (visf_out1.y - out1.y).abs() < 1e-4);
+        // Intimacy Couch local -Y must align with outward vector
+        let intimacy_out1 = Vec3::new(0.0, -1.0, 0.0).rotate_z(yaw1);
+        assert!((intimacy_out1.x - out1.x).abs() < 1e-4 && (intimacy_out1.y - out1.y).abs() < 1e-4);
         // seat_h = 0.50 -> seat_adjust = +0.04 -> anchor_z = 5.62 + 0.965 + 0.04 = 6.625
         assert!((anchor1.z - 6.625).abs() < 1e-4);
 
@@ -2400,8 +2400,8 @@ mod tests {
             6.08,
             2.74,
         );
-        let visf_out2 = Vec3::new(0.0, -1.0, 0.0).rotate_z(yaw2);
-        assert!((visf_out2.x - out2.x).abs() < 1e-4 && (visf_out2.y - out2.y).abs() < 1e-4);
+        let intimacy_out2 = Vec3::new(0.0, -1.0, 0.0).rotate_z(yaw2);
+        assert!((intimacy_out2.x - out2.x).abs() < 1e-4 && (intimacy_out2.y - out2.y).abs() < 1e-4);
         // seat_h = 0.46 -> seat_adjust = 0.0 -> anchor_z = 5.62 + 0.965 = 6.585
         assert!((anchor2.z - 6.585).abs() < 1e-4);
     }

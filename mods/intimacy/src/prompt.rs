@@ -98,6 +98,9 @@ const PROMPT_ID_ESCORT_PRIMARY: u64 = 0x0000_0000_BEBE_5207;
 const PROMPT_ID_ESCORT_SECONDARY: u64 = 0x0000_0000_BEBE_5208;
 const PROMPT_ID_ESCORT_CANCEL: u64 = 0x0000_0000_BEBE_5209;
 const PROMPT_ID_FLIRT: u64 = 0x0000_0000_BEBE_520A;
+const PROMPT_ID_GREET: u64 = 0x0000_0000_BEBE_520B;
+const PROMPT_ID_ANTAGONIZE: u64 = 0x0000_0000_BEBE_520C;
+const PROMPT_ID_SET_MARKER: u64 = 0x0000_0000_BEBE_520D;
 
 const UIPROMPT_SIZE: usize = 0xD00;
 /// `CUiPrompt::m_controls` (`ControlEntry[4]` at `+0x30..+0x3F`, `count: i32` at `+0x40`),
@@ -181,6 +184,8 @@ struct PromptSlot {
     /// `F`/`Y` to exit a vehicle near Mandy never accidentally fires the prompt on frame 1.
     armed_release: bool,
     last_text: String,
+    /// The language `last_text` was shown in.
+    last_lang: Option<bbc_mods::i18n::Lang>,
     last_pad_bind: Option<PadBind>,
     /// Whether the game's native 2-slot coexistence (`FLAG_ALLOW_CONCURRENT_MODES` bit 13 + `0xC7A`) is active.
     shared_control: bool,
@@ -193,7 +198,7 @@ struct PromptSlot {
 struct PromptManager {
     init_attempted: bool,
     prologues_ok: bool,
-    slots: [PromptSlot; 10],
+    slots: [PromptSlot; 13],
 }
 
 impl PromptManager {
@@ -201,118 +206,20 @@ impl PromptManager {
         Self {
             init_attempted: false,
             prologues_ok: false,
-            slots: [
+            slots: [const {
                 PromptSlot {
                     ptr: 0,
                     visible: false,
                     prev_pressed: false,
                     armed_release: false,
                     last_text: String::new(),
+                    last_lang: None,
                     last_pad_bind: None,
                     shared_control: false,
                     ctrl_count: 1,
                     pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-                PromptSlot {
-                    ptr: 0,
-                    visible: false,
-                    prev_pressed: false,
-                    armed_release: false,
-                    last_text: String::new(),
-                    last_pad_bind: None,
-                    shared_control: false,
-                    ctrl_count: 1,
-                    pad_matched: true,
-                },
-            ],
+                }
+            }; 13],
         }
     }
 }
@@ -389,7 +296,7 @@ unsafe fn set_prompt_enabled(base: usize, prompt: usize, enabled: bool) {
 }
 
 unsafe fn set_prompt_text_cstr(base: usize, prompt: usize, text: &str) {
-    let Ok(cs) = CString::new(text.replace('\0', "")) else { return };
+    let Ok(cs) = CString::new(bbc_mods::i18n::tr(text).replace('\0', "")) else { return };
     let set_cstr: unsafe extern "win64" fn(usize, *const i8) -> u8 =
         unsafe { std::mem::transmute(base + RVA_UIPROMPT_SET_TEXT_CSTR) };
     let after: unsafe extern "win64" fn(usize, usize) =
@@ -551,14 +458,14 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             "Stop Dancing",
             Some(2),
         );
-        mgr.slots[9].ptr = create_and_register_slot(
-            base,
-            sys,
-            PROMPT_ID_FLIRT,
-            PRIMARY_Y_HASHES,
-            "Flirt",
-            None,
-        );
+        for (slot, id, controls, label, order) in [
+            (9, PROMPT_ID_FLIRT, PRIMARY_Y_HASHES, "Flirt", 2),
+            (10, PROMPT_ID_GREET, SECONDARY_X_HASHES, "Greet", 0),
+            (11, PROMPT_ID_ANTAGONIZE, &[("INPUT_CONTEXT_A", 0x5181_713D)][..], "Antagonize", 1),
+            (12, PROMPT_ID_SET_MARKER, SECONDARY_X_HASHES, "Set Marker", 0),
+        ] {
+            mgr.slots[slot].ptr = create_and_register_slot(base, sys, id, controls, label, Some(order));
+        }
     }
 
     let ok = mgr.slots[0].ptr != 0;
@@ -572,8 +479,10 @@ fn apply_slot(base: usize, slot: &mut PromptSlot, text: Option<&str>) {
     }
     match text {
         Some(lbl) if !lbl.is_empty() => {
-            if slot.last_text != lbl {
+            let lang = Some(bbc_mods::i18n::lang());
+            if slot.last_text != lbl || slot.last_lang != lang {
                 unsafe { set_prompt_text_cstr(base, slot.ptr, lbl) };
+                slot.last_lang = lang;
                 slot.last_text.clear();
                 slot.last_text.push_str(lbl);
             }
@@ -1081,49 +990,51 @@ pub fn reset_escort_latches() {
     }
 }
 
-/// Shows or hides Jason's native Club / Street Flirt `CUiPrompt` (`slot[9]`, bound to `INPUT_CONTEXT_Y`).
-/// Must be called on the script thread under `RVA_NATIVES_LOCK`.
-pub fn set_flirt_prompt(label: Option<&str>) {
+/// Script thread only. A busy manager must be retried, especially when hiding the last prompt.
+/// All slots share a target. On a change require a fresh release before accepting another press.
+pub fn set_social_prompts(show: bool, flirt: Option<&str>) -> bool {
     let base = BASE.load(Ordering::Acquire);
-    if base == 0 {
-        return;
+    if base == 0 { return !show; }
+    let Ok(mut mgr) = PROMPTS.try_lock() else { return false };
+    if show && !ensure_initialized(&mut mgr, base) { return false; }
+    for (slot, text) in mgr.slots[9..12].iter_mut().zip([
+        flirt, show.then_some("Greet"), show.then_some("Antagonize"),
+    ]) {
+        apply_slot(base, slot, text);
+        slot.prev_pressed = false;
+        slot.armed_release = false;
     }
-    let Ok(mut mgr) = PROMPTS.try_lock() else {
-        return;
-    };
-    if label.is_none() {
-        if !mgr.init_attempted {
-            return;
-        }
-        apply_slot(base, &mut mgr.slots[9], None);
-        return;
-    }
-    if !ensure_initialized(&mut mgr, base) {
-        return;
-    }
-    apply_slot(base, &mut mgr.slots[9], label);
+    true
 }
 
-/// Polls the game's native `CStandardPromptMode` for Jason's Club / Street Flirt prompt (`slot[9]`).
-pub fn poll_flirt_triggered() -> bool {
-    if !READY.load(Ordering::Acquire) {
-        return false;
-    }
-    let Ok(mut mgr) = PROMPTS.try_lock() else {
-        return false;
-    };
-    poll_slot_triggered(&mut mgr.slots[9], "Flirt", false)
+/// Shows or hides "Set Marker" (`slot[12]`) for the place a date has just sent.
+/// Script thread only. Returns `false` when it could not be shown yet. Hiding always succeeds: it waits for
+/// the short poll on the other thread, because after the last hide nobody asks again.
+pub fn set_marker_prompt(show: bool) -> bool {
+    let base = BASE.load(Ordering::Acquire);
+    if base == 0 { return !show; }
+    let guard = if show { PROMPTS.try_lock().ok() } else { PROMPTS.lock().ok() };
+    let Some(mut mgr) = guard else { return false };
+    if show && !ensure_initialized(&mut mgr, base) { return false; }
+    apply_slot(base, &mut mgr.slots[12], show.then_some("Set Marker"));
+    true
 }
 
-/// Clears trigger latch on Jason's Flirt prompt (`slot[9]`).
-pub fn reset_flirt_latch() {
-    if !READY.load(Ordering::Acquire) {
-        return;
-    }
-    if let Ok(mut mgr) = PROMPTS.try_lock() {
-        mgr.slots[9].prev_pressed = false;
-        mgr.slots[9].armed_release = false;
-    }
+pub fn poll_marker_triggered() -> bool {
+    if !READY.load(Ordering::Acquire) { return false; }
+    PROMPTS.try_lock().is_ok_and(|mut mgr| poll_slot_triggered(&mut mgr.slots[12], "Set Marker", false))
+}
+
+/// Poll every slot even on a chord. The caller ignores ambiguous simultaneous presses.
+pub fn poll_social() -> (bool, bool, bool) {
+    let none = (false, false, false);
+    if !READY.load(Ordering::Acquire) { return none; }
+    let Ok(mut mgr) = PROMPTS.try_lock() else { return none };
+    (
+        poll_slot_triggered(&mut mgr.slots[9], "Flirt", false),
+        poll_slot_triggered(&mut mgr.slots[10], "Greet", false),
+        poll_slot_triggered(&mut mgr.slots[11], "Antagonize", false),
+    )
 }
 
 #[cfg(test)]

@@ -1,0 +1,467 @@
+# Phone: Mandy, Lucia, Jason, story contacts, Strangers, shared Pester and Fappages lines
+
+> Send
+ru Отправить
+es Enviar
+
+> Back
+ru Назад
+es Atrás
+
+> Pester
+ru Pester
+es Pester
+
+> Slut Hub
+ru Slut Hub
+es Slut Hub
+
+> Strangers
+ru Strangers
+es Strangers
+
+# ---------------------------------------------------------------- Mandy
+
+> Text me anytime you want some company ;)
+ru Пиши в любое время, если захочется компании ;)
+es Escríbeme cuando quieras compañía ;)
+
+> Hell yes. Come pick me up ;)
+ru Ещё бы! Заезжай за мной ;)
+es ¡Claro que sí! Ven a buscarme ;)
+
+> Hey Jason, thanks again for fixing my sink. Text me anytime you want some company ;)
+ru Привет, Джейсон! Ещё раз спасибо, что прочистил мне трубы. Пиши в любое время, если захочется компании ;)
+es Hola, Jason. Gracias otra vez por desatascarme las tuberías. Escríbeme cuando quieras compañía ;)
+
+> Want to come over to my place?
+ru Не хочешь заехать ко мне?
+es ¿Te vienes a mi casa?
+
+> Hell yes. Come pick me up, or I'll head right over ;)
+ru Ещё бы! Заезжай за мной, а то сама примчусь ;)
+es ¡Claro que sí! Ven a buscarme o voy yo ahora mismo ;)
+
+> {0} is typing...
+ru {0} печатает...
+es {0} está escribiendo...
+
+> Still down to come over?
+ru Ну что, ещё в силе?
+es ¿Sigue en pie lo de venir?
+
+> That was amazing... text me anytime for round two ;)
+ru Это было потрясающе... Пиши, если захочешь второй раунд ;)
+es Ha sido increíble... Escríbeme cuando quieras el segundo asalto ;)
+
+> That was amazing, Jason... text me anytime you want round two ;)
+ru Это было потрясающе, Джейсон... Пиши, если захочешь второй раунд ;)
+es Ha sido increíble, Jason... Escríbeme cuando quieras el segundo asalto ;)
+
+# ---------------------------------------------------------------- Lucia and Jason
+
+> Where you at babe? Come spend some time with me ;)
+ru Ты где, малыш? Приезжай, побудь со мной ;)
+es ¿Dónde andas, amor? Vente a pasar un rato conmigo ;)
+
+> Hey babe ;) Done running around Leonida yet? Text me whenever you want me all to yourself.
+ru Привет, малыш ;) Набегался уже по Леониде? Напиши, когда захочешь меня всю себе.
+es Hola, amor ;) ¿Ya te has cansado de correr por Leonida? Escríbeme cuando me quieras solo para ti.
+
+> Get over here, Lucia ;)
+ru Приезжай ко мне, Лусия ;)
+es Ven aquí, Lucia ;)
+
+> Drop what you're doing — want to spend some alone time together?
+ru Бросай всё. Побудем вдвоём?
+es Deja lo que estés haciendo. ¿Pasamos un rato a solas?
+
+> Say less babe ;) Heading straight over to you right now!
+ru Больше ни слова, малыш ;) Уже еду к тебе!
+es No digas más, amor ;) ¡Voy para allá ahora mismo!
+
+> Come scoop me outside The Rusty Anchor — I'll be waiting ;)
+ru Забери меня у The Rusty Anchor. Буду ждать ;)
+es Recógeme en la puerta de The Rusty Anchor. Te espero ;)
+
+> Miss you already babe. Text me when you're free ;)
+ru Уже скучаю, детка. Напиши, как освободишься ;)
+es Ya te echo de menos, nena. Escríbeme cuando estés libre ;)
+
+> Hey babe, been thinking about you all day. Text me whenever you want me all to yourself ;)
+ru Привет, детка. Весь день о тебе думаю. Напиши, когда захочешь меня всего себе ;)
+es Hola, nena. Llevo todo el día pensando en ti. Escríbeme cuando me quieras solo para ti ;)
+
+> Get over here, Jason ;)
+ru Приезжай ко мне, Джейсон ;)
+es Ven aquí, Jason ;)
+
+> Stop talking and get over to my place right now ;)
+ru Хватит болтать, быстро ко мне ;)
+es Deja de hablar y vente a mi casa ya ;)
+
+> Heading straight to your door right now babe ;)
+ru Уже мчусь к твоей двери, детка ;)
+es Voy directo a tu puerta, nena ;)
+
+> Come pick me up outside The Rusty Anchor — I'm waiting.
+ru Забери меня у The Rusty Anchor. Жду.
+es Recógeme en la puerta de The Rusty Anchor. Te espero.
+
+# ---------------------------------------------------------------- Lucia's story contacts
+
+> No job tonight, Lucia. Come unwind with me.
+ru Сегодня без дел, Лусия. Приезжай, отдохнём.
+es Hoy no hay golpe, Lucia. Vente a relajarte conmigo.
+
+> Lucia. Everything's quiet on the bay tonight — text me if you want to forget the score for a while.
+ru Лусия. Сегодня в заливе тихо. Напиши, если захочешь ненадолго забыть про дело.
+es Lucia. Hoy la bahía está tranquila. Escríbeme si quieres olvidarte del golpe un rato.
+
+> Come over to my place, Raul.
+ru Приезжай ко мне, Рауль.
+es Ven a mi casa, Raul.
+
+> Forget business tonight — want to come over to my place?
+ru Забудь сегодня про дела. Приедешь ко мне?
+es Olvídate de los negocios por hoy. ¿Te vienes a mi casa?
+
+> Say no more, chica. Heading straight to your place now.
+ru Ни слова больше, чика. Уже еду к тебе.
+es No digas más, chica. Voy directo a tu casa.
+
+> Swing by my houseboat on the bay — I'll be out front.
+ru Заезжай к моему плавучему дому в заливе. Встречу у входа.
+es Pásate por mi casa flotante de la bahía. Te espero fuera.
+
+> VIP room's open whenever you wanna slide through ;)
+ru VIP-комната открыта, залетай когда хочешь ;)
+es La sala VIP está abierta, pásate cuando quieras ;)
+
+> Lucia! Boobie got the club handled tonight — hit me up if you want some real Vice City company.
+ru Лусия! Сегодня в клубе всё под контролем у Буби. Напиши, если хочешь компанию по-вайс-ситски.
+es ¡Lucia! Boobie tiene el club controlado esta noche. Escríbeme si quieres compañía de la buena, al estilo Vice City.
+
+> Slide through to my place, Boobie.
+ru Залетай ко мне, Буби.
+es Pásate por mi casa, Boobie.
+
+> Got the night free — wanna come spend it at my place?
+ru У меня свободная ночь. Проведём её у меня?
+es Tengo la noche libre. ¿La pasamos en mi casa?
+
+> Say less mama — on my way to your door right now.
+ru Понял, мамочка. Уже еду к твоей двери.
+es No digas más, mami. Voy directo a tu puerta.
+
+> Pull up outside Jack of Hearts Crosstown — I'll step straight out.
+ru Подъезжай к Jack of Hearts в Кросстауне, сразу выйду.
+es Para delante de Jack of Hearts, en Crosstown, y salgo enseguida.
+
+> Studio's wrapped — hit me if you're up late.
+ru На студии закончил. Пиши, если не спишь.
+es Ya he terminado en el estudio. Escribe si sigues despierta.
+
+> Yo Lucia, just wrapped at the studio. If you need a break from the madness, text me.
+ru Йо, Лусия, только закончил на студии. Если устала от этого дурдома, пиши.
+es Ey, Lucia, acabo de salir del estudio. Si necesitas un respiro de tanta locura, escríbeme.
+
+> Come hang at my place, Dre'Quan.
+ru Приезжай ко мне потусить, Дре'куан.
+es Vente a mi casa, Dre'Quan.
+
+> Definitely need a break — want to come over to mine?
+ru Передышка точно нужна. Приедешь ко мне?
+es Me hace mucha falta un respiro. ¿Te vienes a la mía?
+
+> Bet. Heading straight over to your crib now ;)
+ru Замётано. Уже еду к тебе ;)
+es Hecho. Voy directo a tu casa ;)
+
+> Come scoop me outside Jack of Hearts Crosstown.
+ru Забери меня у Jack of Hearts в Кросстауне.
+es Recógeme delante de Jack of Hearts, en Crosstown.
+
+> Keys are quiet tonight. Let's have a drink.
+ru На островах сегодня тихо. Давай выпьем.
+es Hoy los Cayos están tranquilos. Tomemos algo.
+
+> Hey Lucia. Lori's out of town and the boatyard's locked up — text me if you want some company.
+ru Привет, Лусия. Лори уехала, пристань закрыта. Напиши, если нужна компания.
+es Hola, Lucia. Lori está fuera y el astillero, cerrado. Escríbeme si quieres compañía.
+
+> Come over to my place, Brian.
+ru Приезжай ко мне, Брайан.
+es Ven a mi casa, Brian.
+
+> Sounds good to me — want to come over to my place?
+ru Звучит неплохо. Приедешь ко мне?
+es Me parece bien. ¿Te vienes a mi casa?
+
+> Grabbing a bottle and heading right up to your place.
+ru Беру бутылку и еду к тебе.
+es Cojo una botella y voy para tu casa.
+
+> Swing by Brian's Boatworks in Key Lento — I'll be out front.
+ru Заезжай на пристань Брайана в Ки-Ленто. Буду у входа.
+es Pásate por el astillero de Brian en Key Lento. Te espero fuera.
+
+> Off the scanners for once... wanna hang?
+ru В кои-то веки не слушаю рации... Потусим?
+es Por una vez he soltado los escáneres... ¿Quedamos?
+
+> Hey Lucia, finally stepped away from the radios. If you're bored, hit me up.
+ru Привет, Лусия. Наконец-то оторвался от своих раций. Если скучно, пиши.
+es Hola, Lucia. Por fin me he despegado de las radios. Si te aburres, escríbeme.
+
+> Come over to my place, Cal.
+ru Приезжай ко мне, Кэл.
+es Ven a mi casa, Cal.
+
+> I could use the company — wanna come over to my place?
+ru Компания мне не помешает. Приедешь ко мне?
+es No me vendría mal la compañía. ¿Te vienes a mi casa?
+
+> Whoa, seriously? I'm already on my way over!
+ru Ого, серьёзно? Уже еду!
+es ¿En serio? ¡Ya estoy de camino!
+
+> I'm outside The Rusty Anchor in Key Lento — pick me up!
+ru Я у The Rusty Anchor в Ки-Ленто. Забирай!
+es Estoy en la puerta de The Rusty Anchor, en Key Lento. ¡Recógeme!
+
+# ---------------------------------------------------------------- booking and matches
+
+> Saw your Slut Hub ad — I'm ready to book tonight.
+ru Видел твоё объявление на Slut Hub. Хочу заказать на сегодня.
+es He visto tu anuncio en Slut Hub. Quiero reservar para esta noche.
+
+> Book again / head over?
+ru Повторим?
+es ¿Repetimos?
+
+> Hey! Saw we matched on Pester — let's link up!
+ru Привет! Мы совпали в Pester. Встретимся?
+es ¡Hola! Hemos hecho match en Pester. ¿Quedamos?
+
+> Still down to hang out?
+ru Ну что, ещё хочешь потусить?
+es ¿Sigue en pie lo de quedar?
+
+> Hey, good meeting you! Want to hang out again?
+ru Привет, было приятно познакомиться! Увидимся ещё?
+es ¡Hola! Me alegró conocerte. ¿Nos vemos otra vez?
+
+> Come on up to my apartment — door's unlocked. Bring cash ;)
+ru Поднимайся ко мне, дверь открыта. Деньги не забудь ;)
+es Sube a mi apartamento, la puerta está abierta. Y trae efectivo ;)
+
+> Meet me at my Crosstown apartment — I'm heading back now ;)
+ru Встретимся у меня в Кросстауне, уже еду домой ;)
+es Nos vemos en mi apartamento de Crosstown, ya voy para allá ;)
+
+> Invite him over again ;)
+ru Позвать его ещё раз ;)
+es Invitarlo otra vez ;)
+
+> Accept {0} (+${1#} VIP) — Come to my apartment
+ru Принять {0:acc} (+${1} VIP): приезжай ко мне
+es Aceptar a {0} (+${1} VIP): ven a mi apartamento
+
+> Accept {0} (+${1#} + Tips) — Come to my apartment
+ru Принять {0:acc} (+${1} + чаевые): приезжай ко мне
+es Aceptar a {0} (+${1} + propinas): ven a mi apartamento
+
+> Accept {0} (+${1#}) — Come to my apartment
+ru Принять {0:acc} (+${1}): приезжай ко мне
+es Aceptar a {0} (+${1}): ven a mi apartamento
+
+> Meet up with {0}!
+ru Встретиться {0:with}!
+es ¡Quedar con {0}!
+
+> Meet up with {0}?
+ru Встретиться {0:with}?
+es ¿Quedar con {0}?
+
+> Message {0} on WhatUp!
+ru Написать {0:dat} в WhatUp!
+es Escribir a {0} por WhatUp!
+
+> You and {0} matched on Pester! Press X / A / Enter to message her on WhatUp!
+ru Вы {0:with} совпали в Pester! Нажми X / A / Enter, чтобы написать ей в WhatUp!
+es ¡Has hecho match con {0} en Pester! Pulsa X / A / Enter para escribirle por WhatUp!
+
+> You and {0} matched on Pester! Press X / A / Enter to message him on WhatUp!
+ru Вы {0:with} совпали в Pester! Нажми X / A / Enter, чтобы написать ему в WhatUp!
+es ¡Has hecho match con {0} en Pester! Pulsa X / A / Enter para escribirle por WhatUp!
+
+> {0}, {1#}
+ru {0}, {1}
+es {0}, {1}
+
+# ---------------------------------------------------------------- Strangers
+
+> STRANGERS
+ru STRANGERS
+es STRANGERS
+
+> Met near {0} on {1}. Press Y or Delete twice to remove.
+ru Вы познакомились {1} возле {0}. Удалить: дважды Y или Delete.
+es Os conocisteis el {1} por {0}. Para borrar: Y o Supr dos veces.
+
+> {0#} Jan {1#}
+ru {0} января {1}
+es {0} ene {1}
+
+> {0#} Feb {1#}
+ru {0} февраля {1}
+es {0} feb {1}
+
+> {0#} Mar {1#}
+ru {0} марта {1}
+es {0} mar {1}
+
+> {0#} Apr {1#}
+ru {0} апреля {1}
+es {0} abr {1}
+
+> {0#} May {1#}
+ru {0} мая {1}
+es {0} may {1}
+
+> {0#} Jun {1#}
+ru {0} июня {1}
+es {0} jun {1}
+
+> {0#} Jul {1#}
+ru {0} июля {1}
+es {0} jul {1}
+
+> {0#} Aug {1#}
+ru {0} августа {1}
+es {0} ago {1}
+
+> {0#} Sep {1#}
+ru {0} сентября {1}
+es {0} sep {1}
+
+> {0#} Oct {1#}
+ru {0} октября {1}
+es {0} oct {1}
+
+> {0#} Nov {1#}
+ru {0} ноября {1}
+es {0} nov {1}
+
+> {0#} Dec {1#}
+ru {0} декабря {1}
+es {0} dic {1}
+
+> North Vice Beach
+ru северной части Вайс-Бич
+es el norte de Vice Beach
+
+> South Beach
+ru Саут-Бич
+es South Beach
+
+> Downtown South
+ru южного центра
+es el sur del centro
+
+> Crosstown
+ru Кросстауна
+es Crosstown
+
+> Ocean Beach
+ru Оушен-Бич
+es Ocean Beach
+
+> the Rico Huxley Hotel
+ru отеля Rico Huxley
+es el hotel Rico Huxley
+
+> Met at a club
+ru Познакомились в клубе
+es Os conocisteis en un club
+
+> Met on the street
+ru Познакомились на улице
+es Os conocisteis en la calle
+
+> Press Y or Delete twice to remove.
+ru Удалить: дважды Y или Delete.
+es Para borrar: Y o Supr dos veces.
+
+> Hey you! Wasn't sure you'd ever text me. What are you up to?
+ru О, привет! Уже и не думала, что напишешь. Что делаешь?
+es ¡Anda, hola! Ya pensaba que no me ibas a escribir. ¿Qué haces?
+
+> Yeah, I'm free. Send me the address, I'm on my way!
+ru Да, я свободна. Кидай адрес, уже выезжаю!
+es Sí, estoy libre. Pásame la dirección, ¡ya salgo!
+
+> Sure! Pick me up at the spot I sent you.
+ru Давай! Забери меня там, куда я скинула точку.
+es ¡Claro! Recógeme donde te he mandado la ubicación.
+
+> Sure! I'm right where we met, come pick me up.
+ru Давай! Я там же, где мы познакомились, забирай меня.
+es ¡Claro! Estoy donde nos conocimos, ven a buscarme.
+
+> Nobody yet
+ru Пока никого
+es Nadie todavía
+
+> Strangers you pick up show up here
+ru Здесь появятся новые знакомые
+es Aquí aparecerán tus ligues
+
+> Flirt with someone on the street or in a club. If she says yes, she gets saved here.
+ru Пофлиртуй с кем-нибудь на улице или в клубе. Если она согласится, её номер сохранится здесь.
+es Liga con alguien en la calle o en un club. Si dice que sí, su número se guarda aquí.
+
+> Press it again to remove {0}.
+ru Нажми ещё раз, чтобы удалить {0:acc}.
+es Pulsa otra vez para borrar a {0}.
+
+> {0} was added to your phone.
+ru {0} теперь в твоём телефоне.
+es {0} ya está en tu móvil.
+
+> {0} was removed.
+ru {0} больше не в списке.
+es {0} ya no está en la lista.
+
+> Could not read contacts. Your original file was left alone.
+ru Не удалось прочитать контакты. Исходный файл не тронут.
+es No se pudieron leer los contactos. El archivo original no se ha tocado.
+
+> Your list is full. Remove a contact and restart to free space.
+ru Список заполнен. Удали кого-нибудь и перезапусти игру.
+es La lista está llena. Borra un contacto y reinicia el juego.
+
+> Restart the game to reuse removed contacts' photo slots.
+ru Перезапусти игру, чтобы освободить место удалённых контактов.
+es Reinicia el juego para reutilizar el sitio de los contactos borrados.
+
+> Could not clear an old photo. Check the Strangers folder.
+ru Не удалось стереть старое фото. Проверь папку strangers.
+es No se pudo borrar una foto antigua. Revisa la carpeta strangers.
+
+> Could not read this outfit.
+ru Не удалось запомнить её одежду.
+es No se pudo leer su ropa.
+
+> Could not save this contact. Check the Strangers folder.
+ru Не удалось сохранить контакт. Проверь папку strangers.
+es No se pudo guardar el contacto. Revisa la carpeta strangers.
+
+> Could not clear the portrait. Contact kept.
+ru Не удалось стереть портрет. Контакт остался.
+es No se pudo borrar el retrato. El contacto se queda.
+
+> Picture cleared but the contact could not be removed.
+ru Фото стёрто, но контакт удалить не удалось.
+es Foto borrada, pero no se pudo quitar el contacto.

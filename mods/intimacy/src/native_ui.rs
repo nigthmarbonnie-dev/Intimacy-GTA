@@ -127,7 +127,7 @@ pub fn register_labels() {
     bbc_mods::pause_entries::set_label(TXT_CHOICE_KEEP_OUTFITS_MALE, Some(c"Have Sex (Keep Outfits)"));
     bbc_mods::pause_entries::set_label(TXT_CHOICE_NUDE, Some(c"Have Sex (Completely Nude)"));
     bbc_mods::pause_entries::set_label(TXT_CHOICE_DECLINE, Some(c"Not Now"));
-    bbc_mods::pause_entries::set_label(TXT_ESCORT_TITLE, Some(c"FAPPAGES"));
+    bbc_mods::pause_entries::set_label(TXT_ESCORT_TITLE, Some(c"SLUT HUB"));
     bbc_mods::pause_entries::set_label(
         TXT_ESCORT_BODY,
         Some(c"She leans in close at your place. How do you want to spend time with her?"),
@@ -169,10 +169,10 @@ pub fn register_labels() {
     bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_HAPPY, Some(c"Offer Happy Ending (+$250)"));
     bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_STRIP, Some(c"Strip / Tease Layer"));
     bbc_mods::pause_entries::set_label(TXT_CLUB_UPSELL_CANCEL, Some(c"Keep Dancing"));
-    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_TITLE, Some(c"FAPPAGES — MY ESCORT LISTING"));
+    bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_TITLE, Some(c"SLUT HUB — MY ESCORT LISTING"));
     bbc_mods::pause_entries::set_label(
         TXT_LUCIA_LISTING_BODY,
-        Some(c"Manage your Lucia incall listing on Fappages. Clients will message you for private apartment pole shows, couch lap dances, and full VIP sessions."),
+        Some(c"Manage your Lucia incall listing on Slut Hub. Clients will message you for private apartment pole shows, couch lap dances, and full VIP sessions."),
     );
     bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_STD, Some(c"Go Online — Standard Rates ($250-$450)"));
     bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_VIP, Some(c"Go Online — VIP Rates ($400-$750)"));
@@ -445,7 +445,7 @@ pub fn open_lucia_listing_modal(status_summary: &str) {
         return;
     }
     if let Ok(b) = std::ffi::CString::new(format!(
-        "Current status: {status_summary}. Choose your Fappages incall rates or pause incoming requests:"
+        "Current status: {status_summary}. Choose your Slut Hub incall rates or pause incoming requests:"
     )) {
         bbc_mods::pause_entries::set_label(TXT_LUCIA_LISTING_BODY, Some(Box::leak(b.into_boxed_c_str())));
     }
@@ -483,9 +483,9 @@ pub fn open_incall_couch_modal(client_name: &str, rate_usd: u32, already_paid_ba
         format!("Give Private Lap Dance (+${rate_usd})")
     };
     let vip_str = if already_paid_base {
-        format!("Full VIP Session — VISF (+${upsell_usd} Upsell)")
+        format!("Full VIP Session (+${upsell_usd} Upsell)")
     } else {
-        format!("Full VIP Session — VISF (+${rate_usd})")
+        format!("Full VIP Session (+${rate_usd})")
     };
     if let Ok(l) = std::ffi::CString::new(lap_str) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_COUCH_LAP, Some(Box::leak(l.into_boxed_c_str())));
@@ -510,7 +510,7 @@ pub fn open_incall_couch_modal(client_name: &str, rate_usd: u32, already_paid_ba
 }
 
 /// Queues opening the native 3-choice modal when Lucia interacts with a paying incall client on
-/// foot in any apartment/house (Private Twerk & Strip Show vs Full VIP VISF Session — works with
+/// foot in any apartment/house (Private Twerk & Strip Show vs Full VIP Intimacy Session — works with
 /// or without a stripper pole!).
 pub fn open_incall_standing_modal(client_name: &str, rate_usd: u32, already_paid_base: bool, upsell_usd: u32) {
     if is_modal_open() {
@@ -530,9 +530,9 @@ pub fn open_incall_standing_modal(client_name: &str, rate_usd: u32, already_paid
         format!("Private Twerk & Strip Show (+${rate_usd} + Tips)")
     };
     let vip_str = if already_paid_base {
-        format!("Full VIP Session — VISF (+${upsell_usd} Upsell)")
+        format!("Full VIP Session (+${upsell_usd} Upsell)")
     } else {
-        format!("Full VIP Session — VISF (+${rate_usd})")
+        format!("Full VIP Session (+${rate_usd})")
     };
     if let Ok(d) = std::ffi::CString::new(dance_str) {
         bbc_mods::pause_entries::set_label(TXT_INCALL_STAND_DANCE, Some(Box::leak(d.into_boxed_c_str())));

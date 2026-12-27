@@ -29,6 +29,12 @@ struct Shot {
 static NEXT: AtomicU64 = AtomicU64::new(1);
 static SHOT: Mutex<Option<Shot>> = Mutex::new(None);
 static ACTIVE: AtomicBool = AtomicBool::new(false);
+static STARTED: AtomicU64 = AtomicU64::new(0);
+
+/// A portrait is being taken: a message shown now would end up in the picture.
+pub fn taking(now: u64) -> bool {
+    ACTIVE.load(Ordering::Acquire) && now.saturating_sub(STARTED.load(Ordering::Relaxed)) < 2500
+}
 
 pub fn cancel() {
     if let Ok(mut guard) = SHOT.lock() {
@@ -66,6 +72,7 @@ pub fn start(ped: usize, slot: usize, generation: u64) {
         angle,
         requested: false,
     });
+    STARTED.store(crate::now_ms(), Ordering::Relaxed);
     ACTIVE.store(true, Ordering::Release);
 }
 
@@ -168,7 +175,7 @@ pub fn camera(scene_active: bool) -> Option<(Vec3, Vec3, f32)> {
     }
     if trigger {
         if let Err(e) = std::thread::Builder::new()
-            .name("visf-portrait".into())
+            .name("intimacy-portrait".into())
             .spawn(move || take(shot))
         {
             finish(shot.id);
@@ -327,6 +334,22 @@ mod tests {
     fn encoded_portrait_matches_native_slot() {
         let rgb = vec![[30, 80, 210]; W * H];
         assert_eq!(tile(&encode_bc1(&rgb)).len(), 262144);
+    }
+
+    /// `DATING_PHOTOS=<folder> cargo test -- --ignored pack_dating_photos`: 000.rgb, 001.rgb... (512x1024, 3 bytes a
+    /// pixel) become `assets/dating.bc1`.
+    #[test]
+    #[ignore = "a tool"]
+    fn pack_dating_photos() {
+        let dir = std::path::PathBuf::from(std::env::var_os("DATING_PHOTOS").expect("DATING_PHOTOS"));
+        let mut out = Vec::new();
+        for i in 0..crate::pester::dating_pictures().len() {
+            let raw = std::fs::read(dir.join(format!("{i:03}.rgb"))).unwrap();
+            assert_eq!(raw.len(), W * H * 3);
+            let rgb: Vec<[u8; 3]> = raw.chunks_exact(3).map(|p| [p[0], p[1], p[2]]).collect();
+            out.extend(tile(&encode_bc1(&rgb)));
+        }
+        std::fs::write(dir.join("dating.bc1"), out).unwrap();
     }
 
     #[test]

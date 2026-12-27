@@ -886,12 +886,12 @@ static DRIVER: Mutex<DriverState> = Mutex::new(DriverState {
 // --- Live body-shape base (preserves VICBBE / OBody / native `LOD0_Body_Shapes_*` morphs) ---
 //
 // The native body-shape expressions (`gcbreasts`, `gcbutt`, torso/muscle/hip sliders...) are
-// evaluated by `crExpressions` into the ped's local pose. VISF used to overwrite the animated
+// evaluated by `crExpressions` into the ped's local pose. Intimacy used to overwrite the animated
 // bone tracks and the `SEC_*_Breast` / `MH_*_Butt` / `BM_pelvisRear` jiggle bones with the
 // skeleton's *bind* translation/scale every frame, wiping the user's preset during scenes.
 // We now snapshot the live local translation & scale right after RAGE poses each actor
 // (`orig PoseAndUpdateFused`) and use it as the base. If RAGE did not repopulate a bone this
-// frame (live value == what VISF wrote last frame), the previous base is kept so jiggle offsets
+// frame (live value == what Intimacy wrote last frame), the previous base is kept so jiggle offsets
 // can never accumulate.
 
 /// Set to `false` to restore the old bind-pose behaviour.
@@ -4443,10 +4443,10 @@ unsafe fn apply_oral_penis_lock(skel: usize, st: &DriverState) {
     }
 
     let dist = dist_sq.sqrt();
-    let shaft_visf_len = shaft_obj.len_sq().sqrt();
+    let shaft_intimacy_len = shaft_obj.len_sq().sqrt();
     let (ext_penis_len, _, _, _, _, _) = live_external_scales();
     let (p1_scale_x, distal_scale_x) = compute_penis_canal_scales(
-        shaft_visf_len * ext_penis_len,
+        shaft_intimacy_len * ext_penis_len,
         dist + st.depth_limit_m.min(0.072),
         AUTO_SIZE_ALIGN_ENABLED.load(Ordering::Relaxed),
     );

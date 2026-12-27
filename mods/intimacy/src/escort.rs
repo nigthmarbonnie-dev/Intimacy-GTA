@@ -1,4 +1,4 @@
-//! Female-Side VISF Stripper Pole Dancing, Street Twerking & Street Escort Solicitation Loop.
+//! Female-Side Intimacy Stripper Pole Dancing, Street Twerking & Street Escort Solicitation Loop.
 //!
 //! Works for **Lucia** (`LUCIA_MODEL_KEY`) and all Character-Swapped playable female cast members
 //! (**Mandy**, **Vicki**, etc. — detected natively on Lucia's ped via `undress::detect_swapped_female_profile`).
@@ -17,7 +17,7 @@
 //!    - Toggle anytime on foot as Lucia/Mandy/Vicki via **`T`** (KB) or **`LB + D-Pad Down`** (Controller).
 //!    - Streams/plays the game's real `scripted@non_interactive_events@ped_twerk@showoff_twerk` (standing &
 //!      hands-on-ground twerk loops) and `ambient@scenarios@stand@dance@twerk@female_a/b` clips.
-//! 3. **Street Solicitation -> Client Pulls Up -> Drives & Parks -> VISF Car Sex -> Real Cash Payout:**
+//! 3. **Street Solicitation -> Client Pulls Up -> Drives & Parks -> Intimacy Car Sex -> Real Cash Payout:**
 //!    - Twerking outdoors near a road enters native mission state (`uiObjectivesDataProvider` bottom-center
 //!      objective bar + `CBlipManager` blip + `MAP::SET_BLIP_ROUTE` GPS).
 //!    - Attracts a real passing male NPC driver (`CVehiclePool` + `CSeatManager::GetPedInSeat` + `is_ped_male_human` + empty passenger seat),
@@ -26,7 +26,7 @@
 //!      choice dialog (`$200` Keep Outfit / `$350` Naked / Wave Off).
 //!    - Lucia boards the front passenger seat (`TASK_ENTER_VEHICLE` seat `0`), client drives to a quiet
 //!      secluded spot & parks (or pulls over early anytime via `[X/G] Tell Client to Park Here`, or Lucia
-//!      can take the wheel herself), VISF launches its native `car_front` / `car_rear` car sex scene with
+//!      can take the wheel herself), Intimacy launches its native `car_front` / `car_rear` car sex scene with
 //!      skin-tone-matched male genitals + VI CBBE + breast/butt jiggle, and on exit credits real persisted
 //!      Green Wallet cash (`CInventory::AddItemAutoResolve` `0x02EC_47E0` + `HUD_REFRESH_ALL_CASH`).
 
@@ -481,7 +481,7 @@ enum SolicitPhase {
     /// OR walk out of the car so the client follows on foot (`CPedGroup`) for Car Hood/Trunk/Side, Wall,
     /// or open Public/Street scenes — all crediting the agreed payout on completion!
     AtSecludedSpot,
-    /// VISF escort scene (car, hood, wall, or public) is actively running.
+    /// Intimacy escort scene (car, hood, wall, or public) is actively running.
     InScene,
     /// Scene finished; cash credited, waiting for outfit restore before client drives off.
     PayoutAndDismiss,
@@ -2288,7 +2288,7 @@ pub fn request_abort(reason: &str) {
     crate::prompt::reset_escort_latches();
 }
 
-/// Called by `lib.rs::stop_scene` when a VISF scene ends. If we were running a Street Escort car sex
+/// Called by `lib.rs::stop_scene` when a Intimacy scene ends. If we were running a Street Escort car sex
 /// session, credits the agreed cash payout into Lucia's real Wallet and sends the client on his way!
 pub fn on_scene_stopped(user_exit: bool) {
     let now = crate::now_ms();
@@ -2335,7 +2335,7 @@ pub fn tick_frame(
     let now = crate::now_ms();
 
     if !ENABLED.load(Ordering::Relaxed) || scene_active {
-        // Hide prompts while a VISF scene is playing or mod disabled.
+        // Hide prompts while a Intimacy scene is playing or mod disabled.
         if let Ok(mut st) = STATE.lock() {
             if !ENABLED.load(Ordering::Relaxed)
                 && (st.dance_mode != DanceMode::None || st.solicit != SolicitPhase::Idle)
@@ -2718,7 +2718,7 @@ pub fn tick_frame(
                     st.pole_ground_samples_left = 0;
                     queue_move_anim(&mut st, now);
                 } else if p_secondary {
-                    // Cycle Clothed -> TopOff -> FullNude -> Clothed using VISF's 42-slot undress!
+                    // Cycle Clothed -> TopOff -> FullNude -> Clothed using Intimacy's 42-slot undress!
                     st.solo_outfit = match st.solo_outfit {
                         SoloOutfitStage::Clothed => SoloOutfitStage::TopOff,
                         SoloOutfitStage::TopOff => SoloOutfitStage::FullNude,
@@ -3432,7 +3432,7 @@ pub fn tick_frame(
                     // Keep client blip visible while walking around on foot so she never loses him.
                     st.desired_blip_pos = Some((cpos, "Client", false));
 
-                    // Once client is on foot, scan real VISF context targets (Car Hood/Trunk/Truck Bed/Side, Wall, or indoor furniture).
+                    // Once client is on foot, scan real Intimacy context targets (Car Hood/Trunk/Truck Bed/Side, Wall, or indoor furniture).
                     if client_veh_now.is_none() {
                         let in_interior = get_interior_at_coords(ppos) != 0;
                         let ctx = furniture::scan_context_targets(

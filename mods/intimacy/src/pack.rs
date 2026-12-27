@@ -822,7 +822,7 @@ pub fn load_all_packs() -> Vec<AnimPack> {
             .collect::<Vec<_>>()
             .join(" | ");
         tracing::error!(
-            "intimacy: NO .panim animation packs found! Expected packs in '{}' (searched: {}). Extract the full VISF zip (including mods\\intimacy\\packs\\) into your LARP folder or reinstall with BBC Mod Manager.",
+            "intimacy: NO .panim animation packs found! Expected packs in '{}' (searched: {}). Extract the full Intimacy zip (including mods\\intimacy\\packs\\) into your LARP folder or reinstall with BBC Mod Manager.",
             expected_packs_dir_hint().display(),
             searched,
         );
@@ -912,7 +912,7 @@ mod tests {
 
     #[test]
     fn packs_dir_finds_flat_and_skips_empty_candidate() {
-        let base = std::env::temp_dir().join(format!("visf-pack-test-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("intimacy-pack-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         let empty = base.join("empty_packs");
         let populated = base.join("flat_larp").join("mods").join("intimacy").join("packs");

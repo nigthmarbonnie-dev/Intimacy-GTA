@@ -1,4 +1,7 @@
-//! Standalone universal DLL bundle (`bbc_mods.dll`) for **VISF (VI Sex Framework — WIP)** + Mod Settings.
+//! Intimacy is a modified version (2026-12) of VISF 0.1.25 by fxceless and contributors, GPL-3.0-or-later.
+//! See NOTICE.md and LICENSE.
+//!
+//! Standalone universal DLL bundle (`bbc_mods.dll`) for **Intimacy** + Mod Settings.
 //!
 //! Loaded automatically by `xinput1_4.dll` right before the title's entry point executes — works
 //! unmodified across LARP v1.2.2+ (NVIDIA and AMD) without ever recompiling or replacing `larp.exe`.
@@ -38,7 +41,7 @@ fn init_logging() {
         .unwrap_or_else(|| PathBuf::from("."))
         .join("logs");
     let _ = std::fs::create_dir_all(&log_dir);
-    let log_path = log_dir.join("visf.log");
+    let log_path = log_dir.join("intimacy.log");
     if let Ok(file) = OpenOptions::new().create(true).write(true).truncate(true).open(&log_path) {
         let _ = tracing_subscriber::fmt()
             .with_ansi(false)
@@ -54,13 +57,13 @@ pub extern "C" fn bbc_mod_init(base: usize, tls_index: u32) {
     INIT_ONCE.call_once(|| {
         init_logging();
         tracing::info!(
-            "VISF (VI Sex Framework) v{} initializing (base={base:#x}, tls_index={tls_index})",
+            "Intimacy v{} initializing (base={base:#x}, tls_index={tls_index})",
             env!("CARGO_PKG_VERSION")
         );
         bbc_mods::host::set_detour(detour_bridge);
         bbc_mods::host::set_title_tls_index(tls_index);
         intimacy::install(base);
         bbc_mods::pause_entries::install(base);
-        tracing::info!("VISF: initialized cleanly");
+        tracing::info!("Intimacy: initialized cleanly");
     });
 }

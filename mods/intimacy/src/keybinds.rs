@@ -1,4 +1,4 @@
-//! Customizable keyboard & controller bindings for VISF (`mods/intimacy`).
+//! Customizable keyboard & controller bindings for Intimacy (`mods/intimacy`).
 //!
 //! Persists to `<launcher_root>\intimacy-keys.ini` (parent of `bin\` on LARP, or beside `vodka.exe`
 //! on flat VODKA layouts; override with `BBC_INTIMACY_KEYS_INI`). Supports:
@@ -558,6 +558,8 @@ impl Bindings {
         // Apply VODKA-Safe overrides (avoid VODKA native F7 First Person & F10 Overlay)
         if matches!(preset, Preset::VodkaSafe | Preset::VodkaTkl) {
             keys[Action::OpenModal.idx()] = KeyPair::single(0x74); // F5
+            keys[Action::QuickStart.idx()] = KeyPair::single(0x71); // F2 (F8 is VODKA's car camera)
+            keys[Action::CycleOutfit.idx()] = KeyPair::single(0x72); // F3 (F9 is VODKA's overlay)
             keys[Action::EndScene.idx()] = KeyPair::single(0x08); // Backspace
         }
 
@@ -746,7 +748,7 @@ impl Bindings {
 
     pub fn to_ini(&self) -> String {
         let mut s = String::from(
-            "; VISF (VI Sex Framework) Keybinds (Keyboard + Mouse + Controller) — edit here, in Pause Menu > Mod Settings > Intimacy, or in BBC Mod Manager.\r\n\
+            "; Intimacy Keybinds (Keyboard + Mouse + Controller) — edit here, in Pause Menu > Mod Settings > Intimacy, or in BBC Mod Manager.\r\n\
              ; Changes hot-reload automatically in-game (~1.5s).\r\n\
              ; Keyboard & Mouse names: F1..F12, Backspace, Tab, Enter, Space, Insert, Delete, Home, End, PageUp, PageDown,\r\n\
              ; Left, Right, Up, Down, A..Z, 0..9, Numpad0..Numpad9, NumpadDiv, NumpadMul, NumpadAdd, NumpadSub,\r\n\

@@ -1,6 +1,7 @@
 //! Phone art supplied by the mod to the title's own DirectStorage queues.
 //! The stock archive is opened read-only to identify the exact texture ranges.
 //! No installed game or runner file is ever rewritten.
+//! The dating app's photos (`assets/dating.bc1`, taken in the game itself) are supplied the same way.
 use crate::strangers::{self, CAPACITY, SLOT_TEX};
 use std::{
     fs::{self, File},
@@ -17,6 +18,13 @@ const PHOTO_BYTES: usize = 512 * 1024 / 2;
 const ICON_BYTES: usize = 128 * 128;
 const EMPTY: &[u8; PHOTO_BYTES] = include_bytes!("../assets/strangers/empty-card.bc1");
 const APP: &[u8; ICON_BYTES] = include_bytes!("../assets/strangers/app-icon.bc7");
+/// One photo after another, in the order of `pester::dating_pictures`.
+const DATING: &[u8] = include_bytes!("../assets/dating.bc1");
+/// The home screen icons of the two apps (Pester's from VISF's own picture pack, the other one drawn for Intimacy), supplied after the photos.
+const APP_ICONS: [(u64, &[u8; ICON_BYTES]); 2] = [
+    (crate::fappages::TEX_APP_ICON_FAPPAGES, include_bytes!("../assets/fappages-icon.bc7")),
+    (crate::pester::TEX_APP_ICON_DATING, include_bytes!("../assets/pester-icon.bc7")),
+];
 const ICON_SLOT: usize = CAPACITY + 1;
 const COUNT: usize = CAPACITY + 2;
 
@@ -129,8 +137,19 @@ struct Chunk {
     packed: u32,
     padded: u32,
     slot: usize,
+    /// Packed the console's way instead of zlib: twelve dating cards of an untouched game are.
+    native: bool,
 }
 type Table = [Chunk; COUNT];
+
+/// A picture in the archive: width, height, format and size in bytes, and where it is.
+struct Entry {
+    key: u64,
+    shape: (u32, u32, u32, u64),
+    chunk: Chunk,
+}
+const PHOTO_SHAPE: (u32, u32, u32, u64) = (512, 1024, 0x00200239, PHOTO_BYTES as u64);
+const ICON_SHAPE: (u32, u32, u32, u64) = (128, 128, 0x01200310, ICON_BYTES as u64);
 
 fn word(f: &mut File) -> Option<u32> {
     let mut b = [0; 4];
@@ -140,7 +159,7 @@ fn word(f: &mut File) -> Option<u32> {
 
 // Same RDS5 and ETPF layout as the existing Pester patcher. Resolve by
 // texture hash and geometry so stock and patched physical offsets both work.
-fn index(path: &Path) -> Option<Table> {
+fn index(path: &Path, wanted: &dyn Fn(u64) -> bool) -> Option<Vec<Entry>> {
     use std::collections::HashMap;
     let mut f = File::open(path).ok()?;
     let length = f.metadata().ok()?.len();
@@ -171,7 +190,7 @@ fn index(path: &Path) -> Option<Table> {
         if end <= start || end > length || vend <= v {
             return None;
         }
-        if encoding.0 == 8 {
+        if matches!(encoding.0, 1 | 8) {
             let padded = u32::try_from(end - start).ok()?;
             let packed = padded.checked_sub(encoding.1)?;
             chunks.insert(
@@ -183,6 +202,7 @@ fn index(path: &Path) -> Option<Table> {
                         packed,
                         padded,
                         slot: 0,
+                        native: encoding.0 == 1,
                     },
                 ),
             );
@@ -207,37 +227,72 @@ fn index(path: &Path) -> Option<Table> {
     let mut desc = vec![0u8; count * 24];
     f.read_exact(&mut desc).ok()?;
     let (records, hashes) = desc.split_at(count * 16);
-    let mut table = [Chunk::default(); COUNT];
+    let mut found = Vec::new();
     for (entry, hash) in records.chunks_exact(16).zip(hashes.chunks_exact(8)) {
         let key = u64::from_le_bytes(hash.try_into().ok()?);
-        let slot = if key == ICON {
+        if !wanted(key) {
+            continue;
+        }
+        let d0 = u32::from_le_bytes(entry[..4].try_into().ok()?);
+        let d1 = u32::from_le_bytes(entry[4..8].try_into().ok()?);
+        let d2 = u32::from_le_bytes(entry[8..12].try_into().ok()?);
+        // Not stored the way this file can replace: the caller sees that it is missing.
+        let Some(&(size, chunk)) = chunks.get(&(((d2 & 0x001f_ffff) as u64) << 12)) else { continue };
+        found.push(Entry { key, shape: ((d0 & 0x3fff) + 1, ((d0 >> 14) & 0x3fff) + 1, d1, size), chunk });
+    }
+    Some(found)
+}
+
+/// The Strangers app's own pictures: all of them, or none.
+fn own_table(entries: &[Entry]) -> Option<Table> {
+    let mut table = [Chunk::default(); COUNT];
+    for e in entries {
+        let slot = if e.key == ICON {
             ICON_SLOT
-        } else if let Some(i) = SLOT_TEX.iter().position(|&k| k == key) {
+        } else if let Some(i) = SLOT_TEX.iter().position(|&k| k == e.key) {
             i
         } else {
             continue;
         };
-        let d0 = u32::from_le_bytes(entry[..4].try_into().ok()?);
-        let d1 = u32::from_le_bytes(entry[4..8].try_into().ok()?);
-        let d2 = u32::from_le_bytes(entry[8..12].try_into().ok()?);
-        let (size, mut chunk) = *chunks.get(&(((d2 & 0x001f_ffff) as u64) << 12))?;
-        let dimensions = ((d0 & 0x3fff) + 1, ((d0 >> 14) & 0x3fff) + 1, d1, size);
-        let expected = if slot == ICON_SLOT {
-            (128, 128, 0x01200310, ICON_BYTES as u64)
-        } else {
-            (512, 1024, 0x00200239, PHOTO_BYTES as u64)
-        };
-        if dimensions != expected || table[slot].start != 0 || chunk.packed == 0 {
+        let expected = if slot == ICON_SLOT { ICON_SHAPE } else { PHOTO_SHAPE };
+        if e.shape != expected || table[slot].start != 0 || e.chunk.packed == 0 {
             return None;
         }
-        chunk.slot = slot;
-        table[slot] = chunk;
+        table[slot] = Chunk { slot, ..e.chunk };
     }
     table.sort_by_key(|t| t.start);
     if table[0].start == 0 || table.windows(2).any(|w| w[0].start == w[1].start) {
         return None;
     }
     Some(table)
+}
+
+/// The dating photos (in the order of `pester::dating_pictures`) and then the app icons.
+fn dating_keys() -> Vec<u64> {
+    crate::pester::dating_pictures().into_iter().chain(APP_ICONS.map(|(key, _)| key)).collect()
+}
+
+/// Those of them that can be replaced, by their place in the archive.
+fn dating_table(entries: &[Entry], pictures: &[u64]) -> Vec<Chunk> {
+    let photos = pictures.len() - APP_ICONS.len();
+    let mut table: Vec<Chunk> = entries
+        .iter()
+        .filter(|e| e.chunk.packed != 0)
+        .filter_map(|e| Some((e, pictures.iter().position(|&k| k == e.key)?)))
+        .filter(|(e, slot)| e.shape == if *slot < photos { PHOTO_SHAPE } else { ICON_SHAPE })
+        .map(|(e, slot)| Chunk { slot, ..e.chunk })
+        .collect();
+    table.sort_by_key(|t| t.start);
+    table
+}
+
+fn dating_photo(slot: usize) -> Option<&'static [u8]> {
+    let photos = DATING.len() / PHOTO_BYTES;
+    if slot < photos {
+        DATING.chunks_exact(PHOTO_BYTES).nth(slot)
+    } else {
+        APP_ICONS.get(slot - photos).map(|(_, icon)| &icon[..])
+    }
 }
 
 fn pixels(slot: usize) -> &'static [u8] {
@@ -265,17 +320,22 @@ struct Request {
 }
 const _: () = assert!(size_of::<Request>() == 0x48 && std::mem::offset_of!(Request, source) == 0x20);
 const ZLIB: u64 = 1;
+/// BCPACK, the console's own packing of block-compressed pictures.
+const NATIVE: u64 = 2;
 const MEMORY: u64 = 1 << 22;
 
-fn substitute(table: &Table, input: &Request) -> Option<Request> {
-    if input.options != ZLIB || input.destination == 0 || input.source == 0 {
+fn substitute(table: &[Chunk], picture: impl Fn(usize) -> Option<&'static [u8]>, input: &Request) -> Option<Request> {
+    if !matches!(input.options, ZLIB | NATIVE) || input.destination == 0 || input.source == 0 {
         return None;
     }
     let item = table.get(table.binary_search_by_key(&input.offset, |t| t.start).ok()?)?;
+    if item.native != (input.options == NATIVE) {
+        return None;
+    }
     if input.source_size != item.packed && input.source_size != item.padded {
         return None;
     }
-    let data = pixels(item.slot);
+    let data = picture(item.slot)?;
     if input.destination_size as usize != data.len() {
         return None;
     }
@@ -328,6 +388,7 @@ struct QueueMethods {
 }
 static GET: OnceLock<GetFactory> = OnceLock::new();
 static TABLE: OnceLock<Table> = OnceLock::new();
+static DATING_TABLE: OnceLock<Vec<Chunk>> = OnceLock::new();
 static FACTORY: OnceLock<Factory> = OnceLock::new();
 static QUEUE: OnceLock<QueueMethods> = OnceLock::new();
 static UI_FILE: OnceLock<[usize; 8]> = OnceLock::new();
@@ -369,8 +430,13 @@ fn try_install(base: usize) -> Result<(), String> {
         })
         .ok_or("game folder unavailable")?;
     let path = dir.join(r"data\ttdb\ui\ttdb_ui.ttpf");
-    let table = index(&path).ok_or("unrecognized UI texture layout")?;
-    // The same supported title build and base are required by the VISF hooks.
+    let dating = dating_keys();
+    let entries = index(&path, &|k| k == ICON || SLOT_TEX.contains(&k) || dating.contains(&k))
+        .ok_or("unrecognized UI texture layout")?;
+    let table = own_table(&entries).ok_or("unrecognized UI texture layout")?;
+    let dating = dating_table(&entries, &dating);
+    let photos = dating.len();
+    // The same supported title build and base are required by the Intimacy hooks.
     // Verify the original import name and its bound provider before installing.
     unsafe {
         if crate::rva::rd::<usize>(base + IMPORT_THUNK) != Some(IMPORT_NAME - 2)
@@ -383,12 +449,13 @@ fn try_install(base: usize) -> Result<(), String> {
             return Err("unsupported storage provider".into());
         }
         TABLE.set(table).map_err(|_| "already initialized")?;
+        let _ = DATING_TABLE.set(dating);
         let _ = GAME_UI.set(path);
         let _ = GET.set(std::mem::transmute::<usize, GetFactory>(address));
         bbc_mods::host::write_slot(base + FACTORY_IMPORT, get_factory as *const () as usize)?;
     }
     INSTALLED.store(true, Ordering::Release);
-    tracing::info!("intimacy/strangers: 33 native phone texture ranges indexed");
+    tracing::info!("intimacy/strangers: 33 native phone texture ranges indexed, {photos} dating pictures ready");
     Ok(())
 }
 
@@ -514,14 +581,15 @@ unsafe extern "system" fn enqueue_request(this: usize, request: *const Request) 
     // SAFETY: requests and their file source are live during EnqueueRequest.
     // The runner copies a submitted request by value before returning.
     if let Some(r) = unsafe { request.as_ref() }
-        && r.options == ZLIB
+        && matches!(r.options, ZLIB | NATIVE)
         && matches!(r.destination_size, 262144 | 16384)
         && r.source != 0
-        && strangers::enabled()
         && let Some(tag) = UI_FILE.get()
         && unsafe { *(r.source as *const usize) } == tag.as_ptr() as usize
-        && let Some(t) = TABLE.get()
-        && let Some(edited) = substitute(t, r)
+        && let Some(edited) = DATING_TABLE.get().and_then(|t| substitute(t, dating_photo, r)).or_else(|| {
+            let own = TABLE.get().filter(|_| strangers::enabled())?;
+            substitute(own, |slot| Some(pixels(slot)), r)
+        })
     {
         static SEEN: AtomicBool = AtomicBool::new(false);
         if !SEEN.swap(true, Ordering::Relaxed) {
@@ -565,15 +633,17 @@ mod tests {
 
     #[test]
     fn queued_requests_keep_destination_tag_and_exact_bounds() {
-        let t = std::array::from_fn(|slot| Chunk {
+        let t: Table = std::array::from_fn(|slot| Chunk {
             start: 256 * (slot + 1) as u64,
             packed: 175,
             padded: 256,
             slot,
+            native: false,
         });
         for item in t {
             let r = request(item);
-            let s = substitute(&t, &r).unwrap();
+            let own = |slot| Some(pixels(slot));
+            let s = substitute(&t, own, &r).unwrap();
             assert_eq!(
                 (s.options, s.destination, s.source_size, s.offset, s.tag),
                 (MEMORY, r.destination, r.destination_size, 0, r.tag)
@@ -596,14 +666,29 @@ mod tests {
                 Request { destination: 0, ..r },
                 Request { source: 0, ..r },
             ] {
-                assert!(substitute(&t, &invalid).is_none())
+                assert!(substitute(&t, own, &invalid).is_none())
             }
         }
     }
 
     #[test]
+    fn every_dating_profile_has_its_own_photo() {
+        let pictures = crate::pester::dating_pictures();
+        assert_eq!(DATING.len(), pictures.len() * PHOTO_BYTES);
+        for i in 0..pictures.len() {
+            assert!(!pictures[..i].contains(&pictures[i]), "picture {i} is used twice");
+            assert!((0..i).all(|k| dating_photo(k) != dating_photo(i)), "photo {i} is a copy");
+        }
+        assert_eq!(dating_keys().len(), pictures.len() + APP_ICONS.len());
+        assert_eq!(dating_photo(pictures.len()).map(<[u8]>::len), Some(ICON_BYTES));
+        assert!(dating_photo(dating_keys().len()).is_none());
+        assert!(!dating_keys().contains(&ICON));
+        assert!(!pictures.iter().any(|p| SLOT_TEX.contains(p)));
+    }
+
+    #[test]
     fn per_contact_portrait_is_atomic_and_reloads() {
-        let d = std::env::temp_dir().join(format!("visf-art-{}-{}", std::process::id(), crate::now_ms()));
+        let d = std::env::temp_dir().join(format!("intimacy-art-{}-{}", std::process::id(), crate::now_ms()));
         let bytes = vec![101u8; PHOTO_BYTES];
         let path = portrait_path(&d, 0);
         write_portrait(&d, 0, &bytes).unwrap();
@@ -623,15 +708,29 @@ mod tests {
     #[test]
     #[ignore = "requires a local game directory, read-only"]
     fn original_and_patched_layouts() {
-        let game = PathBuf::from(std::env::var_os("VISF_TEST_GAME").unwrap());
+        let game = PathBuf::from(std::env::var_os("INTIMACY_TEST_GAME").unwrap());
         for name in ["ttdb_ui.ttpf", "ttdb_ui.ttpf.bbc-orig"] {
             let path = game.join("data/ttdb/ui").join(name);
-            let table = index(&path).expect("read UI table");
+            let dating = dating_keys();
+            let entries = index(&path, &|k| k == ICON || SLOT_TEX.contains(&k) || dating.contains(&k)).expect("read UI table");
+            // An untouched archive packs twelve of the cards the console's way; every photo must work there too.
+            let photos = dating_table(&entries, &dating);
+            assert_eq!(photos.len(), dating.len(), "{name}");
+            assert_eq!(photos.iter().filter(|c| c.native).count(), if name.ends_with("orig") { 12 } else { 0 }, "{name}");
+            for &c in &photos {
+                let options = if c.native { NATIVE } else { ZLIB };
+                let size = dating_photo(c.slot).unwrap().len() as u32;
+                let r = Request { options, destination_size: size, ..request(Chunk { slot: 0, ..c }) };
+                assert_eq!(substitute(&photos, dating_photo, &r).unwrap().source, dating_photo(c.slot).unwrap().as_ptr() as usize);
+                let other = if c.native { ZLIB } else { NATIVE };
+                assert!(substitute(&photos, dating_photo, &Request { options: other, ..r }).is_none());
+            }
+            let table = own_table(&entries).expect("every picture of our own");
             let mut found = [false; COUNT];
             for c in table {
                 assert!(!found[c.slot]);
                 found[c.slot] = true;
-                let s = substitute(&table, &request(c)).unwrap();
+                let s = substitute(&table, |slot| Some(pixels(slot)), &request(c)).unwrap();
                 assert_eq!(
                     s.source_size as usize,
                     if c.slot == ICON_SLOT { ICON_BYTES } else { PHOTO_BYTES }

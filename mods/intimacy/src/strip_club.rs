@@ -22,13 +22,13 @@
 //!    (`NM19_CLB_1_BESPOKE` `nm_19_jack_of_hearts_vip_purchase_antigrief`, `JACK_OF_HEARTS_VIP_BOOTHS`,
 //!    `furniture::build_verified_club_booth_target`), and the screen fades back in
 //!    (`camInterface::FadeIn`) right on the private session.
-//! 4. **Native Paired `1m_1f` VIP Lap Dance, VISF Happy Ending & Leave Private Booth:**
+//! 4. **Native Paired `1m_1f` VIP Lap Dance, Intimacy Happy Ending & Leave Private Booth:**
 //!    - Standard Lap Dance locks both Lucia (`ped_00`) and customer (`ped_01`) onto the private VIP
 //!      chair and streams real paired `1m_1f` clips (`dancer_private_dance` Front/Rear/Top +
 //!      `vip@hangout@handsy`), with `[Y/E] Next Lap Move`, `[X/G] VIP Happy Ending (+$250)` upsell /
 //!      strip modal, and `[B] Finish Dance (+$150)`.
 //!    - Choosing VIP Happy Ending (`$400` upfront OR `+$250` mid-dance upsell) hands off seamlessly
-//!      into VISF right on that private VIP chair (`actor0 = customer`, `actor1 = Lucia`, skin-tone-
+//!      into Intimacy right on that private VIP chair (`actor0 = customer`, `actor1 = Lucia`, skin-tone-
 //!      matched `MaleNudeProfile`, VI CBBE + breast/butt jiggle, `lucia_01`/`lucia_02` VOFX audio)
 //!      and pays real Wallet cash on exit.
 //!    - Once done in the private booth, `[Y/E] Leave Private Booth` fades to black, teleports Lucia
@@ -233,8 +233,8 @@ const BOOTH_FADE_MIN_WAIT_MS: u64 = 350;
 const BOOTH_FADE_OUT_TIMEOUT_MS: u64 = 950;
 const BOOTH_HOLD_LAP_MIN_MS: u64 = 280;
 const BOOTH_HOLD_LAP_MAX_MS: u64 = 900;
-const BOOTH_HOLD_VISF_MIN_MS: u64 = 380;
-const BOOTH_HOLD_VISF_MAX_MS: u64 = 1_100;
+const BOOTH_HOLD_INTIMACY_MIN_MS: u64 = 380;
+const BOOTH_HOLD_INTIMACY_MAX_MS: u64 = 1_100;
 const BOOTH_HOLD_RETURN_MS: u64 = 240;
 const BOOTH_FADE_FAILSAFE_MS: u64 = 3_500;
 
@@ -393,7 +393,7 @@ enum ClubPhase {
     EnteringVipBooth,
     LapDancing,
     UpsellModal,
-    InVisfVipScene,
+    InIntimacyVipScene,
     InVipBoothIdle,
     LeavingVipBooth,
 }
@@ -577,7 +577,7 @@ struct StripClubState {
     lap_anim_req: Option<PairedAnimReq>,
     lap_active_anim: Option<(u32, u32, u32)>,
     pending_stop_lap_anim: Option<(usize, usize, u32, u32, u32)>,
-    pending_launch_visf: Option<(usize, FurnitureTarget)>,
+    pending_launch_intimacy: Option<(usize, FurnitureTarget)>,
     pending_reapply_shift_outfit_at_ms: u64,
 
     // Apartment Incall Client entertainment (private apartment pole audience + apartment couch lap dance)
@@ -667,7 +667,7 @@ impl StripClubState {
             lap_anim_req: None,
             lap_active_anim: None,
             pending_stop_lap_anim: None,
-            pending_launch_visf: None,
+            pending_launch_intimacy: None,
             pending_reapply_shift_outfit_at_ms: 0,
             apt_pole: AptPoleAudience::inactive(),
             apt_lap_mode: false,
@@ -1170,7 +1170,7 @@ fn wrap_pi(mut a: f32) -> f32 {
 /// Computes the shared world `(anchor_pos, lap_yaw)` for native `1m_1f` paired lap-dance clips
 /// (`dancer_private_dance` & `vip@hangout@handsy`) on a real `FurnitureTarget` chair/sofa.
 ///
-/// `furniture.rs` orients `Chair`/`Couch` `anchor_yaw` with `local -Y = outward` (for VISF `.panim`),
+/// `furniture.rs` orients `Chair`/`Couch` `anchor_yaw` with `local -Y = outward` (for Intimacy `.panim`),
 /// while native `dancer_private_dance` sits `ped_01` at `root.y = -0.157` facing `+Y` with `ped_00`
 /// dancing in front of his knees (`+Y`). Adding `PI` flips `local +Y = outward` so the customer sits
 /// cleanly against the backrest facing out into the VIP booth.
@@ -1789,7 +1789,7 @@ fn release_client_inner(st: &mut StripClubState, add_cooldown: bool, now_ms: u64
     st.client_agreed_vip_upfront = false;
     st.active_vip_seat = None;
     st.active_vip_booth_label = "";
-    st.pending_launch_visf = None;
+    st.pending_launch_intimacy = None;
     undress::clear_protected_escort_entities();
     if ped != 0 {
         if add_cooldown {
@@ -1827,7 +1827,7 @@ fn stop_lap_dance_locks_inner(st: &mut StripClubState, player: usize, teleport_t
             }
         }
     } else {
-        // Seamless VISF handoff: clear position locks cleanly without teleporting away so
+        // Seamless Intimacy handoff: clear position locks cleanly without teleporting away so
         // `start_escort_scene` locks both peds directly onto the VIP booth chair/sofa.
         undress::clear_locked_pos_ped(player);
         if client != 0 {
@@ -1859,7 +1859,7 @@ fn clock_out_inner(st: &mut StripClubState, player: Option<usize>, reason: &str,
         st.client_agreed_vip_upfront = false;
         st.active_vip_seat = None;
         st.active_vip_booth_label = "";
-        st.pending_launch_visf = None;
+        st.pending_launch_intimacy = None;
         st.apt_lap_mode = false;
         st.apt_lap_client_name = "";
         st.apt_lap_rate_usd = 0;
@@ -1955,14 +1955,14 @@ pub fn request_abort(reason: &str) {
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
 }
 
-/// Called by `lib.rs::stop_scene` when a VISF scene ends. If Lucia was running a VIP Booth Happy
+/// Called by `lib.rs::stop_scene` when a Intimacy scene ends. If Lucia was running a VIP Booth Happy
 /// Ending session, credits the full VIP payout (`$400`), keeps her in the private VIP booth with
 /// `[Y/E] Leave Private Booth` (or returns to floor if no booth return spot was saved), and
 /// re-applies her shift outfit after unlock settles!
 pub fn on_scene_stopped(user_exit: bool) {
     let now = crate::now_ms();
     let Ok(mut st) = STATE.lock() else { return };
-    if st.phase != ClubPhase::InVisfVipScene {
+    if st.phase != ClubPhase::InIntimacyVipScene {
         return;
     }
     if st.apt_lap_mode {
@@ -1982,14 +1982,14 @@ pub fn on_scene_stopped(user_exit: bool) {
         set_desired_prompts(&mut st, None, None, None);
         set_owns_prompts(false);
         HAS_SCRIPT_WORK.store(true, Ordering::Release);
-        tracing::info!("intimacy[incall-lap]: apartment VIP Happy Ending VISF scene finished (user_exit={user_exit}) -> OffShift");
+        tracing::info!("intimacy[incall-lap]: apartment VIP Happy Ending Intimacy scene finished (user_exit={user_exit}) -> OffShift");
         return;
     }
     let elapsed_ms = now.saturating_sub(st.client_entered_phase_ms);
     let venue = st.venue_idx.and_then(|i| CLUB_VENUES.get(i)).unwrap_or(&CLUB_VENUES[0]);
     if !user_exit && elapsed_ms < 1_500 {
         tracing::warn!(
-            "intimacy[club]: VIP VISF scene aborted early after {elapsed_ms}ms -> returning without payout"
+            "intimacy[club]: VIP Intimacy scene aborted early after {elapsed_ms}ms -> returning without payout"
         );
     } else {
         let rate = venue.vip_happy_ending_usd;
@@ -2301,17 +2301,17 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
             if st.phase == ClubPhase::UpsellModal {
                 match choice {
                     KitchenChoice::Bikini => {
-                        // Accept: Seamless VISF VIP Happy Ending right on this chair/sofa!
+                        // Accept: Seamless Intimacy VIP Happy Ending right on this chair/sofa!
                         if let Some(seat) = st.active_vip_seat {
                             let cped = st.client_ped;
                             if cped != 0 && is_ped_live(cped) {
                                 stop_lap_dance_locks_inner(&mut st, player, false);
-                                st.pending_launch_visf = Some((cped, seat));
+                                st.pending_launch_intimacy = Some((cped, seat));
                                 if st.apt_lap_mode {
                                     mark_apt_upsell = true;
                                 }
                                 tracing::info!(
-                                    "intimacy[club]: mid-dance VIP Happy Ending accepted (apt_lap={}) -> queuing seamless VISF handoff on {:?} ent={:#x}",
+                                    "intimacy[club]: mid-dance VIP Happy Ending accepted (apt_lap={}) -> queuing seamless Intimacy handoff on {:?} ent={:#x}",
                                     st.apt_lap_mode,
                                     seat.kind,
                                     seat.entity
@@ -2390,12 +2390,12 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
         }
     }
 
-    // Launch pending seamless VISF VIP booth scene outside the mutex lock!
-    let visf_req = STATE.lock().ok().and_then(|mut s| s.pending_launch_visf.take());
-    if let Some((cped, seat)) = visf_req {
+    // Launch pending seamless Intimacy VIP booth scene outside the mutex lock!
+    let intimacy_req = STATE.lock().ok().and_then(|mut s| s.pending_launch_intimacy.take());
+    if let Some((cped, seat)) = intimacy_req {
         if crate::start_escort_scene(cped, 0, true, Some(seat)) {
             if let Ok(mut st) = STATE.lock() {
-                st.phase = ClubPhase::InVisfVipScene;
+                st.phase = ClubPhase::InIntimacyVipScene;
                 LAP_DANCING_FAST.store(false, Ordering::Release);
                 st.client_entered_phase_ms = now;
                 set_desired_objective(&mut st, None);
@@ -2437,7 +2437,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
         }
     }
 
-    // Re-apply shift lingerie cleanly after VISF scene exit or mid-shift restore settles.
+    // Re-apply shift lingerie cleanly after Intimacy scene exit or mid-shift restore settles.
     if let Ok(mut st) = STATE.lock() {
         if st.pending_reapply_shift_outfit_at_ms != 0 && now >= st.pending_reapply_shift_outfit_at_ms {
             st.pending_reapply_shift_outfit_at_ms = 0;
@@ -2888,7 +2888,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
         | ClubPhase::OfferModal
         | ClubPhase::EnteringVipBooth
         | ClubPhase::UpsellModal
-        | ClubPhase::InVisfVipScene
+        | ClubPhase::InIntimacyVipScene
         | ClubPhase::LeavingVipBooth => {
             set_desired_prompts(&mut st, None, None, None);
         }
@@ -3264,8 +3264,8 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
 
     // 3) Drive immersive Fade-to-Black Private VIP Booth entry & return transitions!
     // Runs on the script thread under `RVA_NATIVES_LOCK` (including `HoldingBlackBeforeFadeIn`
-    // while `InVisfVipScene` is starting up so upfront VISF Happy Endings fade in seamlessly).
-    if matches!(st.phase, ClubPhase::EnteringVipBooth | ClubPhase::InVisfVipScene)
+    // while `InIntimacyVipScene` is starting up so upfront Intimacy Happy Endings fade in seamlessly).
+    if matches!(st.phase, ClubPhase::EnteringVipBooth | ClubPhase::InIntimacyVipScene)
         && st.booth_fade_stage != BoothFadeStage::Done
     {
         let elapsed = now_ms.saturating_sub(st.booth_fade_stage_ms);
@@ -3315,9 +3315,9 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                             st.active_vip_booth_label
                         };
                         if st.client_agreed_vip_upfront {
-                            st.pending_launch_visf = Some((cped, seat));
+                            st.pending_launch_intimacy = Some((cped, seat));
                             tracing::info!(
-                                "intimacy[club]: teleported Lucia + client={cped:#x} into '{booth_label}' anchor=({:.2},{:.2},{:.2}) floor_z={:.2} surf_z={:.2} yaw={:.2} while black -> queuing upfront VISF Happy Ending",
+                                "intimacy[club]: teleported Lucia + client={cped:#x} into '{booth_label}' anchor=({:.2},{:.2},{:.2}) floor_z={:.2} surf_z={:.2} yaw={:.2} while black -> queuing upfront Intimacy Happy Ending",
                                 seat.anchor_pos.x,
                                 seat.anchor_pos.y,
                                 seat.anchor_pos.z,
@@ -3360,9 +3360,9 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             BoothFadeStage::HoldingBlackBeforeFadeIn => {
                 let (ready, min_ms, max_ms) = if st.client_agreed_vip_upfront {
                     (
-                        st.phase == ClubPhase::InVisfVipScene,
-                        BOOTH_HOLD_VISF_MIN_MS,
-                        BOOTH_HOLD_VISF_MAX_MS,
+                        st.phase == ClubPhase::InIntimacyVipScene,
+                        BOOTH_HOLD_INTIMACY_MIN_MS,
+                        BOOTH_HOLD_INTIMACY_MAX_MS,
                     )
                 } else {
                     (
@@ -3732,11 +3732,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
 
     // 7) Stop previous paired lap-dance clip cleanly on both peds
     if let Some((p_ped, c_ped, dh, cf, cm)) = st.pending_stop_lap_anim.take() {
-        let in_visf = st.phase == ClubPhase::InVisfVipScene;
+        let in_intimacy = st.phase == ClubPhase::InIntimacyVipScene;
         if is_ped_live(p_ped) {
             unsafe {
                 let _ = stop_anim_task_locked(p_ped, dh, cf, -4.0);
-                if !in_visf {
+                if !in_intimacy {
                     let _ = clear_ped_tasks_real_locked(p_ped);
                 }
             }
@@ -3744,7 +3744,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         if c_ped != 0 && is_ped_live(c_ped) {
             unsafe {
                 let _ = stop_anim_task_locked(c_ped, dh, cm, -4.0);
-                if !in_visf {
+                if !in_intimacy {
                     let _ = clear_ped_tasks_primary_locked(c_ped, true, true, true, true);
                 }
             }
@@ -4200,7 +4200,7 @@ mod tests {
     }
 
     #[test]
-    fn jack_of_hearts_verified_vip_booths_align_lap_dance_visf_and_privacy_zone() {
+    fn jack_of_hearts_verified_vip_booths_align_lap_dance_intimacy_and_privacy_zone() {
         assert_eq!(CLUB_VENUES[0].vip_booths.len(), 2);
         let mk_target = |spec: &ClubVipBoothSpec, dist: f32| {
             let (_out, anchor_pos, anchor_yaw) = furniture::compute_verified_club_booth_anchor(

@@ -1,4 +1,4 @@
-//! DualSense / PlayStation controller input capture and adaptive triggers for Intimacy (VISF).
+//! DualSense / PlayStation controller input capture and adaptive triggers for Intimacy.
 //!
 //! - Hooks `ioPad::Update` (`RVA_PAD_UPDATE_SLOT` `0x065F_1CD0`) and `ioPad::ApplyEffects`
 //!   (`RVA_PAD_APPLY_SLOT` `0x065F_1CF0`) via `.rdata` vtable slot chaining (never inline-detouring

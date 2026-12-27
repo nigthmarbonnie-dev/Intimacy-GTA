@@ -203,6 +203,9 @@ static ENABLED: AtomicBool = AtomicBool::new(false);
 pub fn enabled() -> bool {
     ENABLED.load(Ordering::Acquire)
 }
+pub fn taking_photo(now: u64) -> bool {
+    photo::taking(now)
+}
 pub fn set_enabled(on: bool) {
     if on && !art::ready() {
         tracing::warn!("intimacy/strangers: unavailable on this game or runner build");
@@ -364,7 +367,7 @@ fn save_people(b: &Book, lucia: bool) -> bool {
 }
 
 // Native UI can keep label pointers beyond the card's lifetime. Allocate the fixed
-// name/area vocabulary once and use VISF's dynamic label ring for the visible date.
+// name/area vocabulary once and use Intimacy's dynamic label ring for the visible date.
 struct Labels {
     name: CString,
     matched: CString,
@@ -410,6 +413,17 @@ fn day_text(day: u64) -> String {
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = yoe + era * 400 + (m <= 2) as i64;
     format!("{} {} {y}", doy - (153 * mp + 2) / 5 + 1, M[(m - 1) as usize])
+}
+
+/// What a card can say about where and when somebody was met, for the language test.
+#[cfg(test)]
+pub(crate) fn all_met_lines() -> Vec<String> {
+    let months = (0..12).map(|m| day_text(20_454 + 30 * m + 3));
+    let days: Vec<String> = months.collect();
+    SPOTS
+        .iter()
+        .flat_map(|(_, area)| days.iter().map(move |d| format!("Met near {area} on {d}. Press Y or Delete twice to remove.")))
+        .collect()
 }
 
 fn nearest_spot(p: Vec3) -> (Vec3, &'static str) {
@@ -610,12 +624,13 @@ pub fn remember(ped: usize, model_key: u64, pos: Vec3, is_club: bool, lucia: boo
             None
         }
         Ok((slot, name, fresh, generation)) => {
-            if fresh {
-                undress::request_toast("STRANGERS", &format!("{name} was added to your phone."), 4.0);
-            }
             tracing::info!("intimacy/strangers: contact {name}, slot={slot}, new={fresh}");
+            // The photo first: messages wait until it is taken.
             if !art::has_photo(slot) {
                 photo::start(ped, slot, generation);
+            }
+            if fresh {
+                undress::request_toast("STRANGERS", &format!("{name} was added to your phone."), 4.0);
             }
             Some(name)
         }
@@ -931,4 +946,9 @@ mod tests {
         let c = card(&person());
         assert_eq!((c.display_name, slot_of_tex(c.portrait_tex_id)), ("Rosie", Some(3)));
     }
+}
+
+#[cfg(test)]
+pub(crate) fn all_names() -> &'static [&'static str] {
+    &NAMES
 }

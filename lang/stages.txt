@@ -1,0 +1,663 @@
+# Animation packs and positions (mods/intimacy/packs/*/pack.json)
+
+> Billyy Extended Positions (8 Positions)
+ru Дополнительные позы Billyy
+es Posturas extra de Billyy
+
+> Lotus (Sitting)
+ru Лотос (сидя)
+es Loto (sentados)
+
+> Side-by-Side
+ru На боку
+es De lado
+
+> Prone
+ru Лёжа на животе
+es Boca abajo
+
+> Standing From Behind
+ru Стоя сзади
+es De pie por detrás
+
+> 69
+ru 69
+es 69
+
+> Laying Oral
+ru Минет лёжа
+es Oral tumbados
+
+> Laying Cunnilingus
+ru Кунилингус лёжа
+es Cunnilingus tumbados
+
+> Amazon
+ru Амазонка
+es Amazona
+
+> Car Front Seat Pack (8 Seated Positions)
+ru Переднее сиденье
+es Asiento delantero
+
+> Front Seat Kneeling Oral
+ru Переднее сиденье: минет на коленях
+es Asiento delantero: oral de rodillas
+
+> Front Seat Leaning Oral
+ru Переднее сиденье: минет наклонившись
+es Asiento delantero: oral inclinada
+
+> Front Seat Handjob & Lick
+ru Переднее сиденье: рукой и языком
+es Asiento delantero: con la mano y la lengua
+
+> Front Seat Seated Ride
+ru Переднее сиденье: верхом сидя
+es Asiento delantero: encima, sentados
+
+> Front Seat Lap Ride
+ru Переднее сиденье: на коленях у него
+es Asiento delantero: en su regazo
+
+> Front Seat Cowgirl
+ru Переднее сиденье: наездница
+es Asiento delantero: vaquera
+
+> Front Seat Lean Back Ride
+ru Переднее сиденье: верхом, откинувшись
+es Asiento delantero: encima, reclinada
+
+> Front Seat Reverse CG
+ru Переднее сиденье: наездница спиной
+es Asiento delantero: vaquera invertida
+
+> Car Backseat Pack (8 Seated Positions)
+ru Заднее сиденье
+es Asiento trasero
+
+> Backseat Oral
+ru Заднее сиденье: минет
+es Asiento trasero: oral
+
+> Backseat Kneeling Oral
+ru Заднее сиденье: минет на коленях
+es Asiento trasero: oral de rodillas
+
+> Backseat Cowgirl
+ru Заднее сиденье: наездница
+es Asiento trasero: vaquera
+
+> Backseat Low Lap Ride
+ru Заднее сиденье: на коленях, пригнувшись
+es Asiento trasero: en su regazo, agachada
+
+> Backseat Lean Back Ride
+ru Заднее сиденье: верхом, откинувшись
+es Asiento trasero: encima, reclinada
+
+> Backseat Sitting Close
+ru Заднее сиденье: сидя вплотную
+es Asiento trasero: sentados muy juntos
+
+> Backseat Sideways
+ru Заднее сиденье: на боку
+es Asiento trasero: de lado
+
+> Backseat Bench Ride
+ru Заднее сиденье: верхом на диване
+es Asiento trasero: encima, en el banco
+
+> Crib Bed Furniture Extras (10 Positions)
+ru Кровать
+es Cama
+
+> Bed Edge Foreplay
+ru Край кровати: прелюдия
+es Borde de la cama: preliminares
+
+> Bed Edge Oral
+ru Край кровати: минет
+es Borde de la cama: oral
+
+> Bed Edge Penetration
+ru Край кровати: секс
+es Borde de la cama: penetración
+
+> Bed Cunnilingus
+ru Кровать: кунилингус
+es Cama: cunnilingus
+
+> Bed 69
+ru Кровать: 69
+es Cama: 69
+
+> Bed Titjob
+ru Кровать: между грудей
+es Cama: entre los pechos
+
+> Bed Missionary
+ru Кровать: миссионерская
+es Cama: misionero
+
+> Bed Deep Missionary
+ru Кровать: глубокая миссионерская
+es Cama: misionero profundo
+
+> Bedtime Mating (Slow)
+ru Перед сном (медленно)
+es Antes de dormir (lento)
+
+> Bedtime Mating (Fast)
+ru Перед сном (быстро)
+es Antes de dormir (rápido)
+
+> Crib Chair Pack (10 Positions)
+ru Стул
+es Silla
+
+> Chair Seated Oral
+ru Стул: минет сидя
+es Silla: oral sentado
+
+> Chair Deepthroat
+ru Стул: глубокий минет
+es Silla: oral profundo
+
+> Chair Kneeling Blowjob
+ru Стул: минет на коленях
+es Silla: oral de rodillas
+
+> Chair Cowgirl
+ru Стул: наездница
+es Silla: vaquera
+
+> Chair Cowgirl Lean Back
+ru Стул: наездница, откинувшись
+es Silla: vaquera reclinada
+
+> Chair Squatting Ride
+ru Стул: верхом на корточках
+es Silla: encima en cuclillas
+
+> Chair Reverse Cowgirl
+ru Стул: наездница спиной
+es Silla: vaquera invertida
+
+> Chair Bent Over
+ru Стул: наклонившись
+es Silla: inclinada
+
+> Chair Missionary
+ru Стул: миссионерская
+es Silla: misionero
+
+> Chair Lap Cowgirl
+ru Стул: наездница на коленях
+es Silla: vaquera en su regazo
+
+> Crib Couch & Sofa Pack (10 Positions)
+ru Диван
+es Sofá
+
+> Sofa Oral
+ru Диван: минет
+es Sofá: oral
+
+> Sofa Cowgirl (Slow)
+ru Диван: наездница (медленно)
+es Sofá: vaquera (lento)
+
+> Sofa Cowgirl (Fast)
+ru Диван: наездница (быстро)
+es Sofá: vaquera (rápido)
+
+> Sofa Reverse Cowgirl
+ru Диван: наездница спиной
+es Sofá: vaquera invertida
+
+> Sofa Leg-Up Ride
+ru Диван: верхом, нога вверх
+es Sofá: encima, pierna arriba
+
+> Couch From Behind
+ru Диван: сзади
+es Sofá: por detrás
+
+> Couch Sitting (Slow)
+ru Диван: сидя (медленно)
+es Sofá: sentados (lento)
+
+> Couch Sitting (Fast)
+ru Диван: сидя (быстро)
+es Sofá: sentados (rápido)
+
+> Couch Sideways
+ru Диван: на боку
+es Sofá: de lado
+
+> Couch Lap Ride
+ru Диван: верхом на коленях
+es Sofá: en su regazo
+
+> Crib Table & Counter Pack (12 Positions)
+ru Стол и стойка
+es Mesa y encimera
+
+> Table Edge Oral
+ru Край стола: минет
+es Borde de la mesa: oral
+
+> Table Deepthroat
+ru Стол: глубокий минет
+es Mesa: oral profundo
+
+> Table Bent Over
+ru Стол: наклонившись
+es Mesa: inclinada
+
+> Table From Behind
+ru Стол: сзади
+es Mesa: por detrás
+
+> Table From Behind (Fast)
+ru Стол: сзади (быстро)
+es Mesa: por detrás (rápido)
+
+> Table Missionary
+ru Стол: миссионерская
+es Mesa: misionero
+
+> Table Leg Up
+ru Стол: нога вверх
+es Mesa: pierna arriba
+
+> Table Leaning Back
+ru Стол: откинувшись
+es Mesa: reclinada
+
+> Table Wheelbarrow
+ru Стол: тачка
+es Mesa: carretilla
+
+> Counter Sex (Slow)
+ru Стойка: секс (медленно)
+es Encimera: sexo (lento)
+
+> Counter Leg Up
+ru Стойка: нога вверх
+es Encimera: pierna arriba
+
+> Tabletop Missionary
+ru На столе: миссионерская
+es Sobre la mesa: misionero
+
+> Lucia Femdom & Riding (12 Positions)
+ru Лусия главная
+es Lucia al mando
+
+> Facesitting Head Control
+ru Сидя на лице: держит за голову
+es Sentada en su cara: control
+
+> Dominant Facesitting
+ru Сидя на лице: она главная
+es Sentada en su cara: al mando
+
+> Facesitting Hair Pull
+ru Сидя на лице: тянет за волосы
+es Sentada en su cara: tirón de pelo
+
+> Facesitting Worship
+ru Сидя на лице: поклонение
+es Sentada en su cara: adoración
+
+> Dominant 69
+ru 69: она главная
+es 69: ella al mando
+
+> Femdom Cowgirl (Slow)
+ru Властная наездница (медленно)
+es Vaquera dominante (lento)
+
+> Femdom Cowgirl (Fast)
+ru Властная наездница (быстро)
+es Vaquera dominante (rápido)
+
+> Femdom Cowgirl Kiss
+ru Властная наездница: поцелуй
+es Vaquera dominante: beso
+
+> Dominant Riding
+ru Верхом: она главная
+es Encima: ella al mando
+
+> Amazon Position (Slow)
+ru Амазонка (медленно)
+es Amazona (lento)
+
+> Amazon Position (Fast)
+ru Амазонка (быстро)
+es Amazona (rápido)
+
+> Femdom Amazon Deep
+ru Властная амазонка (глубоко)
+es Amazona dominante (profundo)
+
+> Lucia Couch Pleasure (8 Positions)
+ru Лусия на диване
+es Lucia en el sofá
+
+> Couch Seated Cunnilingus
+ru Диван: кунилингус сидя
+es Sofá: cunnilingus sentada
+
+> Couch Lap Kiss & Embrace
+ru Диван: поцелуй в объятиях
+es Sofá: beso y abrazo en el regazo
+
+> Couch Dominant Ride (Slow)
+ru Диван: верхом, она главная (медленно)
+es Sofá: encima y al mando (lento)
+
+> Couch Dominant Ride (Fast)
+ru Диван: верхом, она главная (быстро)
+es Sofá: encima y al mando (rápido)
+
+> Couch Romantic Cowgirl
+ru Диван: нежная наездница
+es Sofá: vaquera romántica
+
+> Couch Reverse Cowgirl
+ru Диван: наездница спиной
+es Sofá: vaquera invertida
+
+> Couch Reverse CG & Clit
+ru Диван: наездница спиной с лаской клитора
+es Sofá: vaquera invertida y clítoris
+
+> Sofa Romantic Ride
+ru Диван: нежно верхом
+es Sofá: encima, romántico
+
+> Lucia Pleasure & Foreplay (14 Positions)
+ru Лусия: ласки и прелюдия
+es Lucia: caricias y preliminares
+
+> Romantic Kiss & Breast Caress
+ru Нежный поцелуй и ласка груди
+es Beso romántico y caricias en el pecho
+
+> Clit & Breast Foreplay
+ru Прелюдия: клитор и грудь
+es Preliminares: clítoris y pecho
+
+> Nipple Licking & Breast Play
+ru Ласка груди языком
+es Lengua y caricias en el pecho
+
+> Romantic Kiss & Fingering
+ru Нежный поцелуй и ласка пальцами
+es Beso romántico y dedos
+
+> Deep Vaginal Fingering
+ru Глубокая ласка пальцами
+es Dedos, profundo
+
+> Cunnilingus & Fingering
+ru Кунилингус и пальцы
+es Cunnilingus y dedos
+
+> Cunnilingus & Clit Tease
+ru Кунилингус: дразнит клитор
+es Cunnilingus y clítoris
+
+> Kneeling Cunnilingus (Slow)
+ru Кунилингус на коленях (медленно)
+es Cunnilingus de rodillas (lento)
+
+> Kneeling Cunnilingus (Deep)
+ru Кунилингус на коленях (глубоко)
+es Cunnilingus de rodillas (profundo)
+
+> Facesitting Pleasure
+ru Сидя на лице
+es Sentada en su cara
+
+> Romantic Cowgirl
+ru Нежная наездница
+es Vaquera romántica
+
+> Passionate Missionary
+ru Страстная миссионерская
+es Misionero apasionado
+
+> Spooning & Clit Rub
+ru Ложечкой с лаской клитора
+es Cucharita y clítoris
+
+> Romantic Carry Embrace
+ru На руках в объятиях
+es En brazos, abrazados
+
+> Lucia Table & Counter Pleasure (6 Positions)
+ru Лусия на столе и стойке
+es Lucia en la mesa y la encimera
+
+> Counter Romantic Kiss
+ru Стойка: нежный поцелуй
+es Encimera: beso romántico
+
+> Counter Fingering
+ru Стойка: ласка пальцами
+es Encimera: dedos
+
+> Counter Cunnilingus
+ru Стойка: кунилингус
+es Encimera: cunnilingus
+
+> Table Cunnilingus & Fingering
+ru Стол: кунилингус и пальцы
+es Mesa: cunnilingus y dedos
+
+> Table Edge Cunnilingus
+ru Край стола: кунилингус
+es Borde de la mesa: cunnilingus
+
+> Table Romantic Missionary
+ru Стол: нежная миссионерская
+es Mesa: misionero romántico
+
+> Lucia Wall Pleasure (6 Positions)
+ru Лусия у стены
+es Lucia contra la pared
+
+> Wall Kiss & Breast Play
+ru У стены: поцелуй и ласка груди
+es Pared: beso y caricias en el pecho
+
+> Wall Clit Stimulation
+ru У стены: ласка клитора
+es Pared: caricias en el clítoris
+
+> Wall Standing Fingering
+ru У стены: ласка пальцами стоя
+es Pared: dedos de pie
+
+> Wall Standing Cunnilingus
+ru У стены: кунилингус стоя
+es Pared: cunnilingus de pie
+
+> Wall Romantic Carry
+ru У стены: нежно на руках
+es Pared: en brazos, romántico
+
+> Wall Passionate Kiss & Ride
+ru У стены: страстный поцелуй и верхом
+es Pared: beso apasionado y encima
+
+> Billyy Bedroom Collection (11 Positions)
+ru Спальня Billyy
+es Dormitorio de Billyy
+
+> Standing Kiss & Foreplay
+ru Поцелуй стоя и прелюдия
+es Beso de pie y preliminares
+
+> Kneeling Oral
+ru Минет на коленях
+es Oral de rodillas
+
+> Missionary (Slow)
+ru Миссионерская (медленно)
+es Misionero (lento)
+
+> Missionary (Fast)
+ru Миссионерская (быстро)
+es Misionero (rápido)
+
+> Mating Press
+ru Прижав к кровати
+es Prensa contra la cama
+
+> Cowgirl
+ru Наездница
+es Vaquera
+
+> Reverse Cowgirl
+ru Наездница спиной
+es Vaquera invertida
+
+> Doggystyle (Slow)
+ru Догги-стайл (медленно)
+es A cuatro patas (lento)
+
+> Doggystyle (Fast)
+ru Догги-стайл (быстро)
+es A cuatro patas (rápido)
+
+> Spooning Embrace
+ru Ложечкой в обнимку
+es Cucharita abrazados
+
+> Standing Face-to-Face
+ru Стоя лицом к лицу
+es De pie, cara a cara
+
+> Public & Alley Wall Pack (12 Positions)
+ru У стены в переулке
+es Contra la pared del callejón
+
+> Wall Kneeling Oral
+ru У стены: минет на коленях
+es Pared: oral de rodillas
+
+> Wall Deepthroat
+ru У стены: глубокий минет
+es Pared: oral profundo
+
+> Wall From Behind
+ru У стены: сзади
+es Pared: por detrás
+
+> Wall Bent Over
+ru У стены: наклонившись
+es Pared: inclinada
+
+> Wall Pinned & Lifted
+ru У стены: прижав и подняв
+es Pared: sujeta y en alto
+
+> Wall Carrying Leg Up
+ru У стены: на руках, нога вверх
+es Pared: en brazos, pierna arriba
+
+> Wall Standing Leg Up
+ru У стены: стоя, нога вверх
+es Pared: de pie, pierna arriba
+
+> Wall Kneeling Behind
+ru У стены: на коленях сзади
+es Pared: de rodillas por detrás
+
+> Wall Face-to-Face (Slow)
+ru У стены: лицом к лицу (медленно)
+es Pared: cara a cara (lento)
+
+> Wall Face-to-Face (Fast)
+ru У стены: лицом к лицу (быстро)
+es Pared: cara a cara (rápido)
+
+> Wall Pressed From Behind
+ru У стены: прижав сзади
+es Pared: apretada por detrás
+
+> Wall Seduction
+ru У стены: соблазнение
+es Pared: seducción
+
+> SFM First-Person POV Pack (7 Positions)
+ru От первого лица
+es En primera persona
+
+> SFM Doggy POV (Z1G3D 1:1)
+ru От первого лица: догги-стайл
+es Primera persona: a cuatro patas
+
+> SFM Kneeling Blowjob POV
+ru От первого лица: минет на коленях
+es Primera persona: oral de rodillas
+
+> SFM Mating Press POV
+ru От первого лица: прижав к кровати
+es Primera persona: prensa contra la cama
+
+> SFM Cowgirl Ride POV
+ru От первого лица: наездница
+es Primera persona: vaquera
+
+> SFM Reverse Cowgirl POV
+ru От первого лица: наездница спиной
+es Primera persona: vaquera invertida
+
+> SFM Prone Bone POV
+ru От первого лица: лёжа на животе
+es Primera persona: boca abajo
+
+> SFM Standing Rear POV
+ru От первого лица: стоя сзади
+es Primera persona: de pie por detrás
+
+# furniture words used in warnings
+
+> bed
+ru кровать
+es cama
+
+> couch
+ru диван
+es sofá
+
+> chair
+ru стул
+es silla
+
+> table
+ru стол
+es mesa
+
+> wall
+ru стена
+es pared
+
+> car_front
+ru переднее сиденье
+es asiento delantero
+
+> car_rear
+ru заднее сиденье
+es asiento trasero
+
+> Public
+ru Улица
+es Calle

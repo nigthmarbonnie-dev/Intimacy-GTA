@@ -1,0 +1,936 @@
+# Fappages classifieds. Bodies are translated paragraph by paragraph (split at ~n~~n~),
+# subtitles piece by piece (split at "  |  ").
+
+# ---------------------------------------------------------------- app chrome
+
+> MY LISTING  |  PAYING CLIENT REQUESTS  |  SLUT HUB
+ru МОЁ ОБЪЯВЛЕНИЕ  |  ЗАЯВКИ КЛИЕНТОВ  |  SLUT HUB
+es MI ANUNCIO  |  SOLICITUDES DE CLIENTES  |  SLUT HUB
+
+> SPONSORED  |  TOP AD  |  SLUT HUB VICE CITY
+ru РЕКЛАМА  |  ТОП-ОБЪЯВЛЕНИЕ  |  SLUT HUB ВАЙС-СИТИ
+es PATROCINADO  |  ANUNCIO TOP  |  SLUT HUB VICE CITY
+
+> Slut Hub > My Listing > Clients
+ru Slut Hub > Моё объявление > Клиенты
+es Slut Hub > Mi anuncio > Clientes
+
+> Slut Hub > Vice City > Men
+ru Slut Hub > Вайс-Сити > Мужчины
+es Slut Hub > Vice City > Chicos
+
+> Slut Hub > Vice City > Escorts
+ru Slut Hub > Вайс-Сити > Эскорт
+es Slut Hub > Vice City > Escorts
+
+> SLUT HUB LISTING
+ru ОБЪЯВЛЕНИЕ SLUT HUB
+es ANUNCIO DE SLUT HUB
+
+> SLUT HUB CLIENT REQUEST
+ru ЗАЯВКА СО SLUT HUB
+es SOLICITUD DE SLUT HUB
+
+> {0} wants a {1} at your apartment (+${2#}). Open Slut Hub on your phone to accept!
+ru {0} хочет заказ у тебя дома: {1} (+${2}). Открой Slut Hub в телефоне, чтобы принять!
+es {0} quiere un pedido en tu casa: {1} (+${2}). ¡Abre Slut Hub en el móvil para aceptar!
+
+# ---------------------------------------------------------------- repeated pieces
+
+> ~g~[BOOK NOW - ${0#}] Press ~INPUT_CELLPHONE_SELECT~ (X / A / Enter) to Text & Book!~s~
+ru ~g~[ЗАКАЗАТЬ - ${0}] Нажми ~INPUT_CELLPHONE_SELECT~ (X / A / Enter), чтобы написать и заказать!~s~
+es ~g~[RESERVAR - ${0}] Pulsa ~INPUT_CELLPHONE_SELECT~ (X / A / Enter) para escribir y reservar.~s~
+
+> ~b~SLUT HUB VICE CITY >> ESCORTS >> CROSSTOWN~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> ЭСКОРТ >> КРОССТАУН~s~
+es ~b~SLUT HUB VICE CITY >> ESCORTS >> CROSSTOWN~s~
+
+> ~b~SLUT HUB VICE CITY >> ESCORTS >> DOWNTOWN~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> ЭСКОРТ >> ЦЕНТР~s~
+es ~b~SLUT HUB VICE CITY >> ESCORTS >> CENTRO~s~
+
+> ~b~SLUT HUB LEONIDA >> ESCORTS >> PORT GELLHORN~s~
+ru ~b~SLUT HUB ЛЕОНИДА >> ЭСКОРТ >> ПОРТ-ГЕЛЛХОРН~s~
+es ~b~SLUT HUB LEONIDA >> ESCORTS >> PORT GELLHORN~s~
+
+> ~b~SLUT HUB VICE CITY >> MEN >> DOWNTOWN~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МУЖЧИНЫ >> ЦЕНТР~s~
+es ~b~SLUT HUB VICE CITY >> CHICOS >> CENTRO~s~
+
+> ~b~SLUT HUB VICE CITY >> MEN >> PORT GELLHORN~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МУЖЧИНЫ >> ПОРТ-ГЕЛЛХОРН~s~
+es ~b~SLUT HUB VICE CITY >> CHICOS >> PORT GELLHORN~s~
+
+> ~b~SLUT HUB VICE CITY >> MEN >> SHORE CLUB~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МУЖЧИНЫ >> SHORE CLUB~s~
+es ~b~SLUT HUB VICE CITY >> CHICOS >> SHORE CLUB~s~
+
+> ~b~SLUT HUB VICE CITY >> MEN >> CROSSTOWN~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МУЖЧИНЫ >> КРОССТАУН~s~
+es ~b~SLUT HUB VICE CITY >> CHICOS >> CROSSTOWN~s~
+
+> ~b~SLUT HUB VICE CITY >> MY ESCORT LISTING >> INCALL~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МОЁ ОБЪЯВЛЕНИЕ >> НА ДОМУ~s~
+es ~b~SLUT HUB VICE CITY >> MI ANUNCIO >> EN CASA~s~
+
+> ~b~SLUT HUB VICE CITY >> MY ESCORT LISTING >> VIP INCALL~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МОЁ ОБЪЯВЛЕНИЕ >> VIP НА ДОМУ~s~
+es ~b~SLUT HUB VICE CITY >> MI ANUNCIO >> VIP EN CASA~s~
+
+> ~b~SLUT HUB VICE CITY >> MY ESCORT LISTING >> PAUSED~s~
+ru ~b~SLUT HUB ВАЙС-СИТИ >> МОЁ ОБЪЯВЛЕНИЕ >> ПАУЗА~s~
+es ~b~SLUT HUB VICE CITY >> MI ANUNCIO >> EN PAUSA~s~
+
+> ${0#}/hr
+ru ${0}/час
+es ${0}/h
+
+> Incall & Outcall
+ru У себя и на выезде
+es En casa y a domicilio
+
+> Outcall / Pickup
+ru Выезд / забрать самому
+es A domicilio / recogida
+
+> Verified
+ru Проверено
+es Verificado
+
+> Verified Pics
+ru Фото проверены
+es Fotos verificadas
+
+> Text Only
+ru Только сообщения
+es Solo mensajes
+
+> Available Now
+ru Свободна сейчас
+es Disponible ya
+
+> New Ad
+ru Новое объявление
+es Anuncio nuevo
+
+> Latina
+ru Латина
+es Latina
+
+> Petite & Sweet
+ru Миниатюрная и милая
+es Menuda y dulce
+
+> Best Deal
+ru Лучшая цена
+es Mejor precio
+
+> Downtown VIP
+ru VIP в центре
+es VIP en el centro
+
+> VIP Companion
+ru VIP-компаньон
+es Acompañante VIP
+
+> VIP Afterhours
+ru VIP после закрытия
+es VIP después del cierre
+
+# ---------------------------------------------------------------- women
+
+# Pricilla Pace
+> TOP EARNER!! PRICILLA PACE - 25 (Crosstown) 100% REAL PICS
+ru ТОП ПО ЗАРАБОТКУ!! ПРИСЦИЛЛА ПЕЙС - 25 (Кросстаун) 100% МОИ ФОТО
+es ¡¡LA QUE MÁS GANA!! PRICILLA PACE - 25 (Crosstown) FOTOS 100% REALES
+> Hey handsome ;) It's Pricilla — #1 Top Earner at Jack of Hearts (@PriscillaKilla637). Tired of fakes & catfish? 100% REAL PICS, fishnets, thigh-highs, and zero rush.
+ru Привет, красавчик ;) Это Присцилла, №1 по заработку в Jack of Hearts (@PriscillaKilla637). Надоели фейки и чужие фотки? Фото 100% МОИ, сетка, чулки и никакой спешки.
+es Hola, guapo ;) Soy Pricilla, la n.º 1 en ganancias de Jack of Hearts (@PriscillaKilla637). ¿Harto de perfiles falsos? FOTOS 100% REALES, rejilla, medias altas y sin prisas.
+> ~y~RATES:~s~ $300 Full Hour | Outcall to your crib OR scoop me outside Jack of Hearts.
+ru ~y~ЦЕНЫ:~s~ $300 за полный час | Приеду к тебе ИЛИ забери меня у Jack of Hearts.
+es ~y~TARIFAS:~s~ $300 la hora completa | Voy a tu casa O me recoges en Jack of Hearts.
+> ~r~RULES:~s~ TEXT ONLY — NO BLOCKED NUMBERS, NO COPS, SERIOUS GENTLEMEN ONLY.
+ru ~r~ПРАВИЛА:~s~ ТОЛЬКО СООБЩЕНИЯ. БЕЗ СКРЫТЫХ НОМЕРОВ, БЕЗ КОПОВ, ТОЛЬКО СЕРЬЁЗНЫЕ ДЖЕНТЛЬМЕНЫ.
+es ~r~NORMAS:~s~ SOLO MENSAJES. SIN NÚMEROS OCULTOS, SIN POLIS, SOLO CABALLEROS SERIOS.
+> Hey handsome ;) Saw you looking at my Slut Hub Top Ad. Want me to pull up to your place or scoop me at Jack of Hearts?
+ru Привет, красавчик ;) Вижу, залип на моё топ-объявление на Slut Hub. Мне приехать к тебе или заберёшь меня из Jack of Hearts?
+es Hola, guapo ;) He visto que mirabas mi anuncio top en Slut Hub. ¿Voy a tu casa o me recoges en Jack of Hearts?
+> Book {0} (${1#}) — let's meet up!
+ru Заказать {0:acc} (${1}): встретимся!
+es Reservar a {0} (${1}): ¡nos vemos!
+> Book {0} (${1#}) — come over!
+ru Заказать {0:acc} (${1}): приезжай!
+es Reservar a {0} (${1}): ¡ven a casa!
+> Book {0} (${1#}) — let's hang out!
+ru Заказать {0:acc} (${1}): потусим!
+es Reservar a {0} (${1}): ¡quedemos!
+> Book {0} (${1#}) — come spend the night!
+ru Заказать {0:acc} (${1}): приезжай на всю ночь!
+es Reservar a {0} (${1}): ¡pasa la noche conmigo!
+> Book {0} (${1#}) — get over here!
+ru Заказать {0:acc} (${1}): быстро ко мне!
+es Reservar a {0} (${1}): ¡ven aquí ya!
+> Book {0} (${1#}) — let's link up!
+ru Заказать {0:acc} (${1}): увидимся!
+es Reservar a {0} (${1}): ¡quedamos!
+> Book {0} (${1#}) — come through!
+ru Заказать {0:acc} (${1}): заезжай!
+es Reservar a {0} (${1}): ¡pásate!
+> Book {0} (${1#}) — slide through!
+ru Заказать {0:acc} (${1}): залетай!
+es Reservar a {0} (${1}): ¡déjate caer!
+> Mmm say less babe. Heading right over to your crib now ;)
+ru М-м-м, поняла, милый. Уже еду к тебе ;)
+es Mmm, no digas más, cielo. Voy para tu casa ahora mismo ;)
+> Bet ;) Meet me outside Jack of Hearts in Crosstown — I'm ready.
+ru Замётано ;) Встречай у Jack of Hearts в Кросстауне, я готова.
+es Hecho ;) Te espero en Jack of Hearts, en Crosstown. Estoy lista.
+
+# MonaLi$a
+> MONALI$A - 26 (Crosstown) MONEY MAKER * LATE NIGHT SPECIAL
+ru MONALI$A - 26 (Кросстаун) ДЕНЕЖНАЯ ДЕВОЧКА * НОЧНОЕ СПЕЦПРЕДЛОЖЕНИЕ
+es MONALI$A - 26 (Crosstown) MÁQUINA DE HACER DINERO * ESPECIAL NOCTURNO
+> Seduction Saturdays headliner at Jack of Hearts, now taking private after-hours bookings. Thick curves, silk bustier, and VIP energy from the second I walk through your door.
+ru Звезда «Соблазнительных суббот» в Jack of Hearts принимает частные заказы после закрытия. Пышные формы, шёлковый бюстье и VIP-настроение с той секунды, как я войду в твою дверь.
+es Estrella de los Sábados de Seducción de Jack of Hearts, ahora con reservas privadas después del cierre. Buenas curvas, bustier de seda y energía VIP desde que cruzo tu puerta.
+> ~y~DONATION:~s~ $250/hr — Cash app or bills on the nightstand.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $250/час. Переводом или купюрами на тумбочку.
+es ~y~DONATIVO:~s~ $250/h. Por app o en billetes sobre la mesilla.
+> ~r~TEXT ONLY:~s~ Don't waste my time, I don't play games.
+ru ~r~ТОЛЬКО СООБЩЕНИЯ:~s~ Не трать моё время, в игры я не играю.
+es ~r~SOLO MENSAJES:~s~ No me hagas perder el tiempo, no estoy para juegos.
+> Hey baby, MonaLi$a from Slut Hub ;) You trying to book a private session tonight?
+ru Привет, малыш, это MonaLi$a со Slut Hub ;) Хочешь частный сеанс сегодня?
+es Hola, cariño, soy MonaLi$a, de Slut Hub ;) ¿Quieres reservar una sesión privada esta noche?
+> On my way to your place right now baby. Leave the door unlocked ;)
+ru Уже еду к тебе, малыш. Оставь дверь открытой ;)
+es Ya voy para tu casa, cariño. No cierres con llave ;)
+> Pull up outside Jack of Hearts and I'll hop right in ;)
+ru Подъезжай к Jack of Hearts, и я сразу запрыгну ;)
+es Para delante de Jack of Hearts y me subo de un salto ;)
+
+# Vicki
+> VICKI - 24 (Port Gellhorn) ULTIMATE EXPERIENCE!! TONIGHT ONLY
+ru ВИКИ - 24 (Порт-Геллхорн) НЕЗАБЫВАЕМЫЕ ВПЕЧАТЛЕНИЯ!! ТОЛЬКО СЕГОДНЯ
+es VICKI - 24 (Port Gellhorn) ¡¡LA EXPERIENCIA DEFINITIVA!! SOLO ESTA NOCHE
+> Hey y'all, it's Vicki from Delights Cabaret (@VickiSings)! Off stage early tonight and looking for some fun. Sun-kissed tan, wild attitude, and I promise I'm way more fun off the pole than on it.
+ru Всем привет, это Вики из Delights Cabaret (@VickiSings)! Сегодня рано ушла со сцены и хочу повеселиться. Загар, бешеный характер, и обещаю: без шеста со мной ещё веселее, чем на нём.
+es ¡Hola a todos, soy Vicki, de Delights Cabaret (@VickiSings)! Hoy bajo pronto del escenario y tengo ganas de fiesta. Bronceada, salvaje y, lo prometo, mucho más divertida fuera de la barra que en ella.
+> ~y~RATES:~s~ $200/hr | Happy to drive over to your place or meet outside Delights.
+ru ~y~ЦЕНЫ:~s~ $200/час | С радостью приеду к тебе или встретимся у Delights.
+es ~y~TARIFAS:~s~ $200/h | Encantada de ir a tu casa o de quedar en Delights.
+> ~r~NO DRAMA — TEXT TO BOOK!~s~
+ru ~r~БЕЗ ДРАМ. ЗАКАЗ СООБЩЕНИЕМ!~s~
+es ~r~SIN DRAMAS. ¡RESERVA POR MENSAJE!~s~
+> Hey cutie! Vicki from Slut Hub / Delights Cabaret ;) Ready for the ultimate experience?
+ru Привет, милашка! Вики со Slut Hub / Delights Cabaret ;) Готов к незабываемым впечатлениям?
+es ¡Hola, bombón! Vicki, de Slut Hub / Delights Cabaret ;) ¿Listo para la experiencia definitiva?
+> Hell yeah! Pulling up to your crib in a minute ;)
+ru Ещё бы! Буду у тебя через минуту ;)
+es ¡Claro que sí! En un minuto estoy en tu casa ;)
+> Awesome! Come grab me right outside Delights Cabaret in Port Gellhorn.
+ru Супер! Забирай меня у Delights Cabaret в Порт-Геллхорне.
+es ¡Genial! Recógeme en la puerta de Delights Cabaret, en Port Gellhorn.
+
+# Lexi Campbell
+> FLEXY LEXY - 23 (Crosstown) SUPER FLEXIBLE * PRIVATE SHOW
+ru ФЛЕКСИ ЛЕКСИ - 23 (Кросстаун) СУПЕРГИБКАЯ * ПРИВАТНОЕ ШОУ
+es FLEXY LEXY - 23 (Crosstown) SÚPER FLEXIBLE * SHOW PRIVADO
+> They call me @FlexyLexy_80085 for a reason ;) Gymnastics background, thigh-high boots, and I love trying every position in the book.
+ru Меня не просто так зовут @FlexyLexy_80085 ;) Бывшая гимнастка, ботфорты, и обожаю перепробовать все позы из учебника.
+es Por algo me llaman @FlexyLexy_80085 ;) Exgimnasta, botas altas y me encanta probar todas las posturas del libro.
+> ~y~RATES:~s~ $250/hr | Available NOW for outcall or Crosstown pickup.
+ru ~y~ЦЕНЫ:~s~ $250/час | Свободна СЕЙЧАС: приеду или забери меня в Кросстауне.
+es ~y~TARIFAS:~s~ $250/h | Disponible YA: a domicilio o recogida en Crosstown.
+> ~r~TEXT ONLY — SERIOUS INQUIRIES ONLY!~s~
+ru ~r~ТОЛЬКО СООБЩЕНИЯ И ТОЛЬКО СЕРЬЁЗНО!~s~
+es ~r~SOLO MENSAJES Y SOLO EN SERIO.~s~
+> Heyyy ;) Lexi from Slut Hub! Looking for a little flexibility tonight?
+ru Приве-ет ;) Лекси со Slut Hub! Ищешь сегодня немного гибкости?
+es Holaaa ;) ¡Lexi, de Slut Hub! ¿Buscas un poco de flexibilidad esta noche?
+> Yay! Heading straight over to your crib now babe ;)
+ru Ура! Уже мчу к тебе, милый ;)
+es ¡Bien! Voy directa a tu casa, cielo ;)
+> Come scoop me outside Jack of Hearts — I'm already out front!
+ru Забери меня у Jack of Hearts, я уже у входа!
+es Recógeme en Jack of Hearts, ¡ya estoy en la entrada!
+
+# Zaria
+> ZARIA 'RI RI' - 24 (Crosstown) VIP PRIVATE * NO RUSH
+ru ЗАРИЯ «РИ РИ» - 24 (Кросстаун) VIP-ПРИВАТ * БЕЗ СПЕШКИ
+es ZARIA «RI RI» - 24 (Crosstown) PRIVADO VIP * SIN PRISAS
+> Ri Ri here — fresh off the midnight shift at Jack of Hearts and still hyped up. Clean, discreet, smells like vanilla and bad decisions.
+ru Это Ри Ри. Только с ночной смены в Jack of Hearts и всё ещё на взводе. Чистая, не болтливая, пахну ванилью и плохими решениями.
+es Soy Ri Ri. Recién salida del turno de medianoche en Jack of Hearts y aún con marcha. Limpia, discreta, huelo a vainilla y a malas decisiones.
+> ~y~RATES:~s~ $225/hr | Outcall to your place or pickup in Crosstown.
+ru ~y~ЦЕНЫ:~s~ $225/час | Приеду к тебе или забери меня в Кросстауне.
+es ~y~TARIFAS:~s~ $225/h | Voy a tu casa o me recoges en Crosstown.
+> ~r~DISCREET GENTLEMEN ONLY — TEXT TO BOOK.~s~
+ru ~r~ТОЛЬКО ДЛЯ НЕБОЛТЛИВЫХ ДЖЕНТЛЬМЕНОВ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~SOLO CABALLEROS DISCRETOS. RESERVA POR MENSAJE.~s~
+> What's up babe, it's Ri Ri from Slut Hub ;) Still looking for company?
+ru Как дела, милый, это Ри Ри со Slut Hub ;) Ещё ищешь компанию?
+es ¿Qué tal, cielo? Soy Ri Ri, de Slut Hub ;) ¿Sigues buscando compañía?
+> Say no more, I'm pulling up to your crib right now ;)
+ru Больше ни слова, уже подъезжаю к тебе ;)
+es No digas más, ya voy llegando a tu casa ;)
+> Meet me right outside Jack of Hearts and let's ride.
+ru Встречай меня у Jack of Hearts, и поехали.
+es Te espero en Jack of Hearts y nos vamos.
+
+# Vanessa
+> SPICY LATINA VANESSA - 23 (Crosstown) 100% REAL * HOT
+ru ГОРЯЧАЯ ЛАТИНА ВАНЕССА - 23 (Кросстаун) 100% НАСТОЯЩАЯ * ОГОНЬ
+es LATINA PICANTE VANESSA - 23 (Crosstown) 100% REAL * FUEGO
+> Hola papi ;) Vanessa here — Vice City born and raised, tight minidress, high heels, and all natural curves. Zero attitude, 100% girlfriend vibe.
+ru Ола, папи ;) Это Ванесса, родилась и выросла в Вайс-Сити. Мини в обтяжку, каблуки, формы полностью свои. Никаких понтов, 100% ощущение, что я твоя девушка.
+es Hola, papi ;) Soy Vanessa, nacida y criada en Vice City: minivestido ceñido, tacones y curvas naturales. Cero borderías, 100% como tu novia.
+> ~y~RATES:~s~ $225/hr | Text me your spot or scoop me by Jack of Hearts.
+ru ~y~ЦЕНЫ:~s~ $225/час | Скинь адрес или забери меня у Jack of Hearts.
+es ~y~TARIFAS:~s~ $225/h | Mándame la dirección o recógeme en Jack of Hearts.
+> ~r~NO BLOCKED CALLS — TEXT ONLY!~s~
+ru ~r~СКРЫТЫЕ НОМЕРА НЕ БЕРУ, ТОЛЬКО СООБЩЕНИЯ!~s~
+es ~r~SIN NÚMEROS OCULTOS, ¡SOLO MENSAJES!~s~
+> Hola papi ;) Vanessa from Slut Hub! Want me to come keep you warm?
+ru Ола, папи ;) Ванесса со Slut Hub! Хочешь, приеду тебя согреть?
+es Hola, papi ;) ¡Vanessa, de Slut Hub! ¿Quieres que vaya a darte calorcito?
+> Come pick me up outside Jack of Hearts papi ;)
+ru Забери меня у Jack of Hearts, папи ;)
+es Recógeme en Jack of Hearts, papi ;)
+
+# Jada Watts
+> JADA WATTS - 22 (Crosstown) YOUNG & WILD * LATE NIGHT
+ru ДЖАДА УОТТС - 22 (Кросстаун) МОЛОДАЯ И ДЕРЗКАЯ * НОЧЬЮ
+es JADA WATTS - 22 (Crosstown) JOVEN Y SALVAJE * DE NOCHE
+> New to Slut Hub! Jada from Jack of Hearts — energetic, playful, and always down for a good time after my shift.
+ru Новенькая на Slut Hub! Джада из Jack of Hearts: энергичная, игривая и всегда за веселье после смены.
+es ¡Nueva en Slut Hub! Jada, de Jack of Hearts: enérgica, juguetona y siempre con ganas de fiesta después del turno.
+> ~y~RATES:~s~ $200/hr | Outcall right to your house or Crosstown pickup.
+ru ~y~ЦЕНЫ:~s~ $200/час | Приеду прямо домой или забери меня в Кросстауне.
+es ~y~TARIFAS:~s~ $200/h | Voy a tu casa o me recoges en Crosstown.
+> ~r~BE RESPECTFUL — TEXT TO BOOK.~s~
+ru ~r~БЕЗ ХАМСТВА. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~CON RESPETO. RESERVA POR MENSAJE.~s~
+> Hey! Jada from Slut Hub ;) You up for some late night fun?
+ru Привет! Джада со Slut Hub ;) Готов повеселиться ночью?
+es ¡Hola! Jada, de Slut Hub ;) ¿Te apetece diversión nocturna?
+> On my way over to your crib now! See you in a sec ;)
+ru Уже еду к тебе! Сейчас увидимся ;)
+es ¡Ya voy para tu casa! Nos vemos enseguida ;)
+> I'm right outside Jack of Hearts — come scoop me!
+ru Я прямо у Jack of Hearts, забирай меня!
+es Estoy en la puerta de Jack of Hearts, ¡recógeme!
+
+# Malena
+> EXOTIC ASIAN BEAUTY MALENA - 23 (Crosstown) VIP DOLL
+ru ЭКЗОТИЧЕСКАЯ КРАСАВИЦА МАЛЕНА - 23 (Кросстаун) VIP-КУКОЛКА
+es BELLEZA ASIÁTICA MALENA - 23 (Crosstown) MUÑECA VIP
+> Silky skin, petite body, and unforgettable private dances. Off the Jack of Hearts main stage tonight for select VIP guests only.
+ru Шёлковая кожа, миниатюрная фигура и незабываемые приватные танцы. Сегодня не на главной сцене Jack of Hearts, а только для избранных VIP-гостей.
+es Piel de seda, cuerpo menudo y bailes privados inolvidables. Esta noche fuera del escenario de Jack of Hearts, solo para invitados VIP selectos.
+> ~y~RATES:~s~ $275/hr | Outcall or Crosstown pickup.
+ru ~y~ЦЕНЫ:~s~ $275/час | Приеду или забери меня в Кросстауне.
+es ~y~TARIFAS:~s~ $275/h | A domicilio o recogida en Crosstown.
+> ~r~100% REAL — TEXT ONLY, NO GAMES.~s~
+ru ~r~100% НАСТОЯЩАЯ. ТОЛЬКО СООБЩЕНИЯ, БЕЗ ИГР.~s~
+es ~r~100% REAL. SOLO MENSAJES, SIN JUEGOS.~s~
+> Hi sweetie ;) Malena from Slut Hub! Ready for a VIP private session?
+ru Привет, сладкий ;) Малена со Slut Hub! Готов к приватному VIP-сеансу?
+es Hola, cielo ;) ¡Malena, de Slut Hub! ¿Listo para una sesión privada VIP?
+> Heading over to your place now sweetie ;)
+ru Уже еду к тебе, сладкий ;)
+es Ya voy para tu casa, cielo ;)
+> Come pick me up outside Jack of Hearts — waiting for you!
+ru Забери меня у Jack of Hearts, жду тебя!
+es Recógeme en Jack of Hearts, ¡te espero!
+
+# Nicole
+> NICOLE - 25 (Port Gellhorn) GIRL NEXT DOOR * AFTER HOURS
+ru НИКОЛЬ - 25 (Порт-Геллхорн) ДЕВЧОНКА ПО СОСЕДСТВУ * ПОСЛЕ РАБОТЫ
+es NICOLE - 25 (Port Gellhorn) LA VECINITA * FUERA DE HORARIO
+> Sweet face, naughty mind ;) Dancer at Delights Cabaret looking to unwind with a cool guy tonight. Best rates in Leonida and zero clock-watching.
+ru Милое личико, грязные мысли ;) Танцовщица из Delights Cabaret хочет расслабиться сегодня с классным парнем. Лучшие цены в Леониде, и на часы не смотрю.
+es Carita dulce, mente traviesa ;) Bailarina de Delights Cabaret busca relajarse esta noche con un chico majo. Las mejores tarifas de Leonida y sin mirar el reloj.
+> ~y~RATES:~s~ $180/hr | Outcall to your crib or meet me at Delights.
+ru ~y~ЦЕНЫ:~s~ $180/час | Приеду к тебе или встретимся в Delights.
+es ~y~TARIFAS:~s~ $180/h | Voy a tu casa o quedamos en Delights.
+> ~r~TEXT ONLY — SERIOUS GUYS ONLY!~s~
+ru ~r~ТОЛЬКО СООБЩЕНИЯ, ТОЛЬКО СЕРЬЁЗНЫЕ ПАРНИ!~s~
+es ~r~SOLO MENSAJES, ¡SOLO CHICOS SERIOS!~s~
+> Hey! Nicole from Slut Hub ;) Saw you clicked my ad — wanna hang out?
+ru Привет! Николь со Slut Hub ;) Вижу, открыл моё объявление. Потусим?
+es ¡Hola! Nicole, de Slut Hub ;) He visto que abriste mi anuncio. ¿Quedamos?
+> On my way to your place now! See you in a few ;)
+ru Уже еду к тебе! Скоро увидимся ;)
+es ¡Ya voy para tu casa! Nos vemos en nada ;)
+> Come grab me outside Delights Cabaret in Port Gellhorn!
+ru Забирай меня у Delights Cabaret в Порт-Геллхорне!
+es ¡Recógeme en Delights Cabaret, en Port Gellhorn!
+
+# Serena
+> NINE1NINE VIP MODEL SERENA - 24 (Downtown) LUXURY ESCORT
+ru VIP-МОДЕЛЬ NINE1NINE СЕРЕНА - 24 (Центр) ЭСКОРТ КЛАССА ЛЮКС
+es SERENA, MODELO VIP DE NINE1NINE - 24 (Centro) ESCORT DE LUJO
+> Downtown's finest from NINE1NINE. High-end Latina stunner for gentlemen who appreciate class in public and absolute filth behind closed doors.
+ru Лучшее, что есть в центре, прямиком из NINE1NINE. Роскошная латина для джентльменов, которые ценят класс на людях и полное бесстыдство за закрытой дверью.
+es Lo mejor del centro, directo de NINE1NINE. Latina de lujo para caballeros que aprecian la clase en público y el descaro total de puertas adentro.
+> ~y~DONATION:~s~ $350/hr | Private outcall OR Downtown pickup at NINE1NINE.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $350/час | Приватный выезд ИЛИ забери меня в центре, у NINE1NINE.
+es ~y~DONATIVO:~s~ $350/h | A domicilio O recogida en el centro, en NINE1NINE.
+> ~r~HIGH ROLLERS ONLY — TEXT TO BOOK.~s~
+ru ~r~ТОЛЬКО ДЛЯ ТОЛСТЫХ КОШЕЛЬКОВ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~SOLO BOLSILLOS LLENOS. RESERVA POR MENSAJE.~s~
+> Hey babe ;) Serena from NINE1NINE / Slut Hub. Ready for a luxury night?
+ru Привет, милый ;) Серена из NINE1NINE / Slut Hub. Готов к роскошной ночи?
+es Hola, cielo ;) Serena, de NINE1NINE / Slut Hub. ¿Listo para una noche de lujo?
+> My driver is dropping me at your place now babe ;)
+ru Мой водитель уже везёт меня к тебе, милый ;)
+es Mi chófer ya me lleva a tu casa, cielo ;)
+> Pull up outside NINE1NINE Downtown — I'll step right out.
+ru Подъезжай к NINE1NINE в центре, сразу выйду.
+es Para delante de NINE1NINE, en el centro, y salgo enseguida.
+
+# ---------------------------------------------------------------- men (Lucia's side)
+
+# Mario
+> *** MARIO THE DANCER *** NINE1NINE HEADLINER - LATINO STUD
+ru *** ТАНЦОР МАРИО *** ЗВЕЗДА NINE1NINE - ЛАТИНСКИЙ ЖЕРЕБЕЦ
+es *** MARIO EL BAILARÍN *** ESTRELLA DE NINE1NINE - SEMENTAL LATINO
+> Vice City's #1 Latino stage dancer from NINE1NINE. Private lap dances, strong hands, and all-night stamina for ladies who know what they want.
+ru Латинский танцор №1 в Вайс-Сити, прямо из NINE1NINE. Приватные танцы, крепкие руки и выносливость на всю ночь для дам, которые знают, чего хотят.
+es El bailarín latino n.º 1 de Vice City, de NINE1NINE. Bailes privados, manos fuertes y aguante toda la noche para damas que saben lo que quieren.
+> ~y~DONATION:~s~ $250/hr | Private outcall to your crib OR Downtown pickup outside NINE1NINE.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $250/час | Приеду к тебе ИЛИ забери меня в центре, у NINE1NINE.
+es ~y~DONATIVO:~s~ $250/h | Voy a tu casa O me recoges en el centro, en NINE1NINE.
+> ~r~LADIES ONLY — TEXT TO BOOK.~s~
+ru ~r~ТОЛЬКО ДЛЯ ДАМ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~SOLO DAMAS. RESERVA POR MENSAJE.~s~
+> Hola mami ;) Mario from NINE1NINE / Slut Hub. Want a private show tonight?
+ru Ола, мами ;) Марио из NINE1NINE / Slut Hub. Хочешь сегодня приватное шоу?
+es Hola, mami ;) Mario, de NINE1NINE / Slut Hub. ¿Quieres un show privado esta noche?
+> Grabbing my jacket now mami — walking right up to your place ;)
+ru Хватаю куртку, мами, уже иду к тебе ;)
+es Cojo la chaqueta, mami, y voy a tu casa ;)
+> Pull up outside NINE1NINE Downtown — I'll hop right in.
+ru Подъезжай к NINE1NINE в центре, сразу запрыгну.
+es Para delante de NINE1NINE, en el centro, y me subo de un salto.
+
+# Lance
+> LANCE - 27 (Downtown) MALE STRIPPER & PRIVATE ENTERTAINER
+ru ЛЭНС - 27 (Центр) СТРИПТИЗЁР И ЧАСТНЫЕ РАЗВЛЕЧЕНИЯ
+es LANCE - 27 (Centro) STRIPPER Y ANIMADOR PRIVADO
+> VIP male dancer off shift from NINE1NINE. Built, attentive, and down for private house calls anywhere in Leonida.
+ru VIP-танцор, сменился в NINE1NINE. Накачанный, внимательный и готов приехать на дом в любой конец Леониды.
+es Bailarín VIP recién salido de NINE1NINE. Fuerte, atento y dispuesto a ir a domicilio a cualquier punto de Leonida.
+> ~y~DONATION:~s~ $225/hr | Straight to your place OR scoop me at NINE1NINE.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $225/час | Сразу к тебе ИЛИ забери меня у NINE1NINE.
+es ~y~DONATIVO:~s~ $225/h | Directo a tu casa O me recoges en NINE1NINE.
+> ~r~SERIOUS INQUIRIES — TEXT ONLY.~s~
+ru ~r~ТОЛЬКО ПО ДЕЛУ, ТОЛЬКО СООБЩЕНИЯ.~s~
+es ~r~SOLO EN SERIO, SOLO MENSAJES.~s~
+> Hey gorgeous ;) Lance from Slut Hub. Ready to unwind after my set?
+ru Привет, красавица ;) Лэнс со Slut Hub. Расслабимся после моего выступления?
+es Hola, preciosa ;) Lance, de Slut Hub. ¿Nos relajamos después de mi número?
+> On my way to your door right now babe ;)
+ru Уже еду к твоей двери, детка ;)
+es Ya voy camino de tu puerta, nena ;)
+> I'm out front of NINE1NINE — pull up whenever you're ready.
+ru Я у входа в NINE1NINE, подъезжай, как будешь готова.
+es Estoy en la puerta de NINE1NINE, ven cuando quieras.
+
+# Lucky
+> LUCKY - 25 (Port Gellhorn) DELIGHTS MALE DANCER - NO RUSH
+ru ЛАКИ - 25 (Порт-Геллхорн) ТАНЦОР ИЗ DELIGHTS - БЕЗ СПЕШКИ
+es LUCKY - 25 (Port Gellhorn) BAILARÍN DE DELIGHTS - SIN PRISAS
+> They call me Lucky for a reason ;) Main-stage dancer from Delights Cabaret. Slow hands, zero rush, and guaranteed to leave you breathless.
+ru Меня не зря зовут Лаки, то есть Везунчик ;) Танцор с главной сцены Delights Cabaret. Неторопливые руки, никакой спешки, и дыхание перехватит гарантированно.
+es Por algo me llaman Lucky, el Suertudo ;) Bailarín del escenario principal de Delights Cabaret. Manos lentas, cero prisas y te dejo sin aliento garantizado.
+> ~y~DONATION:~s~ $200/hr | Outcall to your crib OR Delights pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $200/час | Приеду к тебе ИЛИ забери меня у Delights.
+es ~y~DONATIVO:~s~ $200/h | Voy a tu casa O me recoges en Delights.
+> ~r~100% REAL — TEXT TO BOOK.~s~
+ru ~r~100% НАСТОЯЩИЙ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~100% REAL. RESERVA POR MENSAJE.~s~
+> Hey mamacita ;) Lucky from Delights / Slut Hub. Ready to get lucky?
+ru Привет, мамасита ;) Лаки из Delights / Slut Hub. Готова поймать удачу за хвост?
+es Hola, mamacita ;) Lucky, de Delights / Slut Hub. ¿Lista para tener suerte esta noche?
+> Meet me outside Delights Cabaret — I'm already out front.
+ru Встречай у Delights Cabaret, я уже у входа.
+es Te espero en Delights Cabaret, ya estoy en la entrada.
+
+# Andre
+> ANDRE - 28 (Shore Club) LUXURY HOTEL PLAYBOY & ESCORT
+ru АНДРЕ - 28 (Shore Club) ПЛЕЙБОЙ ИЗ ДОРОГОГО ОТЕЛЯ И ЭСКОРТ
+es ANDRE - 28 (Shore Club) PLAYBOY DE HOTEL DE LUJO Y ESCORT
+> Upscale Vice Beach playboy & VIP companion. Smooth talker in public, completely devoted to your pleasure in private.
+ru Плейбой из Вайс-Бич и VIP-компаньон. На людях сладкоречив, наедине думаю только о твоём удовольствии.
+es Playboy de Vice Beach y acompañante VIP. Labia fina en público y entregado a tu placer en privado.
+> ~y~DONATION:~s~ $300/hr | Private outcall OR Shore Club pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $300/час | Приватный выезд ИЛИ забери меня у Shore Club.
+es ~y~DONATIVO:~s~ $300/h | A domicilio O me recoges en Shore Club.
+> ~r~DISCREET LADIES ONLY — TEXT TO BOOK.~s~
+ru ~r~ТОЛЬКО ДЛЯ НЕБОЛТЛИВЫХ ДАМ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~SOLO DAMAS DISCRETAS. RESERVA POR MENSAJE.~s~
+> Hey beautiful ;) Andre from Shore Club / Slut Hub. Looking for a VIP night?
+ru Привет, прекрасная ;) Андре из Shore Club / Slut Hub. Хочешь VIP-ночь?
+es Hola, preciosa ;) Andre, de Shore Club / Slut Hub. ¿Buscas una noche VIP?
+> On my way to your place now — leave the door unlocked ;)
+ru Уже еду к тебе, дверь не запирай ;)
+es Ya voy para tu casa, no eches el cerrojo ;)
+> Pull up outside Shore Club — I'll step straight out.
+ru Подъезжай к Shore Club, сразу выйду.
+es Para delante de Shore Club y salgo enseguida.
+
+# John
+> WILD JOHN - 29 (Port Gellhorn) EXHIBITIONIST & FULL SERVICE
+ru БЕЗУМНЫЙ ДЖОН - 29 (Порт-Геллхорн) ЭКСГИБИЦИОНИСТ, ВСЁ ВКЛЮЧЕНО
+es JOHN EL SALVAJE - 29 (Port Gellhorn) EXHIBICIONISTA, TODO INCLUIDO
+> No shyness, no limits. Ready to drop everything the second I walk through your door.
+ru Ни стеснения, ни границ. Готов скинуть всё, как только войду в твою дверь.
+es Sin vergüenza y sin límites. Dispuesto a quitármelo todo nada más cruzar tu puerta.
+> ~y~DONATION:~s~ $150/hr | Direct to your crib OR Delights pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $150/час | Сразу к тебе ИЛИ забери меня у Delights.
+es ~y~DONATIVO:~s~ $150/h | Directo a tu casa O me recoges en Delights.
+> ~r~TEXT TO BOOK.~s~
+ru ~r~ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~RESERVA POR MENSAJE.~s~
+> Hey ;) John from Slut Hub. You ready for zero clothes and zero limits?
+ru Привет ;) Джон со Slut Hub. Готова к вечеру без одежды и без границ?
+es Hola ;) John, de Slut Hub. ¿Lista para cero ropa y cero límites?
+> Already walking up to your place ;)
+ru Уже подхожу к тебе ;)
+es Ya estoy llegando a tu casa ;)
+> I'm waiting outside Delights Cabaret — scoop me up.
+ru Жду у Delights Cabaret, забирай.
+es Espero en la puerta de Delights Cabaret, recógeme.
+
+# Giorgio
+> GIORGIO - 31 (Shore Club) ITALIAN CHARMER - PASSIONATE NIGHTS
+ru ДЖОРДЖИО - 31 (Shore Club) ИТАЛЬЯНСКИЙ СЕРДЦЕЕД - СТРАСТНЫЕ НОЧИ
+es GIORGIO - 31 (Shore Club) SEDUCTOR ITALIANO - NOCHES APASIONADAS
+> Old-school Italian charm with a filthy streak. I love taking my time and making sure you finish first.
+ru Итальянский шарм старой школы и немного пошлости. Люблю не торопиться и слежу, чтобы дама финишировала первой.
+es Encanto italiano a la antigua con un toque sucio. Me gusta tomarme mi tiempo y asegurarme de que tú acabas primero.
+> ~y~DONATION:~s~ $275/hr | Outcall to your place OR Shore Club pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $275/час | Приеду к тебе ИЛИ забери меня у Shore Club.
+es ~y~DONATIVO:~s~ $275/h | Voy a tu casa O me recoges en Shore Club.
+> ~r~TEXT ONLY.~s~
+ru ~r~ТОЛЬКО СООБЩЕНИЯ.~s~
+es ~r~SOLO MENSAJES.~s~
+> Ciao bella ;) Giorgio from Slut Hub. Ready to be treated right?
+ru Чао, белла ;) Джорджио со Slut Hub. Готова к настоящему обхождению?
+es Ciao, bella ;) Giorgio, de Slut Hub. ¿Lista para que te traten como mereces?
+> On my way to your door right now bella ;)
+ru Уже еду к твоей двери, белла ;)
+es Ya voy camino de tu puerta, bella ;)
+> Waiting right outside Shore Club for you.
+ru Жду тебя прямо у Shore Club.
+es Te espero en la puerta de Shore Club.
+
+# Omar
+> OMAR - 28 (Downtown) TALL, DARK & HANDSOME VIP ESCORT
+ru ОМАР - 28 (Центр) ВЫСОКИЙ ЖГУЧИЙ БРЮНЕТ, VIP-ЭСКОРТ
+es OMAR - 28 (Centro) ALTO, MORENO Y GUAPO, ESCORT VIP
+> Tall, charismatic, and always down for late-night Downtown calls. No drama, pure chemistry.
+ru Высокий, обаятельный и всегда готов к ночным вызовам в центр. Без драм, чистая химия.
+es Alto, carismático y siempre dispuesto a llamadas nocturnas en el centro. Sin dramas, pura química.
+> ~y~DONATION:~s~ $240/hr | Outcall to your crib OR NINE1NINE pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $240/час | Приеду к тебе ИЛИ забери меня у NINE1NINE.
+es ~y~DONATIVO:~s~ $240/h | Voy a tu casa O me recoges en NINE1NINE.
+> ~r~DISCREET — TEXT TO BOOK.~s~
+ru ~r~БЕЗ ЛИШНИХ СЛОВ. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~DISCRECIÓN. RESERVA POR MENSAJE.~s~
+> Hey gorgeous ;) Omar from Slut Hub. Free for a private night?
+ru Привет, красавица ;) Омар со Slut Hub. Свободна для ночи вдвоём?
+es Hola, preciosa ;) Omar, de Slut Hub. ¿Libre para una noche privada?
+> Come grab me outside NINE1NINE Downtown.
+ru Забирай меня у NINE1NINE в центре.
+es Recógeme en NINE1NINE, en el centro.
+
+# Juicy
+> SWEAT JUICY - 26 (Crosstown) ALL NIGHT PARTY BOY
+ru ДЖУСИ - 26 (Кросстаун) ТУСОВЩИК НА ВСЮ НОЧЬ
+es JUICY - 26 (Crosstown) FIESTERO DE TODA LA NOCHE
+> High energy, zero inhibitions, and ready to go all night. Catch me outside Jack of Hearts or invite me straight to your place.
+ru Море энергии, ноль комплексов и готов зажигать всю ночь. Лови меня у Jack of Hearts или зови сразу к себе.
+es Energía a tope, cero inhibiciones y listo para toda la noche. Búscame en Jack of Hearts o invítame directo a tu casa.
+> ~y~DONATION:~s~ $175/hr | Crosstown pickup OR outcall.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $175/час | Забери меня в Кросстауне ИЛИ приеду сам.
+es ~y~DONATIVO:~s~ $175/h | Recogida en Crosstown O a domicilio.
+> Yo sexy ;) Juicy from Slut Hub. Ready to turn up tonight?
+ru Йо, секси ;) Джуси со Slut Hub. Готова оторваться сегодня?
+es Ey, sexy ;) Juicy, de Slut Hub. ¿Lista para liarla esta noche?
+> Pulling up to your crib right now ;)
+ru Уже подъезжаю к тебе ;)
+es Ya estoy llegando a tu casa ;)
+> I'm outside Jack of Hearts Crosstown — swing by.
+ru Я у Jack of Hearts в Кросстауне, заезжай.
+es Estoy en Jack of Hearts, en Crosstown. Pásate.
+
+# TipDollaz
+> DJ TIPDOLLAZ - 29 (Crosstown) VIP AFTERHOURS COMPANION
+ru DJ TIPDOLLAZ - 29 (Кросстаун) VIP-КОМПАНИЯ ПОСЛЕ ЗАКРЫТИЯ
+es DJ TIPDOLLAZ - 29 (Crosstown) COMPAÑÍA VIP DESPUÉS DEL CIERRE
+> Club DJ & VIP afterhours specialist. When the booth shuts down, the real party starts at your place.
+ru Клубный диджей и спец по VIP-афтепати. Когда пульт выключают, настоящая вечеринка начинается у тебя дома.
+es DJ de club y especialista en afters VIP. Cuando se apaga la cabina, la fiesta de verdad empieza en tu casa.
+> ~y~DONATION:~s~ $325/hr | Private outcall OR Jack of Hearts pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $325/час | Приватный выезд ИЛИ забери меня у Jack of Hearts.
+es ~y~DONATIVO:~s~ $325/h | A domicilio O me recoges en Jack of Hearts.
+> ~r~VIP ONLY — TEXT TO BOOK.~s~
+ru ~r~ТОЛЬКО VIP. ЗАКАЗ СООБЩЕНИЕМ.~s~
+es ~r~SOLO VIP. RESERVA POR MENSAJE.~s~
+> What's good shawty ;) TipDollaz from Jack of Hearts. Ready for afterhours?
+ru Как жизнь, крошка ;) TipDollaz из Jack of Hearts. Готова к афтепати?
+es ¿Qué tal, muñeca? ;) TipDollaz, de Jack of Hearts. ¿Lista para el after?
+> Leaving the booth now — headed straight to your crib ;)
+ru Ухожу из-за пульта и еду прямо к тебе ;)
+es Dejo la cabina y voy directo a tu casa ;)
+> Scoop me outside Jack of Hearts Crosstown.
+ru Подбери меня у Jack of Hearts в Кросстауне.
+es Recógeme en la puerta de Jack of Hearts, en Crosstown.
+
+# Rocco
+> ROCCO - 33 (Port Gellhorn) BIG CLUB BOUNCER - ROUGH & READY
+ru РОККО - 33 (Порт-Геллхорн) ЗДОРОВЕННЫЙ ВЫШИБАЛА - ГРУБ И ГОТОВ
+es ROCCO - 33 (Port Gellhorn) PORTERO GIGANTE - RUDO Y LISTO
+> 6'3" Delights Cabaret head bouncer off the clock. Strong enough to pick you up against any wall.
+ru Старший вышибала Delights Cabaret, рост 190, смена окончена. Сил хватит поднять тебя у любой стены.
+es Jefe de porteros de Delights Cabaret, 1,90, fuera de turno. Con fuerza para levantarte contra cualquier pared.
+> ~y~DONATION:~s~ $180/hr | Outcall to your crib OR Delights pickup.
+ru ~y~ПОЖЕРТВОВАНИЕ:~s~ $180/час | Приеду к тебе ИЛИ забери меня у Delights.
+es ~y~DONATIVO:~s~ $180/h | Voy a tu casa O me recoges en Delights.
+> Hey ;) Rocco from Delights. Shift just ended — want some big company?
+ru Привет ;) Рокко из Delights. Смена только закончилась. Нужна крупная компания?
+es Hola ;) Rocco, de Delights. Acabo de terminar el turno. ¿Quieres compañía de las grandes?
+> Headed right up to your place now ;)
+ru Поднимаюсь к тебе ;)
+es Subo a tu casa ahora mismo ;)
+> I'm out front of Delights Cabaret — pull up.
+ru Я у входа в Delights Cabaret, подъезжай.
+es Estoy delante de Delights Cabaret, vente.
+
+# ---------------------------------------------------------------- Lucia's own listing
+
+> YOUR AD IS LIVE — LUCIA'S INCALL LISTING (STANDARD $250-$450)
+ru ТВОЁ ОБЪЯВЛЕНИЕ В СЕТИ: ЛУСИЯ НА ДОМУ (ОБЫЧНО $250-$450)
+es TU ANUNCIO ESTÁ ACTIVO: LUCIA EN CASA (NORMAL $250-$450)
+
+> YOUR AD IS LIVE — LUCIA'S VIP INCALL LISTING ($400-$750)
+ru ТВОЁ ОБЪЯВЛЕНИЕ В СЕТИ: ЛУСИЯ VIP НА ДОМУ ($400-$750)
+es TU ANUNCIO ESTÁ ACTIVO: LUCIA VIP EN CASA ($400-$750)
+
+> YOUR AD IS PAUSED — LUCIA'S INCALL LISTING (OFFLINE)
+ru ТВОЁ ОБЪЯВЛЕНИЕ НА ПАУЗЕ: ЛУСИЯ НА ДОМУ (НЕ В СЕТИ)
+es TU ANUNCIO ESTÁ EN PAUSA: LUCIA EN CASA (SIN CONEXIÓN)
+
+> ONLINE
+ru В СЕТИ
+es EN LÍNEA
+
+> ONLINE (VIP RATES)
+ru В СЕТИ (VIP-ЦЕНЫ)
+es EN LÍNEA (TARIFAS VIP)
+
+> PAUSED
+ru НА ПАУЗЕ
+es EN PAUSA
+
+> Apartment Pole, Lap Dance & VIP
+ru Шест, приватный танец и VIP на дому
+es Barra, baile privado y VIP en casa
+
+> High-Roller Clients
+ru Клиенты с толстым кошельком
+es Clientes con dinero
+
+> Incoming Alerts Off
+ru Заявки не приходят
+es Sin avisos de clientes
+
+> Press A to Manage
+ru A: управлять
+es A: gestionar
+
+> Press A to Go Online
+ru A: выйти в сеть
+es A: conectarse
+
+> ~g~[MANAGE LISTING] Press ~INPUT_CELLPHONE_SELECT~ (A / Enter) to Change Rates or Pause Ad!~s~
+ru ~g~[УПРАВЛЕНИЕ] Нажми ~INPUT_CELLPHONE_SELECT~ (A / Enter), чтобы сменить цены или поставить на паузу!~s~
+es ~g~[GESTIONAR] Pulsa ~INPUT_CELLPHONE_SELECT~ (A / Enter) para cambiar tarifas o pausar el anuncio.~s~
+
+> ~y~[GO ONLINE] Press ~INPUT_CELLPHONE_SELECT~ (A / Enter) to Put Your Ad Back Online!~s~
+ru ~y~[ВЫЙТИ В СЕТЬ] Нажми ~INPUT_CELLPHONE_SELECT~ (A / Enter), чтобы вернуть объявление в сеть!~s~
+es ~y~[CONECTARSE] Pulsa ~INPUT_CELLPHONE_SELECT~ (A / Enter) para volver a activar tu anuncio.~s~
+
+> Your private incall ad is currently ~g~ONLINE~s~. Scroll down to view 9 verified male clients requesting private apartment pole shows (with live 3D cash tips!), private couch lap dances, and full VIP sessions.
+ru Твоё объявление ~g~В СЕТИ~s~. Листай вниз: 9 проверенных клиентов хотят танец на шесте у тебя дома (купюры летят по-настоящему!), приватный танец на диване или полный VIP.
+es Tu anuncio está ~g~EN LÍNEA~s~. Baja para ver a 9 clientes verificados que piden shows en la barra en tu casa (¡con billetes volando!), bailes privados en el sofá y VIP completos.
+
+> ~y~HOW IT WORKS:~s~ Open any client request below, accept him on WhatUp!, let him walk into your apartment, then hit your stripper pole, couch, or bed to earn real cash!
+ru ~y~КАК ЭТО РАБОТАЕТ:~s~ Открой любую заявку ниже, прими клиента в WhatUp!, впусти его в квартиру, а дальше шест, диван или кровать. Деньги настоящие!
+es ~y~CÓMO FUNCIONA:~s~ Abre una solicitud, acepta al cliente en WhatUp!, déjalo entrar en tu casa y luego barra, sofá o cama. ¡El dinero es de verdad!
+
+> Your ~y~VIP HIGH-ROLLER~s~ ad is ~g~ONLINE~s~! All 9 incoming client requests below are offering premium payouts ($400-$750 + 3D cash tips).
+ru Твоё ~y~VIP-ОБЪЯВЛЕНИЕ~s~ ~g~В СЕТИ~s~! Все 9 клиентов ниже платят по высшему разряду ($400-$750 и чаевые).
+es ¡Tu anuncio ~y~VIP~s~ está ~g~EN LÍNEA~s~! Los 9 clientes de abajo pagan tarifa premium ($400-$750 y propinas).
+
+> ~y~HOW IT WORKS:~s~ Accept a client below on WhatUp!, let him walk into your apartment, then perform on your stripper pole, couch, or bed to earn real cash!
+ru ~y~КАК ЭТО РАБОТАЕТ:~s~ Прими клиента в WhatUp!, впусти его в квартиру, а дальше шест, диван или кровать. Деньги настоящие!
+es ~y~CÓMO FUNCIONA:~s~ Acepta a un cliente en WhatUp!, déjalo entrar en tu casa y luego barra, sofá o cama. ¡El dinero es de verdad!
+
+> Your Slut Hub listing is currently ~r~PAUSED~s~ so you won't receive random incoming client pings. You can still browse & accept any client request below anytime, or press A to go back Online!
+ru Объявление ~r~НА ПАУЗЕ~s~, новые клиенты не пишут. Но заявки ниже можно смотреть и принимать в любое время. Нажми A, чтобы вернуться в сеть!
+es Tu anuncio está ~r~EN PAUSA~s~ y no te llegan avisos. Aun así puedes ver y aceptar las solicitudes de abajo cuando quieras, o pulsar A para volver a conectarte.
+
+# ---------------------------------------------------------------- Lucia's clients
+
+> Request: Pole Dance
+ru Заказ: танец на шесте
+es Pide: baile en la barra
+
+> Request: Lap Dance
+ru Заказ: приватный танец
+es Pide: baile privado
+
+> Request: Full VIP
+ru Заказ: полный VIP
+es Pide: VIP completo
+
+> VIP Request: {0}
+ru VIP-заказ: {0}
+es Pedido VIP: {0}
+
+> Ready Now
+ru Готов сейчас
+es Listo ya
+
+> Discreet & Generous
+ru Не болтлив и щедр
+es Discreto y generoso
+
+> Repeat Spender
+ru Постоянный клиент
+es Cliente habitual
+
+> VIP DJ
+ru VIP-диджей
+es DJ VIP
+
+> Pays +${0#} + 3D Cash Tips
+ru Платит +${0} и чаевые
+es Paga +${0} y propinas
+
+> Pays +${0#} + Heavy 3D Tips
+ru Платит +${0} и щедрые чаевые
+es Paga +${0} y buenas propinas
+
+> Pays +${0#} (+${1#} VIP Upsell)
+ru Платит +${0} (ещё +${1} за VIP)
+es Paga +${0} (+${1} más por VIP)
+
+> Pays +${0#} Cash
+ru Платит +${0} наличными
+es Paga +${0} en efectivo
+
+> {0} — {1} (+${2#} VIP + TIPS)
+ru {0}: {1} (+${2} VIP + ЧАЕВЫЕ)
+es {0}: {1} (+${2} VIP + PROPINAS)
+
+> {0} — {1} (+${2#} VIP)
+ru {0}: {1} (+${2} VIP)
+es {0}: {1} (+${2} VIP)
+
+> ~g~[ACCEPT CLIENT — EARN +${0#} + TIPS] Press ~INPUT_CELLPHONE_SELECT~ (A / Enter) to Reply on WhatUp!~s~
+ru ~g~[ПРИНЯТЬ КЛИЕНТА: +${0} И ЧАЕВЫЕ] Нажми ~INPUT_CELLPHONE_SELECT~ (A / Enter), чтобы ответить в WhatUp!~s~
+es ~g~[ACEPTAR CLIENTE: +${0} Y PROPINAS] Pulsa ~INPUT_CELLPHONE_SELECT~ (A / Enter) para responder por WhatUp!~s~
+
+> ~g~[ACCEPT CLIENT — EARN +${0#}] Press ~INPUT_CELLPHONE_SELECT~ (A / Enter) to Reply on WhatUp!~s~
+ru ~g~[ПРИНЯТЬ КЛИЕНТА: +${0}] Нажми ~INPUT_CELLPHONE_SELECT~ (A / Enter), чтобы ответить в WhatUp!~s~
+es ~g~[ACEPTAR CLIENTE: +${0}] Pulsa ~INPUT_CELLPHONE_SELECT~ (A / Enter) para responder por WhatUp!~s~
+
+> ~g~[ACCEPT VIP CLIENT — EARN +${0#}] Press ~INPUT_CELLPHONE_SELECT~ (A / Enter) to Reply on WhatUp!~s~
+ru ~g~[ПРИНЯТЬ VIP-КЛИЕНТА: +${0}] Нажми ~INPUT_CELLPHONE_SELECT~ (A / Enter), чтобы ответить в WhatUp!~s~
+es ~g~[ACEPTAR CLIENTE VIP: +${0}] Pulsa ~INPUT_CELLPHONE_SELECT~ (A / Enter) para responder por WhatUp!~s~
+
+> ~b~INCOMING REQUEST >> PRIVATE APARTMENT POLE SHOW~s~
+ru ~b~НОВАЯ ЗАЯВКА >> ТАНЕЦ НА ШЕСТЕ НА ДОМУ~s~
+es ~b~NUEVA SOLICITUD >> SHOW EN LA BARRA EN CASA~s~
+
+> ~b~INCOMING REQUEST >> PRIVATE APARTMENT LAP DANCE~s~
+ru ~b~НОВАЯ ЗАЯВКА >> ПРИВАТНЫЙ ТАНЕЦ НА ДОМУ~s~
+es ~b~NUEVA SOLICITUD >> BAILE PRIVADO EN CASA~s~
+
+> ~b~INCOMING REQUEST >> FULL VIP APARTMENT INCALL~s~
+ru ~b~НОВАЯ ЗАЯВКА >> ПОЛНЫЙ VIP НА ДОМУ~s~
+es ~b~NUEVA SOLICITUD >> VIP COMPLETO EN CASA~s~
+
+> ~b~VIP HIGH-ROLLER REQUEST >> {0}~s~
+ru ~b~VIP-ЗАЯВКА >> {0}~s~
+es ~b~SOLICITUD VIP >> {0}~s~
+
+> {0} saw your VIP Slut Hub listing and is ready to come over to your apartment right now for a {1} — paying ~g~+${2#} cash~s~ plus live 3D cash tips at your pole (and +$250 if upgraded to full VIP).
+ru {0} видел твоё VIP-объявление на Slut Hub и готов приехать прямо сейчас. Заказ: {1}. Платит ~g~+${2} наличными~s~, плюс чаевые у шеста (и ещё +$250 за полный VIP).
+es {0} ha visto tu anuncio VIP en Slut Hub y puede ir a tu casa ahora mismo. Pide: {1}. Paga ~g~+${2} en efectivo~s~, más propinas en la barra (y +$250 por el VIP completo).
+
+> {0} saw your VIP Slut Hub listing and is ready to come over to your apartment right now for a {1} — paying ~g~+${2#} cash~s~ (plus +$250 if upgraded to a full VIP session).
+ru {0} видел твоё VIP-объявление на Slut Hub и готов приехать прямо сейчас. Заказ: {1}. Платит ~g~+${2} наличными~s~ (и ещё +$250 за полный VIP).
+es {0} ha visto tu anuncio VIP en Slut Hub y puede ir a tu casa ahora mismo. Pide: {1}. Paga ~g~+${2} en efectivo~s~ (y +$250 por el VIP completo).
+
+> {0} saw your VIP Slut Hub listing and is ready to come over to your apartment right now for a {1} — paying ~g~+${2#} cash~s~ straight into your wallet on completion.
+ru {0} видел твоё VIP-объявление на Slut Hub и готов приехать прямо сейчас. Заказ: {1}. После встречи платит ~g~+${2} наличными~s~ прямо в твой кошелёк.
+es {0} ha visto tu anuncio VIP en Slut Hub y puede ir a tu casa ahora mismo. Pide: {1}. Al terminar paga ~g~+${2} en efectivo~s~ directos a tu cartera.
+
+# Mateo
+> MATEO (31) — PRIVATE POLE SHOW AT YOUR APT (+$250 + TIPS)
+ru МАТЕО (31): ТАНЕЦ НА ШЕСТЕ У ТЕБЯ ДОМА (+$250 + ЧАЕВЫЕ)
+es MATEO (31): SHOW EN LA BARRA EN TU CASA (+$250 + PROPINAS)
+> Saw your Slut Hub listing — heard you have a real stripper pole in your Crosstown apartment. Bringing a stack of singles to throw while you work the pole, plus $250 cash for the show (and $250 extra if you're down for VIP after).
+ru Видел твоё объявление на Slut Hub. Говорят, у тебя в квартире в Кросстауне настоящий шест. Привезу пачку однодолларовых, буду кидать, пока танцуешь, плюс $250 за шоу (и ещё $250, если потом согласна на VIP).
+es He visto tu anuncio en Slut Hub. Dicen que tienes una barra de verdad en tu apartamento de Crosstown. Llevo un fajo de billetes de uno para lanzarte mientras bailas, $250 por el show (y $250 más si luego te animas al VIP).
+> Hey Lucia ;) Saw your Slut Hub ad! Can I come over for a private pole show? Got $250 cash + a stack of tips.
+ru Привет, Лусия ;) Видел твоё объявление на Slut Hub! Можно приехать на приватный танец у шеста? С меня $250 и пачка чаевых.
+es Hola, Lucia ;) ¡He visto tu anuncio en Slut Hub! ¿Puedo ir a ver un show privado en la barra? Llevo $250 y un fajo de propinas.
+> Bet ;) Walking up to your apartment door right now — get the pole ready!
+ru Замётано ;) Уже подхожу к твоей двери, готовь шест!
+es Hecho ;) Ya llego a tu puerta. ¡Prepara la barra!
+> Say less ;) Head back to your Crosstown apartment and I'll meet you at the door!
+ru Понял ;) Возвращайся в квартиру в Кросстауне, встретимся у двери!
+es No digas más ;) Vuelve a tu apartamento de Crosstown y nos vemos en la puerta.
+
+# Devon
+> DEVON (29) — PRIVATE COUCH LAP DANCE (+$300 + UPSELL)
+ru ДЕВОН (29): ПРИВАТНЫЙ ТАНЕЦ НА ДИВАНЕ (+$300 + ДОПЛАТА)
+es DEVON (29): BAILE PRIVADO EN EL SOFÁ (+$300 + EXTRA)
+> Just got off a long shift in Vice City and don't feel like dealing with crowded clubs. Looking for a private 1-on-1 couch lap dance at your place — $300 cash in hand, and I'll drop another $250 if you want to upgrade to a full VIP session.
+ru Только после долгой смены, толкаться в клубах нет сил. Хочу приватный танец один на один у тебя на диване: $300 сразу и ещё $250, если решишь перейти к полному VIP.
+es Acabo de salir de un turno larguísimo y no me apetecen clubes abarrotados. Busco un baile privado a solas en tu sofá: $300 en mano y otros $250 si quieres pasar al VIP completo.
+> Hey gorgeous ;) Saw your Slut Hub listing. Down to give me a private couch lap dance at your place for $300?
+ru Привет, красавица ;) Видел твоё объявление на Slut Hub. Станцуешь мне у себя на диване за $300?
+es Hola, preciosa ;) He visto tu anuncio en Slut Hub. ¿Me haces un baile privado en tu sofá por $300?
+> Omw up to your apartment right now with the cash ;)
+ru Уже поднимаюсь к тебе с наличкой ;)
+es Ya subo a tu casa con el dinero ;)
+> Sounds good ;) Head home to your apartment and I'll pull right up.
+ru Договорились ;) Езжай домой, я сразу подъеду.
+es Perfecto ;) Vete a casa y llego enseguida.
+
+# Andre
+> ANDRE (28) — HIGH-ROLLER FULL VIP INCALL (+$450 CASH)
+ru АНДРЕ (28): ПОЛНЫЙ VIP ДЛЯ БОГАТОГО ГОСТЯ (+$450 НАЛИЧНЫМИ)
+es ANDRE (28): VIP COMPLETO, CLIENTE CON DINERO (+$450 EN EFECTIVO)
+> In town from Vice Beach looking for a discreet full-service VIP visit at your apartment. Clean, respectful, and paying $450 cash straight up (plus extra tips if you want to warm up on the pole first).
+ru Приехал из Вайс-Бич, хочу тихую VIP-встречу у тебя дома, полный сервис. Чистый, вежливый, плачу $450 сразу (и чаевые, если сначала разогреешься на шесте).
+es Vengo de Vice Beach y busco una visita VIP discreta y completa en tu casa. Limpio, respetuoso y pago $450 en mano (y propinas si antes calientas en la barra).
+> Hey Lucia ;) Andre from Slut Hub. Free for a discreet Full VIP incall at your apartment? Paying $450 cash.
+ru Привет, Лусия ;) Андре со Slut Hub. Свободна для тихого полного VIP у тебя? Плачу $450 наличными.
+es Hola, Lucia ;) Andre, de Slut Hub. ¿Libre para un VIP completo y discreto en tu casa? Pago $450 en efectivo.
+> Perfect ;) Heading straight up to your door now.
+ru Идеально ;) Поднимаюсь прямо к твоей двери.
+es Perfecto ;) Subo directo a tu puerta.
+> Great — head back to your apartment and I'll meet you right there.
+ru Отлично. Возвращайся домой, там и встретимся.
+es Genial. Vuelve a tu casa y nos vemos allí.
+
+# Luke
+> LUKE (33) — STRIP SHOW & MAKE IT RAIN (+$275 + TIPS)
+ru ЛЮК (33): СТРИПТИЗ ПОД ДОЖДЁМ ИЗ КУПЮР (+$275 + ЧАЕВЫЕ)
+es LUKE (33): STRIPTEASE CON LLUVIA DE BILLETES (+$275 + PROPINAS)
+> Saw your Slut Hub profile and had to hit you up. Want a private strip & pole show right in your living room — I'm bringing cash to throw while you strip down, plus $275 for the booking.
+ru Увидел твой профиль на Slut Hub и не смог не написать. Хочу приватный стриптиз на шесте прямо в твоей гостиной. Привезу купюры, буду кидать, пока раздеваешься, плюс $275 за заказ.
+es Vi tu perfil en Slut Hub y tenía que escribirte. Quiero un striptease privado en la barra, en tu salón. Llevo billetes para lanzarte mientras te desvistes y $275 por la reserva.
+> Hey ;) Luke from Slut Hub! Any chance you're free for a private pole & strip show at your apartment? $275 + tips.
+ru Привет ;) Люк со Slut Hub! Вдруг ты свободна для приватного стриптиза на шесте у себя дома? $275 и чаевые.
+es Hola ;) ¡Luke, de Slut Hub! ¿No estarás libre para un striptease privado en la barra de tu casa? $275 y propinas.
+> Awesome! Coming straight up to your door now ;)
+ru Супер! Уже поднимаюсь к тебе ;)
+es ¡Genial! Subo directo a tu puerta ;)
+> Bet! Head to your apartment and I'll meet you right outside.
+ru Замётано! Езжай домой, встретимся у входа.
+es ¡Hecho! Vete a casa y nos vemos en la entrada.
+
+# Giorgio
+> GIORGIO (36) — LUXURY VIP BOOKING (+$425 CASH)
+ru ДЖОРДЖИО (36): РОСКОШНЫЙ VIP-ЗАКАЗ (+$425 НАЛИЧНЫМИ)
+es GIORGIO (36): RESERVA VIP DE LUJO (+$425 EN EFECTIVO)
+> Vice Beach importer looking for a full private hour at your place — bedroom, couch, or kitchen counter, your call. $425 crisp bills waiting for you.
+ru Импортёр из Вайс-Бич ищет целый час наедине у тебя: спальня, диван или кухонная стойка, решай сама. Тебя ждут $425 хрустящими купюрами.
+es Importador de Vice Beach busca una hora entera a solas en tu casa: dormitorio, sofá o encimera, tú eliges. Te esperan $425 en billetes nuevecitos.
+> Ciao bella ;) Giorgio from Slut Hub. Can I book a full private VIP hour at your apartment? $425 cash.
+ru Чао, белла ;) Джорджио со Slut Hub. Можно заказать целый VIP-час у тебя дома? $425 наличными.
+es Ciao, bella ;) Giorgio, de Slut Hub. ¿Puedo reservar una hora VIP completa en tu casa? $425 en efectivo.
+> Magnifico ;) Stepping right up to your apartment now.
+ru Маньифико ;) Уже подхожу к твоей квартире.
+es Magnifico ;) Ya estoy llegando a tu apartamento.
+> Perfetto — head back to your apartment and I'll see you at the entrance.
+ru Перфетто. Возвращайся домой, увидимся у входа.
+es Perfetto. Vuelve a tu casa y nos vemos en la entrada.
+
+# Omar
+> OMAR (34) — YACHT OWNER LAP DANCE (+$325 + VIP UPSELL)
+ru ОМАР (34): ПРИВАТНЫЙ ТАНЕЦ ДЛЯ ВЛАДЕЛЬЦА ЯХТЫ (+$325 + ДОПЛАТА ЗА VIP)
+es OMAR (34): BAILE PRIVADO PARA EL DUEÑO DE UN YATE (+$325 + EXTRA VIP)
+> Just docked at Bayside Marina and saw your ad. Want a private VIP lap dance on your apartment couch — $325 cash upfront, and I'm more than happy to pay an extra $250 if things go further.
+ru Только пришвартовался в марине Бэйсайд и увидел твоё объявление. Хочу приватный VIP-танец у тебя на диване: $325 вперёд, и с радостью доплачу $250, если всё зайдёт дальше.
+es Acabo de atracar en la marina Bayside y he visto tu anuncio. Quiero un baile VIP privado en tu sofá: $325 por adelantado y encantado de pagar $250 más si la cosa va a más.
+> Hey habibi ;) Omar from Slut Hub. Free for a private lap dance at your apartment? Paying $325 cash.
+ru Привет, хабиби ;) Омар со Slut Hub. Свободна для приватного танца у себя? Плачу $325 наличными.
+es Hola, habibi ;) Omar, de Slut Hub. ¿Libre para un baile privado en tu casa? Pago $325 en efectivo.
+> On my way right up to your place now ;)
+ru Уже поднимаюсь к тебе ;)
+es Ya subo a tu casa ;)
+> Deal — head home to your apartment and I'll be right there.
+ru По рукам. Езжай домой, сейчас буду.
+es Trato hecho. Vete a casa y ahora mismo llego.
+
+# TipDollaz
+> TIPDOLLAZ (30) — BIG TIPPER POLE SHOW (+$300 + HEAVY TIPS)
+ru TIPDOLLAZ (30): ШЕСТ ДЛЯ ЩЕДРОГО ГОСТЯ (+$300 + ЖИРНЫЕ ЧАЕВЫЕ)
+es TIPDOLLAZ (30): SHOW EN LA BARRA, PROPINAS A LO GRANDE (+$300 + PROPINAZAS)
+> They don't call me TipDollaz for nothing. Saw you dancing at Jack of Hearts and found your Slut Hub ad — let me come watch you work your apartment pole and make it rain all over your floor. $300 + nonstop cash tips.
+ru Меня не зря зовут TipDollaz: чаевыми не обижаю. Видел, как ты танцуешь в Jack of Hearts, и нашёл твоё объявление. Дай посмотреть на тебя у домашнего шеста, засыплю купюрами весь пол. $300 и чаевые без остановки.
+es Por algo me llaman TipDollaz: propinas no faltan. Te vi bailar en Jack of Hearts y encontré tu anuncio. Déjame verte en la barra de tu casa y te lleno el suelo de billetes. $300 y propinas sin parar.
+> Yooo Lucia ;) TipDollaz from Slut Hub! Let me come make it rain at your apartment pole — $300 + heavy tips.
+ru Йо-о, Лусия ;) TipDollaz со Slut Hub! Пусти меня устроить денежный дождь у твоего шеста: $300 и жирные чаевые.
+es Eyyy, Lucia ;) ¡TipDollaz, de Slut Hub! Déjame montar una lluvia de billetes en tu barra: $300 y buenas propinas.
+> Pulling up to your apartment right now with a fresh band ;)
+ru Уже подъезжаю к тебе со свежей пачкой ;)
+es Ya llego a tu casa con un fajo nuevecito ;)
+> Aight bet — head back to your apartment and I'm pulling up.
+ru Лады. Возвращайся домой, я подъезжаю.
+es Vale, hecho. Vuelve a tu casa, que ya voy.
+
+# Rafa
+> RAFA (27) — LATE NIGHT FULL VIP INCALL (+$400 CASH)
+ru РАФА (27): НОЧНОЙ ПОЛНЫЙ VIP НА ДОМУ (+$400 НАЛИЧНЫМИ)
+es RAFA (27): VIP COMPLETO DE MADRUGADA (+$400 EN EFECTIVO)
+> Saw your listing on Slut Hub and I'm right in the neighborhood. Ready to come over for a full VIP bedroom or couch session — $400 cash ready right now.
+ru Видел твоё объявление на Slut Hub, а я как раз рядом. Готов заехать на полный VIP, в спальне или на диване. $400 наличными уже в кармане.
+es He visto tu anuncio en Slut Hub y estoy por el barrio. Listo para un VIP completo en el dormitorio o el sofá. $400 en efectivo ahora mismo.
+> Hey mami ;) Rafa from Slut Hub. Can I slide through to your apartment for a full VIP session? Got $400 cash.
+ru Привет, мами ;) Рафа со Slut Hub. Можно залететь к тебе на полный VIP? Есть $400 наличными.
+es Hola, mami ;) Rafa, de Slut Hub. ¿Puedo pasarme por tu casa para un VIP completo? Tengo $400 en efectivo.
+> Say less mami — walking right up to your apartment now ;)
+ru Понял, мами, уже иду к тебе ;)
+es No digas más, mami, ya voy a tu casa ;)
+> Bet — head back to your apartment and I'll meet you at the door.
+ru Замётано. Возвращайся домой, встретимся у двери.
+es Hecho. Vuelve a tu casa y nos vemos en la puerta.
+
+# Nico
+> NICO (26) — PRIVATE APARTMENT LAP DANCE (+$275 + UPSELL)
+ru НИКО (26): ПРИВАТНЫЙ ТАНЕЦ НА ДОМУ (+$275 + ДОПЛАТА)
+es NICO (26): BAILE PRIVADO EN CASA (+$275 + EXTRA)
+> First time booking through Slut Hub — looking for a chill private lap dance on your couch ($275 cash), and definitely open to upgrading to a full VIP session (+$250) once we get warmed up.
+ru Впервые заказываю через Slut Hub. Хочу спокойный приватный танец у тебя на диване ($275 наличными), а как разогреемся, я точно не против полного VIP (+$250).
+es Es mi primera reserva en Slut Hub. Busco un baile privado tranquilo en tu sofá ($275 en efectivo) y, cuando entremos en calor, seguro que me animo al VIP completo (+$250).
+> Hey Lucia ;) Nico from Slut Hub. Can I come over for a private lap dance at your place? Got $275 cash.
+ru Привет, Лусия ;) Нико со Slut Hub. Можно приехать к тебе на приватный танец? Есть $275 наличными.
+es Hola, Lucia ;) Nico, de Slut Hub. ¿Puedo ir a tu casa para un baile privado? Tengo $275 en efectivo.
+> Awesome, heading straight up to your apartment now ;)
+ru Супер, уже поднимаюсь к тебе ;)
+es Genial, subo directo a tu casa ;)
+> Cool! Head to your apartment and I'll meet you right outside.
+ru Круто! Езжай домой, встретимся у входа.
+es ¡Guay! Vete a casa y nos vemos en la entrada.

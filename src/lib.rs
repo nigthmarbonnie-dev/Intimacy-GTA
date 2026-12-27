@@ -4,6 +4,7 @@
 //! separate crates in `mods/`. See README.md.
 
 pub mod host;
+pub mod i18n;
 pub mod native_screen;
 pub mod pause_entries;
 pub mod settings;
