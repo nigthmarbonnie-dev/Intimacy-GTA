@@ -1,0 +1,30 @@
+﻿Building bbc_mods.dll from this source
+======================================
+
+This build was made with Rust 1.100.1, target x86_64-pc-windows-gnu.
+
+    cargo build --release --manifest-path payload\Cargo.toml
+
+Result: payload\target\release\bbc_mods.dll
+
+With the x86_64-pc-windows-gnu toolchain the linker step also needs a dlltool.
+This build used the small stand-in from tools\minidlltool. Build it first, then
+point Rust to it (PowerShell, from this folder):
+
+    cargo build --release --manifest-path tools\minidlltool\Cargo.toml
+    $env:RUSTFLAGS = "-Cdlltool=$PWD\tools\minidlltool\target\release\minidlltool.exe"
+
+The MSVC toolchain (rustup default plus Visual Studio Build Tools) does not need
+that step; this package was not built or tested with it.
+
+The animation packs are left out of this source folder, because the same files
+are already in the archive under COPY-TO-VODKA\mods\intimacy\packs. The DLL
+builds without them. To run the unit tests, copy that folder here as "packs":
+
+    cargo test --lib --manifest-path mods\intimacy\Cargo.toml
+
+xinput1_4.dll is the unmodified loader from the official VISF v0.1.25-wip
+release; its source is in the "loader" folder.
+
+License: GPL-3.0-or-later, see LICENSE.
+Original project: https://github.com/fxceless/VISF
