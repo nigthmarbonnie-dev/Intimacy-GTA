@@ -1,10 +1,10 @@
-# Intimacy Pre-Release
+# Intimacy, релизная версия
 
 Бесплатный мод **18+** для GTA VI, запущенной через VODKA. С ним можно знакомиться на улице, в клубах и через телефон в игре, гулять вместе, обниматься, целоваться и танцевать. Партнёр ходит рядом и помогает в бою. Есть откровенные сцены между взрослыми персонажами, поэтому мод только для совершеннолетних.
 
 Новости и следующие версии: [Telegram-канал Intimacy Project](https://t.me/Intimacy_GTA).
 
-**[Скачать Pre-Release](../../releases/tag/pre-release)** · [Все версии](../../releases)
+**[Скачать релизную версию](../../releases/tag/release)** · [Все версии](../../releases)
 
 ![Партнёр остаётся рядом](docs/img/10-2.jpg)
 
@@ -47,7 +47,7 @@ Intimacy сделан на основе **[VISF](https://github.com/fxceless/VIS
   C83418AEE06F0796DB60AA2D78688AA32E9B6BC7FACDE3A4D447591D2F04C7A2
   ```
 
-  Проверить в PowerShell: `Get-FileHash Intimacy-Pre-Release-VODKA.zip`
+  Проверить в PowerShell: `Get-FileHash Intimacy-Release-VODKA.zip`
 
 Антивирус может насторожиться: `xinput1_4.dll` подгружает мод в игру, так устроены многие моды. Отключать защиту целиком не нужно.
 
