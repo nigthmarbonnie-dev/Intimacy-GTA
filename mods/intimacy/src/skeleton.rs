@@ -205,7 +205,7 @@ fn active_groom_count(actor_idx: usize) -> usize {
         .count()
 }
 
-fn arm_post_exit_groom_resets() {
+pub(crate) fn arm_post_exit_groom_resets() {
     for table in &ACTIVE_GROOMS {
         for src in table {
             let g = src.swap(0, Ordering::AcqRel);
@@ -2439,73 +2439,153 @@ unsafe fn get_bone_parent(bone_idx: i32, part0_count: i32, part0_parents: usize,
     }
 }
 
-/// Takes the scale `s` off `head_idx` and every bone under it, around the head bone itself, so a body scaled
-/// through the root slot keeps its own face, hat and strand hair. Then turns the head by `tilt(head to mouth)`
-/// around the mouth, which stays where the clip put it. Does nothing when it is already off.
-pub(crate) unsafe fn settle_head(skel: usize, head_idx: i32, mouth_idx: i32, s: f32, tilt: impl Fn(Vec3) -> Option<Quat>) {
-    let (Some(pose_buf), Some(part0_count), Some(total_bones), Some(active_slots)) = (
-        unsafe { rd::<usize>(skel) },
-        unsafe { rd::<i32>(skel + 0x1D0) },
-        unsafe { rd::<i32>(skel + 0x1D4) },
-        unsafe { rd::<i32>(skel + 0x1D8) },
-    ) else {
-        return;
-    };
-    const MAX_BONES: usize = 2048;
-    if !is_valid_ptr(pose_buf) || active_slots <= 0 || !(1..=MAX_BONES as i32).contains(&total_bones) || !(0..total_bones).contains(&head_idx) {
-        return;
-    }
-    let sd0 = unsafe { rd::<usize>(skel + 0x18) }.unwrap_or(0);
-    let part0_parents = if is_valid_ptr(sd0) { unsafe { rd::<usize>(sd0 + 0x40) }.unwrap_or(0) } else { 0 };
-    let extra_parents = unsafe { rd::<usize>(skel + 0x198) }.unwrap_or(0);
-    let n = active_slots as usize;
-    let (obj_base, remap_base) = (pose_buf + n * 0x30 + 0x30, pose_buf + n * 0x60 + 0x30);
-    let slot_of = |bone: i32| {
-        unsafe { rd::<i16>(remap_base + bone as usize * 2) }.filter(|v| *v >= 0 && i32::from(*v) < active_slots).map(|v| v as usize)
-    };
-    let Some(head_slot) = slot_of(head_idx) else { return };
-    let read3 = |at: usize| unsafe { rd::<[f32; 3]>(at) }.map(|v| Vec3::new(v[0], v[1], v[2]));
-    let (Some(pivot), Some(obj_s), Some(local_s)) = (
-        read3(obj_base + head_slot * 0x30 + 0x10),
-        read3(obj_base + head_slot * 0x30 + 0x20),
-        read3(pose_buf + head_slot * 0x30 + 0x20),
-    ) else {
-        return;
-    };
-    // Closer to its own size than to the scaled one: this pass has been here already.
-    if (obj_s.x - local_s.x).abs() < (obj_s.x - local_s.x * s).abs() {
-        return;
-    }
-    let mouth = (0..total_bones)
-        .contains(&mouth_idx)
-        .then(|| slot_of(mouth_idx).and_then(|m| read3(obj_base + m * 0x30 + 0x10)))
-        .flatten()
-        .map(|m| pivot.add(m.sub(pivot).scale(1.0 / s)));
-    let turn = mouth.and_then(|m| tilt(m.sub(pivot)).map(|q| (m, q)));
-    let mut under = [false; MAX_BONES];
-    for bone in head_idx..total_bones {
-        let parent = unsafe { get_bone_parent(bone, part0_count, part0_parents, extra_parents) };
-        if bone != head_idx && !(parent >= head_idx && parent < bone && under[parent as usize]) {
-            continue;
+/// A bone of a body that is being resized: rotation and offset as the clip has them, and as they were written.
+#[derive(Clone, Copy)]
+struct KeptBone {
+    orig: [f32; 8],
+    wrote: [f32; 8],
+}
+
+/// A body with longer or shorter limbs. The bones themselves are moved, not the finished matrices: strand hair,
+/// lashes and brows are placed from the bones, and stay behind when only the matrices change.
+pub(crate) struct Resized {
+    /// Bones between the ground and head, hands and feet; `true` when nothing is above it.
+    bones: Vec<(i32, bool)>,
+    kept: Vec<Option<KeptBone>>,
+    head: i32,
+    mouth: i32,
+}
+
+/// Every bone from `ends` up to the root, parents first.
+fn limbs(ends: &[i32], parent_of: impl Fn(i32) -> i32) -> Vec<(i32, bool)> {
+    let mut out = Vec::new();
+    for &end in ends {
+        let mut bone = end;
+        while bone >= 0 && out.len() < 256 && !out.iter().any(|&(b, _)| b == bone) {
+            let parent = parent_of(bone);
+            out.push((bone, parent < 0));
+            bone = parent;
         }
-        under[bone as usize] = true;
-        let Some(slot) = slot_of(bone) else { continue };
-        let at = obj_base + slot * 0x30;
-        let (Some(t), Some(sc)) = (read3(at + 0x10), read3(at + 0x20)) else { continue };
-        let mut t = pivot.add(t.sub(pivot).scale(1.0 / s));
-        let sc = sc.scale(1.0 / s);
-        if let (Some((m, r)), Some(q)) = (turn, unsafe { rd::<[f32; 4]>(at) }) {
-            t = m.add(r.rotate_vec(t.sub(m)));
-            let q = r.mul(Quat::new(q[0], q[1], q[2], q[3])).normalize();
-            unsafe { std::ptr::write_unaligned(at as *mut [f32; 4], [q.x, q.y, q.z, q.w]) };
-        }
+    }
+    out.sort_unstable();
+    out
+}
+
+/// Offset of a bone in a body `s` times its size whose feet, `height` below the origin, stay on the ground.
+fn resized_offset(offset: [f32; 3], is_top: bool, s: f32, height: f32) -> [f32; 3] {
+    let lift = if is_top { height * (s - 1.0) } else { 0.0 };
+    [offset[0] * s, offset[1] * s, offset[2] * s + lift]
+}
+
+/// What the clip wants now: what is there, unless that is still what was written here.
+fn clip_values(there: [f32; 8], kept: Option<KeptBone>) -> [f32; 8] {
+    let Some(k) = kept else { return there };
+    let mut out = there;
+    if there[..4] == k.wrote[..4] {
+        out[..4].copy_from_slice(&k.orig[..4]);
+    }
+    if there[4..] == k.wrote[4..] {
+        out[4..].copy_from_slice(&k.orig[4..]);
+    }
+    out
+}
+
+/// Where the pose of a skeleton lies.
+struct PoseView {
+    pose: usize,
+    slots: i32,
+    part0: i32,
+    total: i32,
+    parents0: usize,
+    parents1: usize,
+}
+
+impl PoseView {
+    unsafe fn of(skel: usize) -> Option<Self> {
         unsafe {
-            std::ptr::write_unaligned((at + 0x10) as *mut [f32; 3], [t.x, t.y, t.z]);
-            std::ptr::write_unaligned((at + 0x20) as *mut [f32; 3], [sc.x, sc.y, sc.z]);
+            let pose = rd::<usize>(skel).filter(|&p| is_valid_ptr(p))?;
+            let (part0, total, slots) = (rd::<i32>(skel + 0x1D0)?, rd::<i32>(skel + 0x1D4)?, rd::<i32>(skel + 0x1D8)?);
+            if !(1..=4096).contains(&slots) || !(1..=4096).contains(&total) {
+                return None;
+            }
+            let data = rd::<usize>(skel + 0x18).filter(|&p| is_valid_ptr(p))?;
+            Some(Self { pose, slots, part0, total, parents0: rd::<usize>(data + 0x40)?, parents1: rd::<usize>(skel + 0x198)? })
         }
+    }
+
+    fn parent(&self, bone: i32) -> i32 {
+        unsafe { get_bone_parent(bone, self.part0, self.parents0, self.parents1) }
+    }
+
+    fn slot(&self, bone: i32) -> Option<usize> {
+        if !(0..self.total).contains(&bone) {
+            return None;
+        }
+        let map = self.pose + self.slots as usize * 0x60 + 0x30;
+        unsafe { rd::<i16>(map + bone as usize * 2) }.filter(|v| (0..self.slots).contains(&i32::from(*v))).map(|v| v as usize)
+    }
+
+    /// Rotation and offset relative to the parent bone.
+    fn local(&self, bone: i32) -> Option<usize> {
+        self.slot(bone).map(|s| self.pose + s * 0x30)
+    }
+
+    /// Rotation, position and scale within the body.
+    fn object(&self, bone: i32) -> Option<(Quat, Vec3, Vec3)> {
+        let at = self.pose + self.slots as usize * 0x30 + 0x30 + self.slot(bone)? * 0x30;
+        let m = unsafe { rd::<[f32; 12]>(at) }?;
+        Some((Quat::new(m[0], m[1], m[2], m[3]), Vec3::new(m[4], m[5], m[6]), Vec3::new(m[8], m[9], m[10])))
     }
 }
 
+impl Resized {
+    pub(crate) unsafe fn new(skel: usize, head: i32, mouth: i32, hands_and_feet: &[i32]) -> Option<Self> {
+        let view = unsafe { PoseView::of(skel) }?;
+        let ends: Vec<i32> = [head].iter().chain(hands_and_feet).copied().filter(|&b| b >= 0).collect();
+        let bones = limbs(&ends, |b| view.parent(b));
+        let kept = vec![None; bones.len()];
+        (head >= 0 && !bones.is_empty()).then_some(Self { bones, kept, head, mouth })
+    }
+
+    /// Gives the body `s` times its size, right after the engine has posed it, and turns the head by
+    /// `tilt(head to mouth)` around the mouth. With `s` = 1 and no turn everything is back as it was.
+    pub(crate) unsafe fn apply(&mut self, skel: usize, s: f32, height: f32, tilt: impl Fn(Vec3) -> Option<Quat>) {
+        let Some(view) = (unsafe { PoseView::of(skel) }) else { return };
+        let mut changed = false;
+        for (&(bone, is_top), kept) in self.bones.iter().zip(&mut self.kept) {
+            let Some(at) = view.local(bone) else { continue };
+            let Some(there) = (unsafe { rd::<[f32; 8]>(at) }) else { continue };
+            let orig = clip_values(there, *kept);
+            let mut wrote = orig;
+            wrote[4..7].copy_from_slice(&resized_offset([orig[4], orig[5], orig[6]], is_top, s, height));
+            if wrote != there {
+                unsafe { std::ptr::write_unaligned(at as *mut [f32; 8], wrote) };
+                changed = true;
+            }
+            *kept = Some(KeptBone { orig, wrote });
+        }
+        if changed {
+            let _ = unsafe { rebuild_object_matrices_range(skel, 0, view.total) };
+        }
+        unsafe { self.turn_head(skel, &view, tilt) };
+    }
+
+    unsafe fn turn_head(&mut self, skel: usize, view: &PoseView, tilt: impl Fn(Vec3) -> Option<Quat>) {
+        let Some(i) = self.bones.iter().position(|&(b, _)| b == self.head) else { return };
+        let (Some((hq, hp, _)), Some((_, mouth, _))) = (view.object(self.head), view.object(self.mouth)) else { return };
+        let Some((pq, pp, ps)) = view.object(view.parent(self.head)) else { return };
+        let Some(turn) = tilt(mouth.sub(hp)) else { return };
+        let (Some(at), Some(kept)) = (view.local(self.head), self.kept[i].as_mut()) else { return };
+        if ps.x.abs() < 0.1 || ps.y.abs() < 0.1 || ps.z.abs() < 0.1 {
+            return;
+        }
+        let q = pq.conj().mul(turn.mul(hq)).normalize();
+        let p = pq.conj().rotate_vec(mouth.add(turn.rotate_vec(hp.sub(mouth))).sub(pp));
+        kept.wrote = [q.x, q.y, q.z, q.w, p.x / ps.x, p.y / ps.y, p.z / ps.z, kept.orig[7]];
+        unsafe { std::ptr::write_unaligned(at as *mut [f32; 8], kept.wrote) };
+        let _ = unsafe { rebuild_object_matrices_range(skel, self.head, view.total) };
+    }
+}
 /// Exact replica of `0x144DA5740`'s object-matrix rebuild pass over `start_bone..end_bone`.
 /// Unlike `0x144DA4DB0` (`crSkeleton::Update`), this uses `0x144DA5A50` parent indices and
 /// properly handles `parent_slot == -1` via `RVA_COMPUTE_BONE_OBJ` (`0x144DA5AE0`) so no
@@ -7159,7 +7239,6 @@ pub extern "system" fn hook_pose_update(skel: usize, frame_data: usize, map: usi
         }
     }
 
-    unsafe { crate::fit::before_update(skel) };
     let orig_pose = ORIG_POSE_UPDATE.load(Ordering::Acquire);
     if orig_pose != 0 {
         let f: extern "system" fn(usize, usize, usize) = unsafe { std::mem::transmute(orig_pose) };
@@ -7200,7 +7279,6 @@ pub extern "C" fn hook_skel_update(skel: usize) {
         }
     }
 
-    unsafe { crate::fit::before_update(skel) };
     let orig_addr = ORIG_SKEL_UPDATE.load(Ordering::Acquire);
     if orig_addr != 0 {
         let orig: extern "C" fn(usize) = unsafe { std::mem::transmute(orig_addr) };
@@ -7287,17 +7365,20 @@ pub extern "system" fn hook_update_groom_bbox(
         orig(groom, out_bbox, skel, lod, expand);
     }
 
-    if !ACTIVE.load(Ordering::Acquire)
-        || !is_valid_ptr(groom)
-        || !is_valid_ptr(out_bbox as usize)
-        || !is_valid_ptr(skel)
-    {
+    if !is_valid_ptr(groom) || !is_valid_ptr(out_bbox as usize) || !is_valid_ptr(skel) {
+        return;
+    }
+    // A couple moment resizes the two outside of a scene: their hair needs the same care.
+    let resized = if ACTIVE.load(Ordering::Acquire) { None } else { crate::fit::whose_hair(skel) };
+    if resized.is_none() && !ACTIVE.load(Ordering::Acquire) {
         return;
     }
 
     let a0 = ACTOR_SKEL[0].load(Ordering::Relaxed);
     let a1 = ACTOR_SKEL[1].load(Ordering::Relaxed);
-    let mut actor_idx: Option<usize> = if skel == a0 && a0 != 0 {
+    let mut actor_idx: Option<usize> = if let Some((i, _)) = resized {
+        Some(i)
+    } else if skel == a0 && a0 != 0 {
         Some(0)
     } else if skel == a1 && a1 != 0 {
         Some(1)
@@ -7331,7 +7412,7 @@ pub extern "system" fn hook_update_groom_bbox(
         }
     }
     let Some(idx) = actor_idx else { return };
-    let actor_skel = ACTOR_SKEL[idx].load(Ordering::Relaxed);
+    let actor_skel = if resized.is_some() { skel } else { ACTOR_SKEL[idx].load(Ordering::Relaxed) };
     if !is_valid_ptr(actor_skel) {
         return;
     }
@@ -7343,7 +7424,7 @@ pub extern "system" fn hook_update_groom_bbox(
     }
 
     let orig_box = unsafe { out_bbox.read_unaligned() };
-    let head_idx = ACTOR_HEAD_IDX[idx].load(Ordering::Relaxed);
+    let head_idx = resized.map_or_else(|| ACTOR_HEAD_IDX[idx].load(Ordering::Relaxed), |(_, head)| head);
     let head_t = unsafe { read_bone_obj_translation(actor_skel, head_idx) };
 
     // Resolve groom LOD asset pointer (same as 0x144EDDE11 / 0x145423820).
@@ -7498,7 +7579,7 @@ pub extern "system" fn hook_smh_build_sim_dispatch(groom: usize, out_dispatch: *
     if !is_valid_ptr(groom) || !is_valid_ptr(out_dispatch as usize) {
         return;
     }
-    if ACTIVE.load(Ordering::Acquire) {
+    if ACTIVE.load(Ordering::Acquire) || crate::fit::is_on() {
         if let Some(actor_idx) = find_active_groom_actor(groom) {
             let (f_e8, f_ea, col_ab) = unsafe {
                 let e8 = out_dispatch.add(0xE8).read();
@@ -7638,6 +7719,50 @@ pub extern "system" fn hook_secmo_init_node_flags(ctx: usize, node: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_resized_body_is_the_same_body_seen_from_the_ground() {
+        // Root, pelvis, spine, neck, head, and a face bone that is not one of the limbs.
+        let parent = |b: i32| [-1, 0, 1, 2, 3, 4][b as usize];
+        let bones = limbs(&[4], parent);
+        assert_eq!(bones, [(0, true), (1, false), (2, false), (3, false), (4, false)]);
+        let local = [[0.0, 0.0, 0.0], [0.01, 0.0, -0.02], [0.0, 0.02, 0.30], [0.0, -0.05, 0.25], [0.0, 0.03, 0.12]];
+        let (s, height) = (1.07f32, 0.94f32);
+        let (mut was, mut is) = ([0.0f32; 3], [0.0f32; 3]);
+        for (l, &(_, is_top)) in local.iter().zip(&bones) {
+            let r = resized_offset(*l, is_top, s, height);
+            for a in 0..3 {
+                was[a] += l[a];
+                is[a] += r[a];
+            }
+            // Every height over the ground is `s` times what it was.
+            assert!((is[2] + height - s * (was[2] + height)).abs() < 1e-5);
+            assert!((is[0] - s * was[0]).abs() < 1e-6 && (is[1] - s * was[1]).abs() < 1e-6);
+        }
+        assert_eq!(resized_offset(local[2], false, 1.0, height), local[2]);
+    }
+
+    #[test]
+    fn limbs_share_their_way_up() {
+        // 0 root, 1 pelvis, 2 spine, 3 neck, 4 head, 5 and 6 arm, 7 leg.
+        let parent = |b: i32| [-1, 0, 1, 2, 3, 2, 5, 1][b as usize];
+        let bones: Vec<i32> = limbs(&[4, 6, 7], parent).iter().map(|b| b.0).collect();
+        assert_eq!(bones, [0, 1, 2, 3, 4, 5, 6, 7]);
+        assert!(limbs(&[], parent).is_empty());
+    }
+
+    #[test]
+    fn a_bone_the_engine_left_alone_is_not_resized_twice() {
+        let orig = [0.0, 0.0, 0.0, 1.0, 0.1, 0.2, 0.3, 0.0];
+        let wrote = [0.0, 0.0, 0.0, 1.0, 0.107, 0.214, 0.321, 0.0];
+        let kept = Some(KeptBone { orig, wrote });
+        assert_eq!(clip_values(wrote, kept), orig, "nobody touched it since");
+        let posed = [0.0, 0.7, 0.0, 0.7, 0.15, 0.2, 0.3, 0.0];
+        assert_eq!(clip_values(posed, kept), posed, "a new pose");
+        let turned = [0.0, 0.7, 0.0, 0.7, 0.107, 0.214, 0.321, 0.0];
+        assert_eq!(clip_values(turned, kept), [0.0, 0.7, 0.0, 0.7, 0.1, 0.2, 0.3, 0.0], "only turned since");
+        assert_eq!(clip_values(posed, None), posed);
+    }
 
     #[test]
     fn breast_spring_bounces_and_settles_cleanly() {

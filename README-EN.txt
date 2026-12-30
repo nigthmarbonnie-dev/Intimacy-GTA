@@ -1,7 +1,5 @@
-﻿INTIMACY BETA 0.5 for VODKA
-===========================
-
-Build number inside the mod and in its log: 1.2.3.
+﻿INTIMACY 1.3.4 for VODKA
+========================
 
 A mod for GTA VI running through VODKA. 18+: explicit scenes between adult
 characters. Adults only.
@@ -51,7 +49,7 @@ PROBLEMS
 Look at logs\intimacy.log in the VODKA folder.
 - No file: the DLLs are not next to vodka.exe, or an antivirus removed them.
 - "entry-byte check failed": another game version or another mod in the way.
-- "46/46 hooks placed": the mod is loaded.
+- "47/47 hooks placed" (both numbers the same): the mod is loaded.
 If the game crashes, take the other mods out of the mods folder and try again.
 
 

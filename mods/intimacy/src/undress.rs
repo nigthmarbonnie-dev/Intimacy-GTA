@@ -38,6 +38,15 @@ const RVA_GET_PED_FLAGS: usize = 0x04EF_6280;
 const RVA_GET_REQ_INFO: usize = 0x04E5_9150;
 const RVA_REQ_ALLOC: usize = 0x01AD_8D40;
 const RVA_REQ_INIT: usize = 0x01AA_B2B0;
+/// The outfit store's own lock (it nests), and what the game does with a request slot while holding it:
+/// empty it, fill it with the pieces of a look, get at it, give it back.
+const RVA_OUTFIT_LOCK: usize = 0x0789_5AB8;
+const RVA_REQ_EMPTY: usize = 0x0277_50B0;
+const RVA_REQ_FROM_LOOK: usize = 0x0277_5560;
+const RVA_REQ_SLOT: usize = 0x0277_2490;
+const RVA_REQ_FREE: usize = 0x01AD_8A70;
+/// Pieces in a request slot: `u32` count, then a pointer to `{ item, variant }`.
+const REQ_PIECES_OFF: usize = 0x4C;
 const RVA_REQ_ATTACH: usize = 0x01AD_8A60;
 const RVA_REQ_REMOVE: usize = 0x0277_7040;
 const RVA_REQ_ADD: usize = 0x01D8_E120;
@@ -296,7 +305,7 @@ fn clear_all_outfit_locked_peds() {
 }
 
 #[inline]
-fn is_outfit_locked_ped(ped: usize) -> bool {
+pub fn is_outfit_locked_ped(ped: usize) -> bool {
     ped != 0
         && (OUTFIT_LOCKED_PEDS[0].load(Ordering::Acquire) == ped
             || OUTFIT_LOCKED_PEDS[1].load(Ordering::Acquire) == ped)
@@ -672,11 +681,17 @@ const ITEM_FR1_NIPPLES: u32 = 0xC4A5_0FF5;
 const ITEM_MANDY_BODYUPPERS: u32 = 0x806B_7D17;
 const ITEM_MANDY_BODYLOWERS: u32 = 0x2D33_8191;
 /// Local fix: slot `joaat("heads")` and the heads of the women told apart by their body items.
-const SLOT_HEADS: u32 = 0x378A_D10C;
+pub const SLOT_HEADS: u32 = 0x378A_D10C;
+/// Slots `hats`, `helmets` and `bandanas`.
+pub const HEADWEAR_SLOTS: [u32; 3] = [0x9925_C067, 0x119F_1244, 0xB8F8_D0AE];
 const ITEM_MANDY_HEAD: u32 = 0xDA41_B1AE;
 const ITEM_VICKI_HEAD: u32 = 0xE76E_E9CC;
 /// Lucia's own heads (`packs.rpf@63b7010`); all three are in `FEMALE_HEAD_SKIN_TABLE` too.
 const LUCIA_HEADS: [u32; 3] = [0x144E_6EE3, 0xA4EE_28A8, 0xABC6_37DA];
+
+pub fn is_lucias_head(item: u32) -> bool {
+    LUCIA_HEADS.contains(&item)
+}
 const ITEM_VICKI_BODYUPPERS: u32 = 0x0E90_6361;
 const ITEM_VICKI_BODYLOWERS: u32 = 0x322B_75C7;
 /// Lucia's `fr1` female genitals (`packs.rpf@63b7010`, lower diffuse `0x684784bdaaf9dd3c`, exact match to Lucia's `bodylowers`).
@@ -862,6 +877,11 @@ static STATE: Mutex<DressState> = Mutex::new(DressState {
 
 /// Reads all worn clothing/body pieces on `ped` (works for both player and NPC peds).
 pub fn worn_pieces(ped: usize) -> Vec<Piece> {
+    worn_records(ped).into_iter().map(|(_, p)| p).collect()
+}
+
+/// The same with the address of the record that holds each piece.
+fn worn_records(ped: usize) -> Vec<(usize, Piece)> {
     let b = base();
     let mut out = Vec::new();
     if b == 0 || !is_ped_live(ped) {
@@ -884,13 +904,68 @@ pub fn worn_pieces(ped: usize) -> Vec<Piece> {
         let count = rd::<u32>(v + 0x160).unwrap_or(0).min(400) as usize;
         for i in 0..count {
             let Some(page) = rd::<usize>(v + 0x168 + (i / 3) * 8) else { break };
-            let Some(item) = rd::<usize>(page + (i % 3) * 0x28 + 8) else { continue };
+            let record = page + (i % 3) * 0x28;
+            let Some(item) = rd::<usize>(record + 8) else { continue };
             if let Some(w) = rd::<[u32; 4]>(item) {
-                out.push(Piece { item: w[0], variant: w[1], slot: w[3] });
+                out.push((record, Piece { item: w[0], variant: w[1], slot: w[3] }));
             }
         }
     }
     out
+}
+
+/// Texture the piece worn in `slot` is drawn with, and whether it belongs to a look put together from single
+/// pieces (a protagonist's clothes), not to one that comes ready made.
+pub fn worn_texture(ped: usize, slot: u32) -> Option<(u64, bool)> {
+    let (record, _) = worn_records(ped).into_iter().find(|(_, p)| p.slot == slot)?;
+    unsafe {
+        let drawn = rd::<usize>(record).filter(|&p| is_valid_ptr(p))?;
+        let item = rd::<usize>(record + 8).filter(|&p| is_valid_ptr(p))?;
+        Some((rd::<u64>(drawn + 0x18)?, rd::<u32>(item + 0x14)? == 1))
+    }
+}
+
+/// Size of one variant in the item table.
+const ITEM_VARIANT_SIZE: usize = 0xB8;
+
+/// Where the game notes mesh and textures of an item: `{ variant, -, mesh, texture, .. }`, 64 bit each. An item
+/// without variants of its own takes them from the one it is derived from.
+unsafe fn item_files_locked(mut item: u32) -> Option<usize> {
+    let b = base();
+    if b == 0 {
+        return None;
+    }
+    let item_def: extern "win64" fn(u32, u32) -> usize = unsafe { std::mem::transmute(b + RVA_ITEM_DEF) };
+    for _ in 0..4 {
+        let def = Some(item_def(0, item)).filter(|&d| is_valid_ptr(d))?;
+        // { item, derived from, -, number of variants, variants }
+        let [id, parent, _, variants] = unsafe { rd::<[u32; 4]>(def) }?;
+        let list = unsafe { rd::<usize>(def + 0x10) }?;
+        if id != item || variants > 256 {
+            return None;
+        }
+        let found = (0..variants as usize)
+            .map(|i| list + i * ITEM_VARIANT_SIZE)
+            .find(|&at| is_valid_ptr(list) && unsafe { rd::<u32>(at) } == Some(BASE_VARIANT));
+        if found.is_some() {
+            return found;
+        }
+        item = parent;
+    }
+    None
+}
+pub unsafe fn item_texture_locked(item: u32) -> Option<u64> {
+    unsafe { item_files_locked(item).and_then(|at| rd::<u64>(at + 0x10)).filter(|&t| t != 0) }
+}
+
+/// From now on `item` is drawn with `texture` when it is put on. Returns the one it had.
+pub unsafe fn set_item_texture_locked(item: u32, texture: u64) -> Option<u64> {
+    unsafe {
+        let at = item_files_locked(item)?;
+        let old = rd::<u64>(at + 0x10).filter(|&t| t != 0)?;
+        std::ptr::write_unaligned((at + 0x10) as *mut u64, texture);
+        Some(old)
+    }
 }
 
 /// Variant as clothing requests want it (`0` means the base variant).
@@ -2348,9 +2423,15 @@ fn pump_one_locked(now_ms: u64, allow_entity_cmds: bool) {
     for mc in modal_cmds {
         match mc {
             ModalCmd::Open { title, body, accept, option, back } => {
-                let handle = unsafe { post_modal_dialog_locked(title, body, accept, option, back) };
+                let own = unsafe { crate::choice::open_locked(title, body, accept, option, back, now_ms) };
+                let handle = if own {
+                    crate::choice::HANDLE
+                } else {
+                    unsafe { post_modal_dialog_locked(title, body, accept, option, back) }
+                };
                 crate::native_ui::on_modal_posted(handle);
             }
+            ModalCmd::Dismiss { handle: crate::choice::HANDLE } => unsafe { crate::choice::close_locked() },
             ModalCmd::Dismiss { handle } => unsafe {
                 dismiss_modal_dialog_locked(handle);
             },
@@ -2765,6 +2846,10 @@ pub extern "win64" fn hook_req_apply(ped: usize, req_id: u32, cb_ok: usize, cb_f
 /// there. That hook replaces outfits by its own rules (always, with its wardrobe setting off), so
 /// Intimacy's own requests that undress Lucia go straight to the game.
 static DIRECT_APPLY_OUTFIT: AtomicUsize = AtomicUsize::new(0);
+static DIRECT_BUILD_PED: AtomicUsize = AtomicUsize::new(0);
+pub static ORIG_BUILD_PED: AtomicUsize = AtomicUsize::new(0);
+/// Head, upper and lower body of whoever plays in Lucia's place, as last seen on her.
+static STAND_IN: Mutex<Option<[u32; 3]>> = Mutex::new(None);
 
 /// Whether `found` is how Protagonist Swap's `hook_entry` leaves an entry: `jmp rel32`, then `nop`
 /// over the rest of the displaced bytes. Everything past them is then untouched.
@@ -2780,31 +2865,148 @@ fn direct_entry_code(entry: &[u8], resume: usize) -> Vec<u8> {
     code
 }
 
-/// Called once, before Intimacy places its own hooks. The swap mod itself checks the 19 bytes it covers.
+/// Called once, before Intimacy places its own hooks. The swap mod itself checks the bytes it covers.
 pub fn prepare_direct_apply_outfit(base: usize) {
+    if let Some(f) = unsafe { past_the_swap(base + crate::rva::RVA_APPLY_OUTFIT, crate::rva::ENTRY_APPLY_OUTFIT) } {
+        DIRECT_APPLY_OUTFIT.store(f, Ordering::Release);
+        tracing::info!("intimacy[localfix]: character-swap hook found on APPLY_OUTFIT; own undress requests on Lucia go past it");
+    }
+    if let Some(f) = unsafe { past_the_swap(base + crate::rva::RVA_BUILD_PED, crate::rva::ENTRY_BUILD_PED) } {
+        DIRECT_BUILD_PED.store(f, Ordering::Release);
+        tracing::info!("intimacy/wardrobe: character-swap hook found on BUILD_PED; bought clothes go past it");
+    }
+}
+
+/// Whether a character swap is there whose rules bought clothes have to get past.
+pub fn is_swap_there() -> bool {
+    DIRECT_BUILD_PED.load(Ordering::Acquire) != 0
+}
+
+/// The game's own function at `target`, without the hook a swap mod has put in front of it.
+unsafe fn past_the_swap(target: usize, entry: &[u8]) -> Option<usize> {
     use windows_sys::Win32::System::Memory::{
         MEM_COMMIT, MEM_RESERVE, PAGE_EXECUTE_READ, PAGE_READWRITE, VirtualAlloc, VirtualProtect,
     };
-    let entry = crate::rva::ENTRY_APPLY_OUTFIT;
-    let target = base + crate::rva::RVA_APPLY_OUTFIT;
     let found = unsafe { std::slice::from_raw_parts(target as *const u8, entry.len()) };
     if !is_nop_padded_jump(found) {
-        return;
+        return None;
     }
     let code = direct_entry_code(entry, target + entry.len());
     unsafe {
         let page = VirtualAlloc(std::ptr::null(), 0x1000, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
         if page.is_null() {
-            return;
+            return None;
         }
         std::ptr::copy_nonoverlapping(code.as_ptr(), page.cast::<u8>(), code.len());
         let mut old = 0u32;
-        if VirtualProtect(page, 0x1000, PAGE_EXECUTE_READ, &mut old) == 0 {
-            return;
-        }
-        DIRECT_APPLY_OUTFIT.store(page as usize, Ordering::Release);
+        (VirtualProtect(page, 0x1000, PAGE_EXECUTE_READ, &mut old) != 0).then_some(page as usize)
     }
-    tracing::info!("intimacy[localfix]: character-swap hook found on APPLY_OUTFIT; own undress requests on Lucia go past it");
+}
+
+/// Slots of the body pieces that say whose body an outfit is made for: head, upper and lower body.
+const BODY_SLOTS: [u32; 3] = [SLOT_HEADS, 0x3817_131D, 0x4492_5BFD];
+/// Low half of a look's kind byte for an outfit put together from single pieces: the wardrobe, the shops.
+const LOOK_KIND_COMPOSED: u8 = 3;
+
+/// `(item, variant)` of everything in the outfit behind a look descriptor.
+unsafe fn look_pieces(look: usize) -> Option<Vec<(u32, u32)>> {
+    let b = base();
+    if b == 0 || !is_valid_ptr(look) {
+        return None;
+    }
+    unsafe {
+        let mut copy = [rd::<u32>(look)?, rd::<u32>(look + 4)?, rd::<u32>(look + 8)?, 0];
+        let lock: extern "win64" fn(usize) = std::mem::transmute(b + RVA_LOCK);
+        let unlock: extern "win64" fn(usize) = std::mem::transmute(b + RVA_UNLOCK);
+        let alloc: extern "win64" fn(*mut u32, *mut [u8; 24], u8) = std::mem::transmute(b + RVA_REQ_ALLOC);
+        let empty: extern "win64" fn(u32) = std::mem::transmute(b + RVA_REQ_EMPTY);
+        let fill: extern "win64" fn(u32, *mut [u32; 4], usize, usize) = std::mem::transmute(b + RVA_REQ_FROM_LOOK);
+        let slot: extern "win64" fn(u32) -> usize = std::mem::transmute(b + RVA_REQ_SLOT);
+        let free: extern "win64" fn(u32) = std::mem::transmute(b + RVA_REQ_FREE);
+        lock(b + RVA_OUTFIT_LOCK);
+        let (mut id, mut made) = (0u32, [0u8; 24]);
+        alloc(&mut id, &mut made, 1);
+        let mut out = None;
+        if id != 0 && id != u32::MAX {
+            empty(id);
+            fill(id, &mut copy, 0, 0);
+            let st = slot(id);
+            if is_valid_ptr(st) {
+                let count = rd::<u32>(st + REQ_PIECES_OFF).unwrap_or(0);
+                let list = rd::<usize>(st + REQ_PIECES_OFF + 4).unwrap_or(0);
+                if (1..=128).contains(&count) && is_valid_ptr(list) {
+                    out = (0..count as usize).map(|i| rd::<[u32; 2]>(list + i * 8).map(|p| (p[0], p[1]))).collect();
+                }
+            }
+            empty(id);
+            free(id);
+        }
+        unlock(b + RVA_OUTFIT_LOCK);
+        out
+    }
+}
+
+/// Whether `look` is an outfit for the body that is worn now, and that body is not Lucia's own: `body` are the
+/// worn pieces of `BODY_SLOTS`, the head first.
+fn is_made_for_body(look: &[(u32, u32)], body: [u32; 3]) -> bool {
+    !LUCIA_HEADS.contains(&body[0]) && body.iter().all(|b| look.iter().any(|(item, _)| item == b))
+}
+
+/// The pieces of `BODY_SLOTS` among `worn`, if all are there.
+fn body_of(worn: &[Piece]) -> Option<[u32; 3]> {
+    let at = |s: u32| worn.iter().find(|p| p.slot == s).map(|p| p.item);
+    Some([at(BODY_SLOTS[0])?, at(BODY_SLOTS[1])?, at(BODY_SLOTS[2])?])
+}
+
+/// Notes whose body Lucia has now. A ped that is only just being made has none yet.
+pub fn note_stand_in(worn: &[Piece]) {
+    if let (Some(body), Ok(mut last)) = (body_of(worn), STAND_IN.try_lock()) {
+        *last = (!LUCIA_HEADS.contains(&body[0])).then_some(body);
+    }
+}
+
+/// A character swap that plays somebody else in Lucia's place refuses an outfit when it shares less than two
+/// thirds of its pieces with that character's usual clothes, and puts those on instead. So the more she buys,
+/// the sooner she loses it. An outfit made for the body she has is hers: it goes on as it is.
+fn is_her_own_outfit(ped: usize, look: usize) -> bool {
+    if !is_lucia_ped(ped) || !is_composed(look) {
+        return false;
+    }
+    let worn = worn_pieces(ped);
+    note_stand_in(&worn);
+    let body = if worn.is_empty() { STAND_IN.lock().ok().and_then(|b| *b) } else { body_of(&worn) };
+    body.is_some_and(|b| unsafe { is_look_for(look, b, ped) })
+}
+
+fn is_composed(look: usize) -> bool {
+    is_valid_ptr(look) && unsafe { rd::<u8>(look + 8) }.is_some_and(|k| k & 0x0F == LOOK_KIND_COMPOSED)
+}
+
+unsafe fn is_look_for(look: usize, body: [u32; 3], ped: usize) -> bool {
+    if LUCIA_HEADS.contains(&body[0]) {
+        return false;
+    }
+    let Some(pieces) = (unsafe { look_pieces(look) }) else { return false };
+    let own = is_made_for_body(&pieces, body);
+    static SAID: AtomicU64 = AtomicU64::new(0);
+    if SAID.fetch_add(1, Ordering::Relaxed) < 40 {
+        tracing::info!("intimacy/wardrobe: outfit of {} pieces for {ped:#x}, made for the body she has: {own}", pieces.len());
+    }
+    own
+}
+
+/// Detour of `BUILD_PED`, only there together with a character swap: an outfit made for the body Lucia had a
+/// moment ago is what she comes back in.
+pub extern "win64" fn hook_build_ped(model: u32, look: usize, by: usize, params: usize, a5: u8) -> usize {
+    let direct = DIRECT_BUILD_PED.load(Ordering::Acquire);
+    let body = STAND_IN.lock().ok().and_then(|b| *b);
+    let own = direct != 0 && is_composed(look) && body.is_some_and(|b| unsafe { is_look_for(look, b, 0) });
+    let f = if own { direct } else { ORIG_BUILD_PED.load(Ordering::Acquire) };
+    if f == 0 {
+        return 0;
+    }
+    let f: extern "win64" fn(u32, usize, usize, usize, u8) -> usize = unsafe { std::mem::transmute(f) };
+    f(model, look, by, params, a5)
 }
 
 /// Detour of `APPLY_OUTFIT(CPed*, const Look12*, u8 mode, ...) -> u8` (`0x142778520`).
@@ -2844,11 +3046,8 @@ pub extern "win64" fn hook_apply_outfit(
     let direct = DIRECT_APPLY_OUTFIT.load(Ordering::Acquire);
     // Only while Intimacy still holds her clothes: a restore empties those lists before it is queued, and
     // goes by the swap's rules again, so a character or outfit picked meanwhile is what she gets.
-    let orig_addr = if direct != 0
-        && ALLOW_OUTFIT_APPLY.with(|c| c.get())
-        && is_lucia_ped(ped)
-        && is_outfit_in_use(ped)
-    {
+    let ours = ALLOW_OUTFIT_APPLY.with(|c| c.get()) && is_lucia_ped(ped) && is_outfit_in_use(ped);
+    let orig_addr = if direct != 0 && (ours || is_her_own_outfit(ped, appearance)) {
         direct
     } else {
         ORIG_APPLY_OUTFIT.load(Ordering::Acquire)
@@ -2877,6 +3076,9 @@ pub extern "win64" fn hook_unlock(mtx: usize) {
         let strip_club_work = crate::strip_club::has_script_work();
         let strangers_work = crate::strangers::has_script_work();
         let kiss_work = crate::kiss::is_active();
+        let choice_work = crate::choice::is_open();
+        let guard_work = crate::guard::has_script_work();
+        let eyes_work = crate::eyes::has_script_work();
         if undress_work
             || bootycall_work
             || fappages_prompt_work
@@ -2886,6 +3088,9 @@ pub extern "win64" fn hook_unlock(mtx: usize) {
             || strip_club_work
             || strangers_work
             || kiss_work
+            || choice_work
+            || guard_work
+            || eyes_work
         {
             let entered = IN_HOOK.with(|f| {
                 if f.get() {
@@ -2922,6 +3127,15 @@ pub extern "win64" fn hook_unlock(mtx: usize) {
                 }
                 if kiss_work {
                     unsafe { crate::kiss::pump_script_thread_locked(crate::now_ms()) };
+                }
+                if guard_work {
+                    unsafe { crate::guard::pump_script_thread_locked(crate::now_ms()) };
+                }
+                if choice_work {
+                    unsafe { crate::choice::pump_locked(crate::now_ms()) };
+                }
+                if eyes_work {
+                    unsafe { crate::eyes::pump_locked(crate::now_ms()) };
                 }
                 IN_HOOK.with(|f| f.set(false));
             }
@@ -3012,6 +3226,23 @@ mod tests {
     }
 
     #[test]
+    fn bought_clothes_are_told_from_somebody_elses_outfit() {
+        // From a player's log: refused with 20 of 32 pieces in common, although it is for her body.
+        let bought: Vec<(u32, u32)> = [0x4110_2F7Bu32, 0xCEA5_AD51, 0x806B_7D17, 0x2D33_8191, 0x55A0_8B23, 0x72C8_3830]
+            .map(|i| (i, BASE_VARIANT))
+            .to_vec();
+        let body = [0x55A0_8B23, 0x806B_7D17, 0x2D33_8191];
+        assert!(is_made_for_body(&bought, body));
+        assert!(!is_made_for_body(&bought[..2], body), "nothing of her body in it");
+        // Lucia as herself: the swap has nothing to say, so neither have we.
+        assert!(!is_made_for_body(&[(LUCIA_HEADS[0], 0), (1, 0), (2, 0)], [LUCIA_HEADS[0], 1, 2]));
+        let piece = |item: u32, slot: u32| Piece { item, variant: BASE_VARIANT, slot };
+        let worn = [piece(7, 1), piece(12, BODY_SLOTS[2]), piece(10, BODY_SLOTS[0]), piece(11, BODY_SLOTS[1])];
+        assert_eq!(body_of(&worn), Some([10, 11, 12]));
+        assert_eq!(body_of(&worn[..3]), None, "a ped still being dressed");
+    }
+
+    #[test]
     fn direct_apply_outfit_only_past_a_nop_padded_hook() {
         let entry = crate::rva::ENTRY_APPLY_OUTFIT;
         assert_eq!(entry.len(), 19);
@@ -3021,6 +3252,11 @@ mod tests {
         assert!(!is_nop_padded_jump(entry), "the game's own bytes: no swap mod, nothing to go past");
         hooked[18] = 0x00;
         assert!(!is_nop_padded_jump(&hooked), "some other hook: leave it alone");
+        // As found in the running game with the swap mod in it.
+        let mut build = vec![0xE9, 0x4B, 0xC0, 0x12, 0xFF];
+        build.resize(crate::rva::ENTRY_BUILD_PED.len(), 0x90);
+        assert_eq!(build.len(), 14);
+        assert!(is_nop_padded_jump(&build));
         let code = direct_entry_code(entry, 0x1_4277_8533);
         assert_eq!(&code[..19], entry);
         assert_eq!(&code[19..25], &[0xFF, 0x25, 0, 0, 0, 0]);

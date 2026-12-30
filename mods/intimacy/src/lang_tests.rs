@@ -46,7 +46,7 @@ fn pester_profiles() {
             ]
             .map(|c| c.to_str().unwrap().to_owned()),
         );
-        v.push(format!("{} is waiting outside {} — go pick her up.", p.display_name, p.pickup_area_name));
+        v.push(format!("{} is standing outside {}. Don't keep her waiting.", p.display_name, p.pickup_area_name));
     }
     check(v);
 }
@@ -127,26 +127,27 @@ fn composed_texts() {
     ];
     let mut v = Vec::new();
     for (n, place, male) in everybody() {
-        let (him, he) = if male { ("him", "he's") } else { ("her", "she's") };
+        let (him, he) = if male { ("him", "He") } else { ("her", "She") };
         let own = crate::guide::in_own_words(place);
         v.extend([
             n.to_uppercase(),
-            format!("{n} is waiting outside {place} — go pick {him} up."),
-            format!("Pick up ~COLOR_MISSION_SIDE~{n}~s~ outside {place}."),
-            format!("Here's my location: I'm outside {own}. Come get me ;)"),
-            format!("+$45 tip from {n}! (Cash: $1200)"),
-            format!("{n} paid you +$300 (Cash: $1200)"),
-            format!("{n} couldn't make it right now — try again."),
-            format!("{n} couldn't make it right now — try another listing."),
-            format!("{n} just got to your place — {he} heading in."),
-            format!("{n} just pulled up outside your place — {he} heading over."),
-            format!("{n} is coming with you — take {him} back to your place."),
-            format!("You left {n} behind."),
-            format!("Paid {n} $300 — {he} heading home. Hit {him} up again anytime."),
-            format!("{n} is heading home. Hit {him} up again anytime."),
-            format!("{n} leans in close. How do you want to spend time with {him}?"),
+            format!("{n} is standing outside {place}. Don't keep {him} waiting."),
+            format!("Drive to {place}: ~COLOR_MISSION_SIDE~{n}~s~ is waiting for you."),
+            format!("Dropping you a pin: I'm outside {own}. Hurry up, I look too good to stand here alone ;)"),
+            format!("{n} throws in another $45! (On you: $1200)"),
+            format!("{n} hands you $300 (On you: $1200)"),
+            format!("{n} got held up. Give it another go in a bit."),
+            format!("{n} got held up. Have a look at somebody else's page."),
+            format!("{n} is here. {he} lets {him}self in."),
+            format!("{n} has just parked out front. Give {him} a second."),
+            format!("{n} is with you now. Show {him} around or take {him} home."),
+            format!("{n} lost sight of you and gave up."),
+            format!("{n} counts $300, winks and heads home. {he}'d come again."),
+            if him == "him" { format!("{n} gives you a nod and heads home. You have his number.") } else { format!("{n} kisses you on the cheek and heads home. You have her number.") },
+            format!("Aim at {him} to choose what to do together."),
+            format!("{n} takes your hand and waits for you to decide. What will it be with {him}?"),
             format!("Spend Time With {n}"),
-            format!("Send {n} Home"),
+            format!("Send {n} Home (hold)"),
             format!("Kiss {n}"),
             format!("Hug {n}"),
             format!("Dance with {n}"),
@@ -160,18 +161,18 @@ fn composed_texts() {
         v.extend(things.map(|t| format!("Use {} with {n}", t.prompt_noun())));
         if male {
             v.extend([
-                format!("{n} headed out happy — open Slut Hub anytime to take another client."),
-                format!("{n} headed home. Open Slut Hub anytime to take another client."),
-                format!("{n} is ready on your couch. Give him a private lap dance or jump straight into a full VIP session:"),
-                format!("{n} is ready for a private show at your place. Twerk & strip for cash tips, or start a full VIP session:"),
-                format!("{n} spotted you and is pulling up!"),
+                format!("{n} leaves with a grin. The next one is waiting on Slut Hub."),
+                format!("{n} calls it a night. The next one is waiting on Slut Hub."),
+                format!("{n} has made himself comfortable on your couch. Just a dance, or the whole VIP evening?"),
+                format!("{n} has cash in hand and nowhere to be. A private show for tips, or the whole VIP evening?"),
+                format!("Brake lights! {n} is stopping for you."),
             ]);
             for req in [PoleShow, LapDance, FullVip].map(|k| k.short_label()).into_iter().chain(["VIP Incall"]) {
                 v.extend([
-                    format!("Head back to your Crosstown apartment — {n} will meet you there for {req} (+$300)."),
-                    format!("{n} just got to your place for {req} (+$300)!"),
-                    format!("{n} is here at your place for {req} (+$300)!"),
-                    format!("{n} met you outside — bring him inside your apartment for {req} (+$300)!"),
+                    format!("Get back to your Crosstown apartment. {n} is on the way for {req} (+$300)."),
+                    format!("{n} is at your door for {req} (+$300). Showtime!"),
+                    format!("{n} is already inside, here for {req} (+$300)."),
+                    format!("{n} caught you downstairs. Take him up to your apartment for {req} (+$300)."),
                     format!("{n} wants a {req} at your apartment (+$300). Open Slut Hub on your phone to accept!"),
                 ]);
             }
@@ -179,12 +180,12 @@ fn composed_texts() {
     }
     v.extend(
         [
-            "Client paid you +$80 (Cash: $1200)",
-            "Clocked out! Earned $450 ($120 tips, 2 dances, 1 VIP)",
-            "+$20 tip from the crowd! (Shift Tips: $60 | Cash: $1200)",
-            "Earned +$150 (Cash: $1200)",
-            "Deal agreed ($200, Naked). Follow him back to his car!",
-            "Deal agreed ($200, Keep Outfit). Follow him back to his car!",
+            "He leaves $80 on the seat (On you: $1200)",
+            "That's a wrap! $450 tonight (tips $120, dances 2, VIP 1)",
+            "The crowd throws $20! (Tonight: $60 | On you: $1200)",
+            "$150 for you (On you: $1200)",
+            "He says yes: $200, Naked. His car is this way!",
+            "He says yes: $200, Keep Outfit. His car is this way!",
             "Car Session (Keep Outfit) - $200",
             "Car Session (Naked) - $350",
             "Standard Lap Dance - $250",

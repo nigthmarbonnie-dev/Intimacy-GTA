@@ -101,6 +101,9 @@ const PROMPT_ID_FLIRT: u64 = 0x0000_0000_BEBE_520A;
 const PROMPT_ID_GREET: u64 = 0x0000_0000_BEBE_520B;
 const PROMPT_ID_ANTAGONIZE: u64 = 0x0000_0000_BEBE_520C;
 const PROMPT_ID_SET_MARKER: u64 = 0x0000_0000_BEBE_520D;
+const PROMPT_ID_ANSWER_1: u64 = 0x0000_0000_BEBE_520E;
+const PROMPT_ID_ANSWER_2: u64 = 0x0000_0000_BEBE_520F;
+const PROMPT_ID_ANSWER_3: u64 = 0x0000_0000_BEBE_5210;
 
 const UIPROMPT_SIZE: usize = 0xD00;
 /// `CUiPrompt::m_controls` (`ControlEntry[4]` at `+0x30..+0x3F`, `count: i32` at `+0x40`),
@@ -183,6 +186,8 @@ struct PromptSlot {
     /// Requires observing the bound control released at least once after becoming visible so holding
     /// `F`/`Y` to exit a vehicle near Mandy never accidentally fires the prompt on frame 1.
     armed_release: bool,
+    /// Since when the button is held, for a prompt that has to be held.
+    held_since_ms: u64,
     last_text: String,
     /// The language `last_text` was shown in.
     last_lang: Option<bbc_mods::i18n::Lang>,
@@ -198,7 +203,7 @@ struct PromptSlot {
 struct PromptManager {
     init_attempted: bool,
     prologues_ok: bool,
-    slots: [PromptSlot; 13],
+    slots: [PromptSlot; 16],
 }
 
 impl PromptManager {
@@ -212,6 +217,7 @@ impl PromptManager {
                     visible: false,
                     prev_pressed: false,
                     armed_release: false,
+                    held_since_ms: 0,
                     last_text: String::new(),
                     last_lang: None,
                     last_pad_bind: None,
@@ -219,7 +225,7 @@ impl PromptManager {
                     ctrl_count: 1,
                     pad_matched: true,
                 }
-            }; 13],
+            }; 16],
         }
     }
 }
@@ -463,6 +469,9 @@ fn ensure_initialized(mgr: &mut PromptManager, base: usize) -> bool {
             (10, PROMPT_ID_GREET, SECONDARY_X_HASHES, "Greet", 0),
             (11, PROMPT_ID_ANTAGONIZE, &[("INPUT_CONTEXT_A", 0x5181_713D)][..], "Antagonize", 1),
             (12, PROMPT_ID_SET_MARKER, SECONDARY_X_HASHES, "Set Marker", 0),
+            (13, PROMPT_ID_ANSWER_1, &[("INPUT_CONTEXT_A", 0x5181_713D)][..], "Yes", 0),
+            (14, PROMPT_ID_ANSWER_2, SECONDARY_X_HASHES, "Yes", 1),
+            (15, PROMPT_ID_ANSWER_3, &CAR_SECONDARY_B_HASHES[..1], "Not Now", 2),
         ] {
             mgr.slots[slot].ptr = create_and_register_slot(base, sys, id, controls, label, Some(order));
         }
@@ -694,10 +703,39 @@ fn eval_slot_down(ctrl_count: u8, bits: u8, progress: f32, kb_active: bool) -> b
     }
 }
 
+/// Sending somebody home is on the same button as punches and rolls: a tap must not do it.
+const HOLD_MS: u64 = 500;
+
+/// One look at a button that has to be held. True once per hold, and only after it was seen released.
+fn step_hold(armed: &mut bool, since_ms: &mut u64, down: bool, now_ms: u64) -> bool {
+    if !down {
+        *armed = true;
+        *since_ms = 0;
+        return false;
+    }
+    if !*armed {
+        return false;
+    }
+    if *since_ms == 0 {
+        *since_ms = now_ms.max(1);
+    }
+    let done = now_ms.saturating_sub(*since_ms) >= HOLD_MS;
+    if done {
+        *armed = false;
+        *since_ms = 0;
+    }
+    done
+}
+
 fn poll_slot_triggered(slot: &mut PromptSlot, label: &str, kb_active: bool) -> bool {
+    poll_slot(slot, label, kb_active, false)
+}
+
+fn poll_slot(slot: &mut PromptSlot, label: &str, kb_active: bool, hold: bool) -> bool {
     if !slot.visible || !is_valid_ptr(slot.ptr) {
         slot.prev_pressed = false;
         slot.armed_release = false;
+        slot.held_since_ms = 0;
         return false;
     }
     let Some(mode) = (unsafe { rd::<usize>(slot.ptr + UIPROMPT_MODE_OFF) }) else {
@@ -709,7 +747,11 @@ fn poll_slot_triggered(slot: &mut PromptSlot, label: &str, kb_active: bool) -> b
     let bits = unsafe { rd::<u8>(mode + STD_MODE_PRESSED_BITS_OFF) }.unwrap_or(0);
     let progress = unsafe { rd::<f32>(mode + STD_MODE_PROGRESS_OFF) }.unwrap_or(0.0);
     let down = eval_slot_down(slot.ctrl_count, bits, progress, kb_active);
-    let triggered = step_slot_latch(&mut slot.prev_pressed, &mut slot.armed_release, down);
+    let triggered = if hold {
+        step_hold(&mut slot.armed_release, &mut slot.held_since_ms, down, crate::now_ms())
+    } else {
+        step_slot_latch(&mut slot.prev_pressed, &mut slot.armed_release, down)
+    };
     if triggered {
         let log_lbl = if slot.last_text.is_empty() { label } else { slot.last_text.as_str() };
         tracing::info!(
@@ -741,7 +783,7 @@ pub fn poll_triggered(kb_active: bool) -> (bool, bool) {
         return (false, false);
     };
     let primary = poll_slot_triggered(&mut mgr.slots[0], "Spend Time With Mandy", kb_active);
-    let secondary = poll_slot_triggered(&mut mgr.slots[1], "Send Mandy Home", kb_active);
+    let secondary = poll_slot(&mut mgr.slots[1], "Send Mandy Home", kb_active, true);
     (primary, secondary)
 }
 
@@ -1020,6 +1062,32 @@ pub fn set_marker_prompt(show: bool) -> bool {
     true
 }
 
+/// Whether the three answers of `choice` can be shown. Script thread only.
+pub fn is_choice_ready() -> bool {
+    let base = BASE.load(Ordering::Acquire);
+    let Ok(mut mgr) = PROMPTS.lock() else { return false };
+    base != 0 && ensure_initialized(&mut mgr, base) && mgr.slots[13..16].iter().all(|s| s.ptr != 0)
+}
+
+/// Shows the three answers (`slot[13..16]`: A, X, B) or hides them. Script thread only. `false` when it has
+/// to be asked again; hiding waits for the short poll on the other thread.
+pub fn set_choice_prompts(answers: Option<[Option<&str>; 3]>) -> bool {
+    let base = BASE.load(Ordering::Acquire);
+    if base == 0 || !READY.load(Ordering::Acquire) { return answers.is_none(); }
+    let guard = if answers.is_some() { PROMPTS.try_lock().ok() } else { PROMPTS.lock().ok() };
+    let Some(mut mgr) = guard else { return false };
+    for (slot, text) in mgr.slots[13..16].iter_mut().zip(answers.unwrap_or_default()) {
+        apply_slot(base, slot, text);
+    }
+    true
+}
+
+pub fn poll_choice() -> [bool; 3] {
+    if !READY.load(Ordering::Acquire) { return [false; 3]; }
+    let Ok(mut mgr) = PROMPTS.try_lock() else { return [false; 3] };
+    [13, 14, 15].map(|i| poll_slot_triggered(&mut mgr.slots[i], "Answer", false))
+}
+
 pub fn poll_marker_triggered() -> bool {
     if !READY.load(Ordering::Acquire) { return false; }
     PROMPTS.try_lock().is_ok_and(|mut mgr| poll_slot_triggered(&mut mgr.slots[12], "Set Marker", false))
@@ -1040,6 +1108,20 @@ pub fn poll_social() -> (bool, bool, bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tap_sends_nobody_home() {
+        let (mut armed, mut since) = (false, 0);
+        assert!(!step_hold(&mut armed, &mut since, true, 1_000), "held since before the button showed");
+        assert!(!step_hold(&mut armed, &mut since, true, 9_000));
+        assert!(!step_hold(&mut armed, &mut since, false, 9_100));
+        assert!(!step_hold(&mut armed, &mut since, true, 9_200));
+        assert!(!step_hold(&mut armed, &mut since, false, 9_300), "a tap");
+        assert!(!step_hold(&mut armed, &mut since, true, 9_400));
+        assert!(!step_hold(&mut armed, &mut since, true, 9_400 + HOLD_MS - 1));
+        assert!(step_hold(&mut armed, &mut since, true, 9_400 + HOLD_MS));
+        assert!(!step_hold(&mut armed, &mut since, true, 20_000), "once per hold");
+    }
 
     #[test]
     fn prompt_params_is_16_byte_aligned() {

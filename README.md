@@ -1,32 +1,35 @@
-# Intimacy, бета 0.5
+# Intimacy Pre-Release
 
-Бесплатный мод **18+** для GTA VI, запущенной через VODKA. С ним можно знакомиться на улице, в клубах и через телефон в игре, гулять вместе, обниматься, целоваться и танцевать. Есть откровенные сцены между взрослыми персонажами, поэтому мод только для совершеннолетних.
+Бесплатный мод **18+** для GTA VI, запущенной через VODKA. С ним можно знакомиться на улице, в клубах и через телефон в игре, гулять вместе, обниматься, целоваться и танцевать. Партнёр ходит рядом и помогает в бою. Есть откровенные сцены между взрослыми персонажами, поэтому мод только для совершеннолетних.
 
 Новости и следующие версии: [Telegram-канал Intimacy Project](https://t.me/Intimacy_GTA).
 
-**[Скачать бету 0.5](../../releases/tag/beta-0.5)** · [Все версии](../../releases)
+**[Скачать Pre-Release](../../releases/tag/pre-release)** · [Все версии](../../releases)
 
-![Intimacy beta 0.5](docs/img/05-1.jpg)
+![Партнёр остаётся рядом](docs/img/10-2.jpg)
 
-## Что нового после беты 0.1
+## Что нового после беты 0.5
 
-- Три языка: русский, английский и испанский. Меняются в меню мода: Пауза → Настройки модов → Intimacy, первая строка.
-- Когда девушка согласилась, приходит СМС с местом встречи. Из него можно поставить метку, а по дороге есть подсказки.
-- 62 новых фото в Pester, все сняты в самой игре.
-- С прохожими можно поздороваться, разозлить их или пофлиртовать.
-- Приложение Slut Hub с новой иконкой.
+- Партнёр помогает в бою: стреляет, вступает в рукопашную и ведёт огонь из автомобиля.
+- Партнёр не убегает и не вызывает полицию. Удары и выстрелы игрока не наносят ему урона.
+- Увеличено здоровье: как только NPC становится партнёром, он выдерживает 5 попаданий в голову или 30 в тело.
+- Партнёр, как и протагонист, восстанавливает здоровье. Восстановление начинается через 5 секунд без урона.
+- Новые окна и подсказки в стиле GTA 6.
+- 12 новых диалогов для флирта, девушка слушает до конца.
+- В настройках мода появилась строка «Поддержать автора».
 
 Исправлено:
 
-- Список настроек больше не идёт задом наперёд.
-- Мод включён сразу после установки, картинки уже внутри.
-- Быстрый старт и одежда теперь на F2 и F3.
-- На фото новых знакомых не попадает надпись мода.
+- Волосы больше не проходят сквозь головные уборы.
+- F2 и F5 не срабатывают в магазинах и во время розыска.
+- Предметы в руках скрываются на время поцелуев, объятий и танцев.
+- Анимации запускаются и при низкой частоте кадров.
+- Кнопки взаимодействия отображаются только при прицеливании в партнёра.
 
 | | |
 |---|---|
-| ![Кнопки и подсказки на русском](docs/img/05-4.jpg) | ![СМС с местом встречи](docs/img/05-5.jpg) |
-| ![Подсказки по дороге](docs/img/05-6.jpg) | ![Новые фото в Pester](docs/img/05-7.jpg) |
+| ![Поддержка в перестрелке](docs/img/10-3.jpg) | ![Рукопашный бой](docs/img/10-4.jpg) |
+| ![Стрельба из автомобиля](docs/img/10-5.jpg) | ![Новые окна](docs/img/10-7.jpg) |
 
 Полный список изменений: [CHANGES-RU.txt](CHANGES-RU.txt).
 
@@ -41,10 +44,10 @@ Intimacy сделан на основе **[VISF](https://github.com/fxceless/VIS
 - **Контрольная сумма архива** (SHA-256), чтобы убедиться, что файл не подменили:
 
   ```
-  54122D374473F622A40F51EC20A70F371DCE8037028D1D150D8BD2A4CC2FF5BC
+  C83418AEE06F0796DB60AA2D78688AA32E9B6BC7FACDE3A4D447591D2F04C7A2
   ```
 
-  Проверить в PowerShell: `Get-FileHash Intimacy-Beta-0.5-VODKA.zip`
+  Проверить в PowerShell: `Get-FileHash Intimacy-Pre-Release-VODKA.zip`
 
 Антивирус может насторожиться: `xinput1_4.dll` подгружает мод в игру, так устроены многие моды. Отключать защиту целиком не нужно.
 
@@ -62,4 +65,4 @@ Intimacy сделан на основе **[VISF](https://github.com/fxceless/VIS
 
 ---
 
-**English.** Intimacy beta 0.5 is a free, unofficial 18+ mod for GTA VI running through VODKA, a modified build of [VISF](https://github.com/fxceless/VISF) by fxceless (not made, endorsed or supported by the original author). It is available in English, Russian and Spanish. The full source is in this repository, the ready archives are in [Releases](../../releases). No game files are included.
+**English.** Intimacy is a free, unofficial 18+ mod for GTA VI running through VODKA, a modified build of [VISF](https://github.com/fxceless/VISF) by fxceless (not made, endorsed or supported by the original author). It is available in English, Russian and Spanish. New since beta 0.5: your partner fights along, survives more hits and heals, new dialogue windows, 12 new flirting dialogues and fixes. The full source is in this repository, the ready archives are in [Releases](../../releases). No game files are included.

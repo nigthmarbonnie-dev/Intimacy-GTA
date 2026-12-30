@@ -8,25 +8,25 @@
 ru МЭНДИ
 es MANDY
 
-> Mandy opens the cigar box in the kitchen and leans in close. How do you want to spend time with her?
-ru Мэнди открывает на кухне коробку из-под сигар и придвигается совсем близко. Как проведёте время?
-es Mandy abre la caja de puros en la cocina y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+> Mandy shuts the cigar box, leans on the counter and looks straight at you. So, what now?
+ru Мэнди захлопывает коробку из-под сигар, облокачивается на стойку и смотрит прямо на тебя. Ну что, как поступим?
+es Mandy cierra la caja de puros, se apoya en la encimera y te mira fijamente. ¿Y ahora qué?
 
-> Mandy leans in close at your place. How do you want to spend time with her?
-ru Мэнди у тебя дома и придвигается совсем близко. Как проведёте время?
-es Mandy está en tu casa y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+> Mandy drops her bag by the door and comes right up to you. What's the plan for tonight?
+ru Мэнди бросает сумку у двери и подходит вплотную. Какие планы на вечер?
+es Mandy suelta el bolso junto a la puerta y se te planta delante. ¿Qué plan tenéis esta noche?
 
-> She leans in close at your place. How do you want to spend time with her?
-ru Она у тебя дома и придвигается совсем близко. Как проведёте время?
-es Está en tu casa y se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+> She looks around your place, smiles and moves closer. What's the plan for tonight?
+ru Она осматривается, улыбается и подходит ближе. Какие планы на вечер?
+es Echa un vistazo a tu casa, sonríe y se acerca. ¿Qué plan tenéis esta noche?
 
-> {0} leans in close. How do you want to spend time with her?
-ru {0} придвигается совсем близко. Как проведёте время?
-es {0} se te acerca mucho. ¿Cómo quieres pasar el rato con ella?
+> {0} takes your hand and waits for you to decide. What will it be with her?
+ru {0} берёт тебя за руку и ждёт, что ты решишь. Чем займётесь?
+es {0} te coge de la mano y espera a que decidas. ¿Qué vais a hacer con ella?
 
-> {0} leans in close. How do you want to spend time with him?
-ru {0} придвигается совсем близко. Как проведёте время?
-es {0} se te acerca mucho. ¿Cómo quieres pasar el rato con él?
+> {0} takes your hand and waits for you to decide. What will it be with him?
+ru {0} берёт тебя за руку и ждёт, что ты решишь. Чем займётесь?
+es {0} te coge de la mano y espera a que decidas. ¿Qué vais a hacer con él?
 
 > Have Sex (Her Bikini)
 ru Заняться сексом (она в бикини)
@@ -56,9 +56,9 @@ es SLUT HUB
 ru КЛИЕНТ НА УЛИЦЕ
 es CLIENTE DE LA CALLE
 
-> The driver rolls down his window and asks what you're offering. Set your rate:
-ru Водитель опускает стекло и спрашивает, что предлагаешь. Назови цену:
-es El conductor baja la ventanilla y pregunta qué ofreces. Pon tu precio:
+> A window slides down and the driver looks you over. "How much?" Name your price:
+ru Стекло опускается, водитель оглядывает тебя с головы до ног. «Сколько?» Назови цену:
+es Baja la ventanilla y el conductor te mira de arriba abajo. "¿Cuánto?" Di tu precio:
 
 > Car Session (Keep Outfit) - ${0#}
 ru В машине, не раздеваясь: ${0}
@@ -76,9 +76,9 @@ es Pasar de él
 ru THE JACK OF HEARTS
 es THE JACK OF HEARTS
 
-> Ready to clock in for your stripper shift? Choose your stage outfit:
-ru Готова выйти на смену? Выбери, в чём пойдёшь на сцену:
-es ¿Lista para empezar el turno? Elige qué llevarás en el escenario:
+> The stage is waiting and the house is full. What are you going out in tonight?
+ru Сцена ждёт, зал полон. В чём выйдешь сегодня?
+es El escenario te espera y el local está lleno. ¿Con qué sales esta noche?
 
 > Clock In (Stage Lingerie)
 ru Выйти на смену (сценическое бельё)
@@ -92,9 +92,9 @@ es Empezar el turno (con tu ropa)
 ru ПРИВАТНЫЙ ТАНЕЦ
 es BAILE PRIVADO
 
-> Invite this patron to a VIP booth? Set your offer:
-ru Позвать этого гостя в VIP-кабинку? Что предложишь:
-es ¿Invitas a este cliente a un reservado VIP? Haz tu oferta:
+> This one has been watching you all night. What do you offer him?
+ru Этот не сводит с тебя глаз весь вечер. Что ему предложишь?
+es Este lleva toda la noche mirándote. ¿Qué le ofreces?
 
 > Standard Lap Dance - ${0#}
 ru Приватный танец: ${0}
@@ -112,9 +112,9 @@ es Olvídalo
 ru VIP-КАБИНКА
 es RESERVADO VIP
 
-> He's hooked on your dance. Take it further right here in the VIP booth?
-ru Он с тебя глаз не сводит. Продолжить прямо здесь, в кабинке?
-es No te quita los ojos de encima. ¿Vais a más aquí mismo, en el reservado?
+> His drink has gone warm and he hasn't noticed. Do you raise the stakes?
+ru Он давно забыл про свой стакан. Поднимешь ставку?
+es Se le ha calentado la copa y ni se ha enterado. ¿Subes la apuesta?
 
 > Offer Happy Ending (+${0#})
 ru Предложить счастливый конец (+${0})
@@ -148,13 +148,13 @@ es Seguir bailando
 ru SLUT HUB — МОЁ ОБЪЯВЛЕНИЕ
 es SLUT HUB — MI ANUNCIO
 
-> Manage your Lucia incall listing on Slut Hub. Clients will message you for private apartment pole shows, couch lap dances, and full VIP sessions.
-ru Объявление Лусии на Slut Hub. Клиенты пишут, чтобы посмотреть танец на шесте у неё дома, получить приватный танец на диване или полный VIP.
-es El anuncio de Lucia en Slut Hub. Los clientes escriben por un show en la barra de su casa, un baile privado en el sofá o el VIP completo.
+> Your own page on Slut Hub. Guests write to see you on the pole at home, to get a dance on the sofa or to book the whole VIP evening.
+ru Твоя страница на Slut Hub. Гости пишут, чтобы увидеть тебя на шесте дома, получить танец на диване или заказать весь вечер VIP.
+es Tu propia página en Slut Hub. Los clientes escriben para verte en la barra de casa, pedir un baile en el sofá o reservar toda la noche VIP.
 
-> Current status: {0}. Choose your Slut Hub incall rates or pause incoming requests:
-ru Сейчас: {0}. Выбери расценки или поставь заявки на паузу:
-es Ahora: {0}. Elige tus tarifas o pausa las solicitudes:
+> Your page right now: {0}. Set the price or take a break:
+ru Твоя страница сейчас: {0}. Назначь цену или возьми перерыв:
+es Tu página ahora: {0}. Pon el precio o tómate un descanso:
 
 > ONLINE — Standard Rates ($250-$450)
 ru в сети, обычные цены ($250-$450)
@@ -184,9 +184,9 @@ es Pausar mi anuncio
 ru КЛИЕНТ НА ДОМУ
 es CLIENTE EN CASA
 
-> {0} is ready on your couch. Give him a private lap dance or jump straight into a full VIP session:
-ru {0} уже на твоём диване. Приватный танец или сразу полный VIP?
-es {0} ya está en tu sofá. ¿Un baile privado o directamente el VIP completo?
+> {0} has made himself comfortable on your couch. Just a dance, or the whole VIP evening?
+ru {0} уже устроился на твоём диване. Только танец или весь вечер VIP?
+es {0} ya se ha puesto cómodo en tu sofá. ¿Solo un baile o toda la noche VIP?
 
 > Give Private Lap Dance (Bonus Show)
 ru Приватный танец (бонусом)
@@ -204,9 +204,9 @@ es VIP completo (extra de +${0})
 ru Полный VIP (+${0})
 es VIP completo (+${0})
 
-> {0} is ready for a private show at your place. Twerk & strip for cash tips, or start a full VIP session:
-ru {0} ждёт приватного шоу у тебя дома. Тверк и стриптиз за чаевые или сразу полный VIP?
-es {0} espera un show privado en tu casa. ¿Twerking y striptease por propinas o el VIP completo?
+> {0} has cash in hand and nowhere to be. A private show for tips, or the whole VIP evening?
+ru У гостя по имени {0} есть наличные и куча времени. Приватное шоу за чаевые или весь вечер VIP?
+es {0} trae efectivo y ninguna prisa. ¿Un show privado por propinas o toda la noche VIP?
 
 > Private Twerk & Strip Show (+3D Tips)
 ru Приватный тверк и стриптиз (+ чаевые)
@@ -222,9 +222,9 @@ es Twerking y striptease privado (+${0} + propinas)
 ru Провести время {0:with}
 es Pasar el rato con {0}
 
-> Send {0} Home
-ru Отправить {0:acc} домой
-es Enviar a {0} a casa
+> Send {0} Home (hold)
+ru Отправить {0:acc} домой (держать)
+es Enviar a {0} a casa (mantener)
 
 > Entertain {0} (Dance / VIP)
 ru Развлечь {0:acc} (танец / VIP)
@@ -460,109 +460,109 @@ es Provocar
 ru ВАЙС-СИТИ
 es VICE CITY
 
-> {0} is waiting outside {1} — go pick her up.
-ru {0} ждёт возле {1}. Поезжай за ней!
-es {0} te espera en {1}. ¡Ve a recogerla!
+> {0} is standing outside {1}. Don't keep her waiting.
+ru {0} стоит возле {1}. Не заставляй её ждать.
+es {0} está fuera, en {1}. No la hagas esperar.
 
-> {0} is waiting outside {1} — go pick him up.
-ru {0} ждёт возле {1}. Поезжай за ним!
-es {0} te espera en {1}. ¡Ve a recogerlo!
+> {0} is standing outside {1}. Don't keep him waiting.
+ru {0} стоит возле {1}. Не заставляй его ждать.
+es {0} está fuera, en {1}. No lo hagas esperar.
 
-> Here's my location: I'm outside {0}. Come get me ;)
-ru Лови геолокацию: жду возле {0}. Приезжай за мной ;)
-es Te paso mi ubicación: estoy en {0}. Ven a buscarme ;)
+> Dropping you a pin: I'm outside {0}. Hurry up, I look too good to stand here alone ;)
+ru Кидаю точку: я возле {0}. Поторопись, я слишком хорошо выгляжу, чтобы стоять тут одной ;)
+es Te mando un pin: estoy en {0}. Date prisa, voy demasiado guapa para esperar sola ;)
 
-> Pick up ~COLOR_MISSION_SIDE~{0}~s~ outside {1}.
-ru Забери ~COLOR_MISSION_SIDE~{0:acc}~s~ возле {1}.
-es Recoge a ~COLOR_MISSION_SIDE~{0}~s~ en {1}.
+> Drive to {0}: ~COLOR_MISSION_SIDE~{1}~s~ is waiting for you.
+ru Поезжай за ~COLOR_MISSION_SIDE~{1:ins}~s~: ждёт возле {0}.
+es ~COLOR_MISSION_SIDE~{1}~s~ te espera en {0}. Ve para allá.
 
 > Set Marker
 ru Поставить метку
 es Poner marcador
 
-> Head back to your Crosstown apartment — {0} will meet you there for {1} (+${2#}).
-ru Возвращайся в квартиру в Кросстауне: {0} придёт туда. Заказ: {1} (+${2}).
-es Vuelve a tu apartamento de Crosstown: {0} irá allí. Pedido: {1} (+${2}).
+> Get back to your Crosstown apartment. {0} is on the way for {1} (+${2#}).
+ru Возвращайся в квартиру в Кросстауне. {0} уже в пути. Заказ: {1} (+${2}).
+es Vuelve a tu apartamento de Crosstown. {0} va de camino. Pedido: {1} (+${2}).
 
-> {0} couldn't make it right now — try again.
-ru {0} сейчас не может. Попробуй ещё раз.
-es {0} no puede ahora. Inténtalo otra vez.
+> {0} got held up. Give it another go in a bit.
+ru {0} задерживается. Попробуй чуть позже.
+es {0} se ha liado. Prueba dentro de un rato.
 
-> {0} couldn't make it right now — try another listing.
-ru {0} сейчас не может. Попробуй другое объявление.
-es {0} no puede ahora. Prueba con otro anuncio.
+> {0} got held up. Have a look at somebody else's page.
+ru {0} задерживается. Загляни в другое объявление.
+es {0} se ha liado. Échale un ojo a otro anuncio.
 
-> {0} just got to your place for {1} (+${2#})!
-ru {0} уже у тебя. Заказ: {1} (+${2})!
-es {0} ya está en tu casa. Pedido: {1} (+${2}).
+> {0} is at your door for {1} (+${2#}). Showtime!
+ru {0} уже у твоей двери. Заказ: {1} (+${2}). Твой выход!
+es {0} está en tu puerta. Pedido: {1} (+${2}). ¡Empieza el show!
 
-> {0} is here at your place for {1} (+${2#})!
-ru {0} уже у тебя дома. Заказ: {1} (+${2})!
-es {0} ya está en tu casa. Pedido: {1} (+${2}).
+> {0} is already inside, here for {1} (+${2#}).
+ru {0} уже внутри. Заказ: {1} (+${2}).
+es {0} ya está dentro. Pedido: {1} (+${2}).
 
-> {0} met you outside — bring him inside your apartment for {1} (+${2#})!
-ru {0} ждал тебя у входа. Веди его в квартиру. Заказ: {1} (+${2})!
-es {0} te esperaba fuera. Llévalo a tu apartamento. Pedido: {1} (+${2}).
+> {0} caught you downstairs. Take him up to your apartment for {1} (+${2#}).
+ru {0} встретил тебя внизу. Поднимайтесь в квартиру. Заказ: {1} (+${2}).
+es {0} te ha pillado abajo. Sube con él a tu apartamento. Pedido: {1} (+${2}).
 
-> {0} just got to your place — she's heading in.
-ru {0} уже у тебя, заходит.
-es {0} ha llegado a tu casa y está entrando.
+> {0} is here. She lets herself in.
+ru {0} на месте. Она заходит сама.
+es {0} ya está aquí. Entra ella sola.
 
-> {0} just got to your place — he's heading in.
-ru {0} уже у тебя, заходит.
-es {0} ha llegado a tu casa y está entrando.
+> {0} is here. He lets himself in.
+ru {0} на месте. Он заходит сам.
+es {0} ya está aquí. Entra él solo.
 
-> {0} just pulled up outside your place — she's heading over.
-ru {0} уже возле твоего дома, сейчас подойдёт.
-es {0} acaba de llegar y ya va hacia ti.
+> {0} has just parked out front. Give her a second.
+ru {0} уже паркуется у дома. Дай ей минутку.
+es {0} acaba de aparcar delante. Dale un segundo.
 
-> {0} just pulled up outside your place — he's heading over.
-ru {0} уже возле твоего дома, сейчас подойдёт.
-es {0} acaba de llegar y ya va hacia ti.
+> {0} has just parked out front. Give him a second.
+ru {0} уже паркуется у дома. Дай ему минутку.
+es {0} acaba de aparcar delante. Dale un segundo.
 
-> {0} is coming with you — take her back to your place.
-ru {0} идёт с тобой. Вези её к себе.
-es {0} va contigo. Llévala a tu casa.
+> {0} is with you now. Show her around or take her home.
+ru {0} теперь с тобой. Покажи ей город или вези домой.
+es {0} va contigo. Enséñale la ciudad o llévala a casa.
 
-> {0} is coming with you — take him back to your place.
-ru {0} идёт с тобой. Вези его к себе.
-es {0} va contigo. Llévalo a tu casa.
+> {0} is with you now. Show him around or take him home.
+ru {0} теперь с тобой. Покажи ему город или вези домой.
+es {0} va contigo. Enséñale la ciudad o llévalo a casa.
 
-> You left {0} behind.
-ru {0} за тобой не {0?успел|успела}.
-es {0} se quedó atrás.
+> {0} lost sight of you and gave up.
+ru {0} {0?потерял|потеряла} тебя из виду. Свидание сорвалось.
+es {0} te ha perdido de vista y se ha rendido.
 
-> {0} headed out happy — open Slut Hub anytime to take another client.
-ru {0} уходит довольный. Следующего клиента можно взять в Slut Hub.
-es {0} se va contento. Abre Slut Hub cuando quieras otro cliente.
+> {0} leaves with a grin. The next one is waiting on Slut Hub.
+ru {0} уходит с улыбкой до ушей. Следующий уже ждёт на Slut Hub.
+es {0} se va con una sonrisa. El siguiente te espera en Slut Hub.
 
-> {0} headed home. Open Slut Hub anytime to take another client.
-ru {0} уезжает домой. Следующего клиента можно взять в Slut Hub.
-es {0} se va a casa. Abre Slut Hub cuando quieras otro cliente.
+> {0} calls it a night. The next one is waiting on Slut Hub.
+ru {0} на сегодня всё. Следующий уже ждёт на Slut Hub.
+es {0} se retira por hoy. El siguiente te espera en Slut Hub.
 
-> Paid {0} ${1#} — she's heading home. Hit her up again anytime.
-ru {0} получает ${1} и едет домой. Пиши ей в любое время.
-es {0} cobra ${1} y se va a casa. Escríbele cuando quieras.
+> {0} counts ${1#}, winks and heads home. She'd come again.
+ru {0} пересчитывает ${1}, подмигивает и уезжает. Она не против повторить.
+es {0} cuenta ${1}, te guiña un ojo y se va. Ella volvería.
 
-> Paid {0} ${1#} — he's heading home. Hit him up again anytime.
-ru {0} получает ${1} и едет домой. Пиши ему в любое время.
-es {0} cobra ${1} y se va a casa. Escríbele cuando quieras.
+> {0} counts ${1#}, winks and heads home. He'd come again.
+ru {0} пересчитывает ${1}, подмигивает и уезжает. Он не против повторить.
+es {0} cuenta ${1}, te guiña un ojo y se va. Él volvería.
 
-> {0} is heading home. Hit her up again anytime.
-ru {0} едет домой. Пиши ей в любое время.
-es {0} se va a casa. Escríbele cuando quieras.
+> {0} kisses you on the cheek and heads home. You have her number.
+ru {0} целует тебя в щёку и уезжает. Её номер у тебя есть.
+es {0} te da un beso en la mejilla y se va. Tienes su número.
 
-> {0} is heading home. Hit him up again anytime.
-ru {0} едет домой. Пиши ему в любое время.
-es {0} se va a casa. Escríbele cuando quieras.
+> {0} gives you a nod and heads home. You have his number.
+ru {0} кивает на прощание и уезжает. Его номер у тебя есть.
+es {0} se despide con un gesto y se va. Tienes su número.
 
-> +${0#} tip from {1}! (Cash: ${2#})
-ru {1} даёт на чай +${0}! (Наличные: ${2})
-es {1} te da +${0} de propina. (Efectivo: ${2})
+> {0} throws in another ${1#}! (On you: ${2#})
+ru {0} добавляет ещё ${1}! (При себе: ${2})
+es {0} suelta otros ${1}. (Llevas: ${2})
 
-> {0} paid you +${1#} (Cash: ${2#})
-ru {0} платит тебе +${1} (Наличные: ${2})
-es {0} te paga +${1} (Efectivo: ${2})
+> {0} hands you ${1#} (On you: ${2#})
+ru {0} отдаёт тебе ${1} (При себе: ${2})
+es {0} te da ${1} (Llevas: ${2})
 
 > VIP UPSELL PAYOUT
 ru ДОПЛАТА ЗА VIP
@@ -576,17 +576,17 @@ es PAGO DEL CLIENTE
 ru СПУТНИКИ
 es ACOMPAÑANTES
 
-> No active followers found.
-ru За тобой никто не ходит.
-es Nadie te está siguiendo.
+> You are on your own right now.
+ru Сейчас ты гуляешь без компании.
+es Ahora mismo vas por tu cuenta.
 
-> Dismissed 1 follower.
-ru Отпущен один спутник.
-es Se ha ido 1 acompañante.
+> One companion went their own way.
+ru Один спутник пошёл своей дорогой.
+es Un acompañante se ha ido por su lado.
 
-> Dismissed {0#} followers.
-ru Отпущено спутников: {0}.
-es Acompañantes despedidos: {0}.
+> {0#} companions went their own way.
+ru Спутники разошлись. Всего: {0}.
+es {0} acompañantes se han ido por su lado.
 
 > Private Pole Show
 ru танец на шесте
@@ -810,25 +810,25 @@ es Polígono industrial de Ambrosia
 ru ПРИВАТНОЕ ШОУ
 es SHOW PRIVADO
 
-> Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash
-ru Танец для клиента! [Y/E] сменить танец, [X/G] раздеться, [B] закончить и забрать деньги
-es ¡Bailas para tu cliente! [Y/E] cambiar de baile, [X/G] desvestirse, [B] terminar y cobrar
+> The show is on! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Take the Cash
+ru Шоу началось! [Y/E] Другой танец, [X/G] Раздеться, [B] Закончить и забрать деньги
+es ¡Empieza el show! [Y/E] Otro baile, [X/G] Desvestirse, [B] Terminar y cobrar
 
 > STRIPPER POLE
 ru ШЕСТ
 es BARRA
 
-> Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move
-ru Танец на шесте! [Y/E] следующий трюк, [X/G] раздеться, [B] закончить | RB+стики: подвинуться
-es ¡En la barra! [Y/E] siguiente movimiento, [X/G] desvestirse, [B] parar | RB+sticks: moverse
+> The pole is yours! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move
+ru Шест твой! [Y/E] Другой трюк, [X/G] Раздеться, [B] Закончить | RB+стики: положение
+es ¡La barra es tuya! [Y/E] Otro movimiento, [X/G] Desvestirse, [B] Parar | RB+sticks: mover
 
-> Follow the ~COLOR_MISSION_SIDE~client~s~ back to his car and press [Y/E] to get in.
-ru Иди за ~COLOR_MISSION_SIDE~клиентом~s~ к его машине и нажми [Y/E], чтобы сесть.
-es Sigue al ~COLOR_MISSION_SIDE~cliente~s~ hasta su coche y pulsa [Y/E] para subir.
+> His car is right there. Follow the ~COLOR_MISSION_SIDE~client~s~ and press [Y/E] to get in.
+ru Его машина рядом. Иди за ~COLOR_MISSION_SIDE~клиентом~s~ и нажми [Y/E], чтобы сесть.
+es Su coche está ahí mismo. Sigue al ~COLOR_MISSION_SIDE~cliente~s~ y pulsa [Y/E] para subir.
 
-> Deal agreed (${0#}, {1}). Follow him back to his car!
-ru Договорились (${0}, {1}). Иди за ним к машине!
-es Trato hecho (${0}, {1}). ¡Síguelo hasta el coche!
+> He says yes: ${0#}, {1}. His car is this way!
+ru Он согласен: ${0}, {1}. Машина вон там!
+es Ha dicho que sí: ${0}, {1}. ¡El coche está por aquí!
 
 > Naked
 ru без одежды
@@ -838,25 +838,25 @@ es sin ropa
 ru не раздеваясь
 es con ropa
 
-> Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~.
-ru Тверкай у дороги, чтобы привлечь ~COLOR_MISSION_SIDE~клиента~s~.
-es Haz twerking junto a la calle para atraer a un ~COLOR_MISSION_SIDE~cliente~s~.
+> Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down.
+ru Танцуй у дороги, пока не притормозит ~COLOR_MISSION_SIDE~клиент~s~.
+es Baila junto a la carretera hasta que frene un ~COLOR_MISSION_SIDE~cliente~s~.
 
 > STREET SOLICITING
 ru В ПОИСКАХ КЛИЕНТА
 es BUSCANDO CLIENTES
 
-> Twerking on the street! Wait for a guy to pull up.
-ru Ты тверкаешь у дороги. Подожди, пока кто-нибудь притормозит.
-es Haces twerking en la calle. Espera a que alguien pare.
+> The street is your stage now. Somebody is bound to slow down.
+ru Улица теперь твоя сцена. Кто-нибудь точно притормозит.
+es La calle es tu escenario. Seguro que alguien frena.
 
 > TWERK
 ru ТВЕРК
 es TWERKING
 
-> Twerking! [Y/E] Next Style, [B] Stop
-ru Тверк! [Y/E] сменить стиль, [B] закончить
-es ¡Twerking! [Y/E] cambiar de estilo, [B] parar
+> Shake it! [Y/E] Next Style, [B] Stop
+ru Зажигай! [Y/E] Другой стиль, [B] Закончить
+es ¡Dale caña! [Y/E] Otro estilo, [B] Parar
 
 > OUTFIT
 ru ОДЕЖДА
@@ -878,147 +878,147 @@ es Sin la parte de arriba
 ru Одежды больше нет
 es Sin nada de ropa
 
-> A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over.
-ru ~COLOR_MISSION_SIDE~Клиент~s~ тебя заметил. Подожди, пока он остановится.
-es Un ~COLOR_MISSION_SIDE~cliente~s~ te ha visto. Espera a que pare.
+> A ~COLOR_MISSION_SIDE~client~s~ is turning his head. Let him pull over.
+ru ~COLOR_MISSION_SIDE~Клиент~s~ уже засмотрелся. Дай ему остановиться.
+es Un ~COLOR_MISSION_SIDE~cliente~s~ ya te ha visto. Deja que se pare.
 
 > CLIENT APPROACHING
 ru КЛИЕНТ ЕДЕТ
 es SE ACERCA UN CLIENTE
 
-> A guy spotted you and is pulling over!
-ru Кто-то заметил тебя и притормаживает!
-es ¡Un tipo te ha visto y está parando!
+> Brake lights! Somebody is stopping for you.
+ru Стоп-сигналы! Кто-то останавливается ради тебя.
+es ¡Luces de freno! Alguien se para por ti.
 
-> {0} spotted you and is pulling up!
-ru {0} заметил тебя и притормаживает!
-es ¡{0} te ha visto y está parando!
+> Brake lights! {0} is stopping for you.
+ru Стоп-сигналы! {0} останавливается ради тебя.
+es ¡Luces de freno! {0} se para por ti.
 
-> A ~COLOR_MISSION_SIDE~client~s~ pulled over and is walking over to you.
-ru ~COLOR_MISSION_SIDE~Клиент~s~ остановился и идёт к тебе.
-es Un ~COLOR_MISSION_SIDE~cliente~s~ ha parado y viene hacia ti.
+> The ~COLOR_MISSION_SIDE~client~s~ has parked and is coming over on foot.
+ru ~COLOR_MISSION_SIDE~Клиент~s~ припарковался и идёт к тебе пешком.
+es El ~COLOR_MISSION_SIDE~cliente~s~ ha aparcado y viene andando.
 
 > CLIENT PULLED OVER
 ru КЛИЕНТ ОСТАНОВИЛСЯ
 es EL CLIENTE HA PARADO
 
-> A guy stopped his car and is walking over to talk to you!
-ru Он вышел из машины и идёт к тебе поговорить!
-es ¡Ha bajado del coche y viene a hablar contigo!
+> He leaves the engine running and walks up to you.
+ru Он не глушит мотор и идёт прямо к тебе.
+es Deja el motor en marcha y viene hacia ti.
 
-> Talk to the ~COLOR_MISSION_SIDE~client~s~ to negotiate.
-ru Поговори с ~COLOR_MISSION_SIDE~клиентом~s~ о цене.
-es Habla del precio con el ~COLOR_MISSION_SIDE~cliente~s~.
+> Settle the price with the ~COLOR_MISSION_SIDE~client~s~.
+ru Договорись с ~COLOR_MISSION_SIDE~клиентом~s~ о цене.
+es Acuerda el precio con el ~COLOR_MISSION_SIDE~cliente~s~.
 
 > CLIENT READY
 ru КЛИЕНТ ЖДЁТ
 es EL CLIENTE ESPERA
 
-> Press [Y/E] to negotiate, or [X/G] to wave him off.
-ru [Y/E] поторговаться, [X/G] отшить.
-es [Y/E] negociar, [X/G] pasar de él.
+> [Y/E] talk money, [X/G] send him on his way.
+ru [Y/E] обсудить цену, [X/G] отправить его дальше.
+es [Y/E] hablar de dinero, [X/G] mandarlo a paseo.
 
-> Drive to a ~COLOR_MISSION_SIDE~secluded spot~s~ and park.
-ru Езжай в ~COLOR_MISSION_SIDE~укромное место~s~ и припаркуйся.
-es Conduce hasta un ~COLOR_MISSION_SIDE~sitio apartado~s~ y aparca.
+> Find a ~COLOR_MISSION_SIDE~quiet corner~s~ and stop the car there.
+ru Найди ~COLOR_MISSION_SIDE~тихий уголок~s~ и остановись там.
+es Busca un ~COLOR_MISSION_SIDE~rincón tranquilo~s~ y para ahí.
 
-> Ride with the ~COLOR_MISSION_SIDE~client~s~ to a secluded spot.
-ru Доедь с ~COLOR_MISSION_SIDE~клиентом~s~ до укромного места.
-es Ve con el ~COLOR_MISSION_SIDE~cliente~s~ hasta un sitio apartado.
+> Sit back: the ~COLOR_MISSION_SIDE~client~s~ knows a quiet corner.
+ru Расслабься: ~COLOR_MISSION_SIDE~клиент~s~ знает тихий уголок.
+es Relájate: el ~COLOR_MISSION_SIDE~cliente~s~ conoce un rincón tranquilo.
 
-> Parking for your session...
-ru Паркуемся...
-es Aparcando...
+> Looking for a good place to stop...
+ru Ищем, где лучше встать...
+es Buscando dónde parar...
 
-> Start inside the car, or step out and lead the ~COLOR_MISSION_SIDE~client~s~ to a spot (hood, wall, or street).
-ru Начни прямо в машине или выйди и отведи ~COLOR_MISSION_SIDE~клиента~s~, куда хочешь: капот, стена, улица.
-es Empieza en el coche o baja y lleva al ~COLOR_MISSION_SIDE~cliente~s~ adonde quieras: capó, pared o calle.
+> Stay in the car, or get out and take the ~COLOR_MISSION_SIDE~client~s~ somewhere better: the hood, a wall, the open street.
+ru Оставайтесь в машине или выйди и отведи ~COLOR_MISSION_SIDE~клиента~s~ куда поинтереснее: капот, стена, улица.
+es Quedaos en el coche o baja y lleva al ~COLOR_MISSION_SIDE~cliente~s~ a un sitio mejor: el capó, una pared, la calle.
 
 > SECLUDED SPOT
 ru УКРОМНОЕ МЕСТО
 es SITIO APARTADO
 
-> Start in the car, or step out so he follows you to the hood, a wall, or the street!
-ru Начни в машине или выйди, и он пойдёт за тобой: к капоту, к стене или просто на улицу.
-es Empieza en el coche o baja y te seguirá al capó, a una pared o a la calle.
+> Nobody around. The car will do, but he'll follow you to the hood, a wall or the street as well.
+ru Вокруг никого. Можно и в машине, но он пойдёт за тобой и к капоту, и к стене, и на улицу.
+es No hay nadie. El coche sirve, pero también te seguirá al capó, a una pared o a la calle.
 
-> Lead the ~COLOR_MISSION_SIDE~client~s~ to the car hood, a wall, or any street spot and press [Y/E].
-ru Отведи ~COLOR_MISSION_SIDE~клиента~s~ к капоту, к стене или в любое место на улице и нажми [Y/E].
-es Lleva al ~COLOR_MISSION_SIDE~cliente~s~ al capó, a una pared o a cualquier sitio de la calle y pulsa [Y/E].
+> Pick a place for the ~COLOR_MISSION_SIDE~client~s~ (the hood, a wall, the street) and press [Y/E].
+ru Выбери место для ~COLOR_MISSION_SIDE~клиента~s~ (капот, стена, улица) и нажми [Y/E].
+es Elige un sitio para el ~COLOR_MISSION_SIDE~cliente~s~ (el capó, una pared, la calle) y pulsa [Y/E].
 
-> You called it off. Client is heading back to his car.
-ru Ты передумала. Клиент возвращается к машине.
-es Has cambiado de idea. El cliente vuelve a su coche.
+> You changed your mind. He shrugs and walks back to his car.
+ru Ты передумала. Он пожимает плечами и возвращается к машине.
+es Has cambiado de idea. Se encoge de hombros y vuelve al coche.
 
 > ESCORT PAYOUT
 ru ОПЛАТА
 es PAGO
 
-> Client paid you +${0#} (Cash: ${1#})
-ru Клиент заплатил +${0} (Наличные: ${1})
-es El cliente te paga +${0} (Efectivo: ${1})
+> He leaves ${0#} on the seat (On you: ${1#})
+ru Он оставляет ${0} на сиденье (При себе: ${1})
+es Deja ${0} en el asiento (Llevas: ${1})
 
 # ---------------------------------------------------------------- strip club
 
-> Give your ~COLOR_MISSION_SIDE~client~s~ a private lap dance — or press [X/G] to upsell a ~COLOR_MONEY~VIP Happy Ending~s~.
-ru Станцуй ~COLOR_MISSION_SIDE~клиенту~s~ приватный танец или нажми [X/G] и предложи ~COLOR_MONEY~счастливый конец~s~.
-es Haz un baile privado a tu ~COLOR_MISSION_SIDE~cliente~s~ o pulsa [X/G] y ofrécele un ~COLOR_MONEY~final feliz~s~.
+> The booth is yours: dance for your ~COLOR_MISSION_SIDE~client~s~, or press [X/G] and talk him into a ~COLOR_MONEY~VIP Happy Ending~s~.
+ru Кабинка ваша: танцуй для ~COLOR_MISSION_SIDE~клиента~s~ или нажми [X/G] и раскрути его на ~COLOR_MONEY~VIP со счастливым концом~s~.
+es El reservado es vuestro: baila para tu ~COLOR_MISSION_SIDE~cliente~s~ o pulsa [X/G] y convéncelo del ~COLOR_MONEY~VIP con final feliz~s~.
 
 > PRIVATE LAP DANCE
 ru ПРИВАТНЫЙ ТАНЕЦ
 es BAILE PRIVADO
 
-> Dancing for {0}! [Y/E] Next Move | [X/G] VIP Happy Ending (+$250) / Strip | [B] Finish | RB+Sticks: Move
-ru {0} смотрит твой танец! [Y/E] следующее движение | [X/G] счастливый конец (+$250) / раздеться | [B] закончить | RB+стики: подвинуться
-es ¡Bailas para {0}! [Y/E] siguiente movimiento | [X/G] final feliz (+$250) / desvestirse | [B] terminar | RB+sticks: moverse
+> {0} can't look away! [Y/E] Next Move | [X/G] VIP Happy Ending (+$250) / Strip | [B] Finish | RB+Sticks: Move
+ru {0} не может оторваться! [Y/E] Другое движение | [X/G] VIP со счастливым концом (+$250) / раздеться | [B] Закончить | RB+стики: положение
+es ¡{0} no puede dejar de mirar! [Y/E] Otro movimiento | [X/G] VIP con final feliz (+$250) / desvestirse | [B] Terminar | RB+sticks: mover
 
 > SHIFT COMPLETE
 ru СМЕНА ОКОНЧЕНА
 es TURNO TERMINADO
 
-> Clocked out! Earned ${0#} (${1#} tips, {2#} dances, {3#} VIP)
-ru Смена окончена! Заработано ${0} (чаевые: ${1}, танцы: {2}, VIP: {3})
-es ¡Fin del turno! Has ganado ${0} (propinas: ${1}, bailes: {2}, VIP: {3})
+> That's a wrap! ${0#} tonight (tips ${1#}, dances {2#}, VIP {3#})
+ru На сегодня всё! За вечер: ${0} (чаевые ${1}, танцев {2}, VIP {3})
+es ¡Se acabó por hoy! Esta noche: ${0} (propinas ${1}, bailes {2}, VIP {3})
 
 > VIP PAYOUT
 ru ОПЛАТА ЗА VIP
 es PAGO DEL VIP
 
-> You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor.
-ru Ты в ~COLOR_MISSION_SIDE~VIP-кабинке~s~. Нажми [Y/E], чтобы ~COLOR_MISSION_SIDE~выйти~s~ обратно в зал.
-es Estás en el ~COLOR_MISSION_SIDE~reservado VIP~s~. Pulsa [Y/E] para ~COLOR_MISSION_SIDE~salir~s~ y volver a la sala.
+> The curtain is closed: this is the ~COLOR_MISSION_SIDE~VIP booth~s~. [Y/E] takes you ~COLOR_MISSION_SIDE~back to the floor~s~.
+ru Штора закрыта: это ~COLOR_MISSION_SIDE~VIP-кабинка~s~. [Y/E] вернёт тебя ~COLOR_MISSION_SIDE~в зал~s~.
+es La cortina está cerrada: esto es el ~COLOR_MISSION_SIDE~reservado VIP~s~. [Y/E] te devuelve ~COLOR_MISSION_SIDE~a la sala~s~.
 
-> Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~.
-ru Танцуй у ~COLOR_MISSION_SIDE~шеста~s~ за чаевые или пригласи гостя на ~COLOR_MISSION_SIDE~приватный танец~s~.
-es Baila en la ~COLOR_MISSION_SIDE~barra~s~ por propinas o invita a un cliente a un ~COLOR_MISSION_SIDE~baile privado~s~.
+> The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice.
+ru Деньги ждут у ~COLOR_MISSION_SIDE~шеста на сцене~s~ и в ~COLOR_MISSION_SIDE~приватных кабинках~s~. Выбирай.
+es El dinero está en la ~COLOR_MISSION_SIDE~barra del escenario~s~ y en los ~COLOR_MISSION_SIDE~reservados~s~. Tú eliges.
 
-> Jump onto the ~COLOR_MISSION_SIDE~stage~s~ to work the pole for tips, or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~.
-ru Запрыгивай на ~COLOR_MISSION_SIDE~сцену~s~ и танцуй у шеста за чаевые или пригласи гостя на ~COLOR_MISSION_SIDE~приватный танец~s~.
-es Sube al ~COLOR_MISSION_SIDE~escenario~s~ y baila en la barra por propinas o invita a un cliente a un ~COLOR_MISSION_SIDE~baile privado~s~.
+> Get up on the ~COLOR_MISSION_SIDE~stage~s~ and dance for tips, or take somebody to a ~COLOR_MISSION_SIDE~private booth~s~.
+ru Поднимайся на ~COLOR_MISSION_SIDE~сцену~s~ и танцуй за чаевые или уведи кого-нибудь в ~COLOR_MISSION_SIDE~приватную кабинку~s~.
+es Sube al ~COLOR_MISSION_SIDE~escenario~s~ y baila por propinas, o llévate a alguien a un ~COLOR_MISSION_SIDE~reservado~s~.
 
 > SHIFT STARTED
 ru СМЕНА НАЧАЛАСЬ
 es EMPIEZA EL TURNO
 
-> Clocked in at {0}! Jump up on stage to work the poles, or approach a guy for a private dance.
-ru Ты на смене в {0}! Поднимайся на сцену к шесту или подойди к гостю и предложи приватный танец.
-es ¡Turno en {0}! Sube al escenario a bailar en la barra o acércate a un cliente y ofrécele un baile privado.
+> The night at {0} begins! Take the stage, or pick somebody from the crowd.
+ru Ночь в {0} начинается! Выходи на сцену или выбери кого-нибудь в зале.
+es ¡Empieza la noche en {0}! Sube al escenario o elige a alguien del público.
 
-> No private VIP booth seat found nearby right now.
-ru Свободной VIP-кабинки поблизости сейчас нет.
-es Ahora mismo no hay reservados VIP libres cerca.
+> Every booth is taken. Try again in a minute.
+ru Все кабинки заняты. Попробуй через минуту.
+es Todos los reservados están ocupados. Prueba en un minuto.
 
 > VIP TEASE
 ru VIP-СТРИПТИЗ
 es STRIPTEASE VIP
 
-> Top removed!
-ru Верх снят!
+> The top is gone!
+ru Верха больше нет!
 es ¡Fuera la parte de arriba!
 
-> Fully nude!
-ru Одежды больше нет!
-es ¡Fuera toda la ropa!
+> Nothing left to take off!
+ru Снимать больше нечего!
+es ¡Ya no queda nada que quitar!
 
 > DANCE TIP
 ru ЧАЕВЫЕ ЗА ТАНЕЦ
@@ -1048,13 +1048,13 @@ es BAILE PRIVADO
 ru ЧАЕВЫЕ СО СЦЕНЫ
 es PROPINA DEL ESCENARIO
 
-> Perform on the ~COLOR_MISSION_SIDE~stage pole~s~ to hype the crowd and earn ~COLOR_MONEY~cash tips~s~.
-ru Танцуй у ~COLOR_MISSION_SIDE~шеста~s~, заводи зал и собирай ~COLOR_MONEY~чаевые~s~.
-es Baila en la ~COLOR_MISSION_SIDE~barra~s~, anima a la sala y gana ~COLOR_MONEY~propinas~s~.
+> Dance at the ~COLOR_MISSION_SIDE~stage pole~s~: the louder the crowd, the more ~COLOR_MONEY~cash~s~ lands at your feet.
+ru Танцуй у ~COLOR_MISSION_SIDE~шеста на сцене~s~: чем громче зал, тем больше ~COLOR_MONEY~денег~s~ летит под ноги.
+es Baila en la ~COLOR_MISSION_SIDE~barra del escenario~s~: cuanto más grita el público, más ~COLOR_MONEY~dinero~s~ cae a tus pies.
 
-> Enjoy the ~COLOR_MISSION_SIDE~private lap dance~s~ — or press [X/G] to offer a ~COLOR_MONEY~VIP Happy Ending~s~.
-ru Продолжай ~COLOR_MISSION_SIDE~приватный танец~s~ или нажми [X/G] и предложи ~COLOR_MONEY~счастливый конец~s~.
-es Sigue con el ~COLOR_MISSION_SIDE~baile privado~s~ o pulsa [X/G] y ofrece un ~COLOR_MONEY~final feliz~s~.
+> Take your time with this ~COLOR_MISSION_SIDE~dance~s~, or press [X/G] and offer the ~COLOR_MONEY~VIP Happy Ending~s~.
+ru Не торопись с этим ~COLOR_MISSION_SIDE~танцем~s~ или нажми [X/G] и предложи ~COLOR_MONEY~VIP со счастливым концом~s~.
+es Tómate tu tiempo con este ~COLOR_MISSION_SIDE~baile~s~ o pulsa [X/G] y ofrece el ~COLOR_MONEY~VIP con final feliz~s~.
 
 > PRIVATE VIP BOOTH
 ru VIP-КАБИНКА
@@ -1068,17 +1068,17 @@ es [Y/E] siguiente movimiento  |  [X/G] final feliz (+$250)  |  [B] terminar  | 
 ru СНОВА В ЗАЛЕ
 es DE VUELTA EN LA SALA
 
-> Returned to the main club floor.
-ru Ты вернулась в общий зал.
-es Has vuelto a la sala principal.
+> The music gets louder: you are among the guests again.
+ru Музыка снова громче: ты опять среди гостей.
+es La música vuelve a sonar fuerte: estás otra vez entre el público.
 
-> +${0#} tip from the crowd! (Shift Tips: ${1#} | Cash: ${2#})
-ru Зал накидал +${0}! (За смену: ${1} | Наличные: ${2})
-es ¡La sala te lanza +${0}! (Turno: ${1} | Efectivo: ${2})
+> The crowd throws ${0#}! (Tonight: ${1#} | On you: ${2#})
+ru Зал бросает ${0}! (За вечер: ${1} | При себе: ${2})
+es ¡El público lanza ${0}! (Esta noche: ${1} | Llevas: ${2})
 
-> Earned +${0#} (Cash: ${1#})
-ru Заработано +${0} (Наличные: ${1})
-es Has ganado +${0} (Efectivo: ${1})
+> ${0#} for you (On you: ${1#})
+ru Тебе досталось ${0} (При себе: ${1})
+es ${0} para ti (Llevas: ${1})
 
 # ---------------------------------------------------------------- scenes
 
@@ -1086,17 +1086,17 @@ es Has ganado +${0} (Efectivo: ${1})
 ru INTIMACY
 es INTIMACY
 
-> Wait until your date is following you and both of you are free.
-ru Подожди, пока девушка пойдёт за тобой и вы оба освободитесь.
-es Espera a que tu cita te siga y los dos estéis libres.
+> Not yet: your date has to be with you, and neither of you busy.
+ru Пока рано: спутник должен быть рядом, и оба свободны.
+es Todavía no: tu cita tiene que estar contigo y los dos libres.
 
-> Flirt with her or invite her first.
-ru Сначала пофлиртуй с ней или пригласи её.
-es Primero liga con ella o invítala.
+> First get to know somebody or invite them over.
+ru Сначала познакомься с кем-нибудь или пригласи к себе.
+es Primero conoce a alguien o invítalo.
 
-> Your date is no longer here.
-ru Её уже здесь нет.
-es Tu cita ya no está aquí.
+> You are alone now: your date has gone.
+ru Ты уже один: спутник ушёл.
+es Ya no hay nadie contigo: tu cita se ha ido.
 
 > INTIMACY - MISSING PACK
 ru INTIMACY: НЕТ НАБОРА
@@ -1182,13 +1182,17 @@ es Escena terminada: ropa y controles restaurados
 ru Заканчиваем...
 es Terminando...
 
-> No partner NPC nearby
-ru Рядом никого нет
-es No hay nadie cerca
+> Not in here, and not while the police are after you
+ru Не здесь и не во время розыска
+es Aquí no, ni con la policía detrás
 
-> No partner NPC nearby (within 8m)
-ru В радиусе 8 м никого нет
-es No hay nadie a menos de 8 m
+> There is nobody next to you
+ru Рядом с тобой никого
+es No hay nadie a tu lado
+
+> There is nobody within eight steps of you
+ru Ближе восьми метров никого нет
+es No hay nadie a menos de ocho metros
 
 > Speed: {0}x
 ru Скорость: {0}x
@@ -1302,29 +1306,29 @@ es Modelo no disponible. Prueba Num 1 o Num 3.
 ru ПОЦЕЛУЙ
 es BESO
 
-> The ground is too uneven here.
-ru Здесь слишком неровно.
-es El suelo está muy desnivelado.
+> You'd both trip on this slope. Find level ground.
+ru На таком склоне вы оба споткнётесь. Найди место поровнее.
+es En esta cuesta os caeríais los dos. Buscad un sitio llano.
 
-> There's no room for that here.
-ru Здесь слишком тесно.
-es Aquí no hay sitio.
+> Too cramped. Take a few steps away from the wall.
+ru Тут тесно. Отойди на пару шагов от стены.
+es Hay poco sitio. Apártate unos pasos de la pared.
 
-> She smiles and stays close to you.
-ru Она улыбается и остаётся рядом.
-es Sonríe y se queda a tu lado.
+> She bites her lip and doesn't step back.
+ru Она прикусывает губу и не отходит ни на шаг.
+es Se muerde el labio y no se aparta.
 
-> She holds you a little longer than she had to.
-ru Она обнимает чуть дольше, чем нужно.
-es Te abraza un poco más de lo necesario.
+> She rests her head on your shoulder for a moment.
+ru Она на миг кладёт голову тебе на плечо.
+es Apoya la cabeza en tu hombro un momento.
 
-> She laughs and catches her breath.
-ru Она смеётся и переводит дух.
-es Se ríe y recupera el aliento.
+> She spins once more and falls into step with you.
+ru Она делает последний поворот и идёт рядом.
+es Da una última vuelta y se pone a tu lado.
 
-> She takes your hand and doesn't let go.
-ru Она берёт тебя за руку и не отпускает.
-es Te coge de la mano y no la suelta.
+> She laces her fingers through yours.
+ru Она сплетает свои пальцы с твоими.
+es Entrelaza sus dedos con los tuyos.
 
 # ---------------------------------------------------------------- flirting
 
@@ -1376,9 +1380,9 @@ es Thirty Wolf
 ru Jacob's Tavern
 es Jacob's Tavern
 
-> She catches your eye. How do you play it?
-ru Вы встретились взглядом. Как подкатишь?
-es Cruzáis la mirada. ¿Cómo le entras?
+> She has noticed you looking. Say something:
+ru Она заметила твой взгляд. Скажи что-нибудь:
+es Se ha dado cuenta de que la miras. Dile algo:
 
 > Smooth Flirt (Safer)
 ru Мягко (надёжнее)
@@ -1392,41 +1396,41 @@ es Invitarla a casa ya (arriesgado)
 ru Уйти
 es Irse
 
-> She catches your eye across the club floor. How do you make your move?
-ru Она ловит твой взгляд через весь танцпол. Твой ход?
-es Te mira desde el otro lado de la pista. ¿Cómo le entras?
+> Over the music, she looks your way a second time. What do you say?
+ru Сквозь музыку она смотрит на тебя уже второй раз. Что скажешь?
+es Entre la música, te mira por segunda vez. ¿Qué le dices?
 
-> You catch her eye on the street. Shoot your shot:
-ru Вы переглянулись на улице. Твой шанс:
-es Os cruzáis la mirada en la calle. Es tu momento:
+> She slows down and raises an eyebrow. You have a few seconds:
+ru Она замедляет шаг и поднимает бровь. У тебя пара секунд:
+es Afloja el paso y levanta una ceja. Tienes unos segundos:
 
-> Smooth Line — Offer Her a Drink
-ru Мягко: угостить её коктейлем
-es Con tacto: invitarla a una copa
+> "What are you drinking? It's on me"
+ru «Что пьёшь? Я угощаю»
+es "¿Qué bebes? Invito yo"
 
-> Smooth Compliment — Invite Her Along
-ru Мягко: сделать комплимент и позвать с собой
-es Con tacto: un cumplido y que venga contigo
+> "That smile made my day. Walk with me?"
+ru «Твоя улыбка сделала мой день. Прогуляемся?»
+es "Esa sonrisa me ha alegrado el día. ¿Damos un paseo?"
 
-> Smooth Line — Offer a Drink & Invite Her Out
-ru Мягко: угостить и позвать прогуляться
-es Con tacto: una copa y a dar una vuelta
+> "Let me get you a drink, then we get out of here"
+ru «Давай угощу, а потом сбежим отсюда»
+es "Te invito a una copa y luego nos vamos de aquí"
 
-> Smooth Compliment — Spit Game & Invite Her
-ru Мягко: комплимент, пара шуток, приглашение
-es Con tacto: un cumplido, un poco de labia y la invitas
+> "I'd regret it if I just walked past you"
+ru «Я бы пожалел, если бы просто прошёл мимо»
+es "Me arrepentiría si pasara de largo"
 
-> Bold Move — Ask Her to Ditch Her Plans
-ru Смело: предложить бросить все планы
-es Con morro: que deje sus planes por ti
+> "Cancel whatever you had tonight"
+ru «Отменяй всё, что было на вечер»
+es "Cancela lo que tuvieras esta noche"
 
-> Bold Move — Ask to Take Her Straight Home
-ru Смело: предложить сразу поехать к тебе
-es Con morro: proponerle ir directos a tu casa
+> "My place is quieter. Coming?"
+ru «У меня потише. Поехали?»
+es "En mi casa hay menos ruido. ¿Vienes?"
 
-> Bold Move — Invite Her Straight Back to Yours
-ru Смело: сразу позвать к себе
-es Con morro: invitarla ya a tu casa
+> "I'm heading home. Come with me"
+ru «Я еду домой. Поехали со мной»
+es "Me voy a casa. Ven conmigo"
 
 > INTEREST {0#} / {1#}
 ru ИНТЕРЕС {0} / {1}
@@ -1444,293 +1448,293 @@ es CALABAZAS
 ru ОТВЕТ
 es RESPUESTA
 
-> Hi there!
-ru Привет!
-es ¡Hola!
-
-> Get away from me!
-ru Да отстань ты от меня!
-es ¡Déjame en paz!
-
-> She's into you — she's leaving the club with you! Take her back to your place.
-ru Ты ей понравился, она уходит из клуба с тобой! Вези её к себе.
-es Le gustas: ¡se va del club contigo! Llévala a tu casa.
-
-> Smooth work! She's following you out of the club — head to your car or crib.
-ru Чисто сработано! Она выходит из клуба за тобой. Веди её в машину или домой.
-es ¡Qué arte! Sale del club contigo. Llévala al coche o a casa.
-
-> You charmed her right off the floor — lead her outside and take her home.
-ru Она ушла с танцпола ради тебя. Веди её на улицу и вези домой.
-es La has sacado de la pista con pura labia. Sal con ella y llévala a casa.
-
-> Smooth rizz! She's coming with you — take her back to your place (or find a quiet car/wall).
-ru Вот это харизма! Она идёт с тобой. Вези её к себе или найди тихое местечко.
-es ¡Menudo rollo tienes! Se va contigo. Llévala a casa o busca un rincón tranquilo.
-
-> She's all yours — lead her to your car and head back to your crib.
-ru Она твоя. Веди её к машине, и поезжайте к тебе.
-es Es toda tuya. Llévala al coche y tirad para tu casa.
-
-> Clean pickup! She's following you now — GPS set to your nearest safehouse.
-ru Красиво подкатил! Она идёт за тобой, маршрут до ближайшего дома уже на карте.
-es ¡Ligue limpio! Ya te sigue, y el GPS marca tu casa más cercana.
-
-> "Not tonight, honey. Save the lines for someone else."
-ru «Не сегодня, дорогуша. Прибереги свои подкаты для другой».
-es «Esta noche no, cariño. Guárdate el numerito para otra».
-
-> She rolls her eyes and waves you off across the club floor.
-ru Она закатывает глаза и отмахивается от тебя на весь клуб.
-es Pone los ojos en blanco y te despacha delante de todo el club.
-
-> "Nice try, big guy. I'm not leaving the club with you."
-ru «Хорошая попытка, здоровяк. Но с тобой я никуда не пойду».
-es «Buen intento, grandullón. Contigo no me voy a ningún lado».
-
-> Rejected! She laughs you off and turns back to the music.
-ru Мимо! Она смеётся и снова поворачивается к музыке.
-es ¡Fallaste! Se ríe y vuelve a la música.
-
-> "Keep walking, pal. Not interested."
-ru «Иди куда шёл, приятель. Не интересно».
-es «Sigue tu camino, amigo. No me interesa».
-
-> She scoffs, shakes her head, and brushes right past you.
-ru Она фыркает, качает головой и проходит мимо.
-es Resopla, niega con la cabeza y pasa de largo.
-
-> "Seriously? Try that line on someone else."
-ru «Серьёзно? Испытай этот подкат на ком-нибудь другом».
-es «¿En serio? Prueba esa frase con otra».
-
-> Curved! She waves you off and keeps moving down the block.
-ru Отворот-поворот! Она отмахивается и идёт дальше.
-es ¡Cobra! Te aparta con la mano y sigue calle abajo.
-
-> She likes your style. She's coming along: show her the city.
-ru Ей нравится твой стиль. Она идёт с тобой, покажи ей город.
-es Le gusta tu estilo. Se viene contigo: enséñale la ciudad.
-
-> You clicked right away. She's following you, so take her for a drive.
-ru Вы сразу нашли общий язык. Она идёт с тобой, прокати её по городу.
-es Habéis conectado al instante. Te sigue: llévala a dar una vuelta.
-
-> She laughs and links arms with you. The night is yours.
-ru Она смеётся и берёт тебя под руку. Эта ночь ваша.
-es Se ríe y te coge del brazo. La noche es vuestra.
-
-> "You're sweet, but not tonight."
-ru «Ты милая, но не сегодня».
-es «Eres un encanto, pero esta noche no».
-
-> She smiles, shakes her head and moves on.
-ru Она улыбается, качает головой и идёт дальше.
-es Sonríe, niega con la cabeza y sigue su camino.
-
-> "Sorry, I've got plans." She waves and walks off.
-ru «Прости, у меня планы». Она машет рукой и уходит.
-es «Lo siento, tengo planes». Se despide con la mano y se va.
-
-> "In your dreams, creep! Get lost!"
-ru «Мечтай, извращенец! Проваливай!»
-es «¡Ni en sueños, baboso! ¡Piérdete!»
-
-> She flips you off and walks straight away.
-ru Она показывает тебе средний палец и уходит.
-es Te enseña el dedo y se larga.
-
-> "Way too forward. Back off!"
-ru «Полегче на поворотах. Отвали!»
-es «Vas demasiado rápido. ¡Aparta!»
-
-> "Wow. Try that again, slower."
-ru «Ого. А теперь то же самое, но помедленнее».
-es «Vaya. Repítelo, pero más despacio».
-
-> "Straight to that? You'll have to do better."
-ru «Так сразу? Придётся постараться получше».
-es «¿Así, de golpe? Tendrás que esforzarte más».
-
-> "Cute. But it's not going to be that easy."
-ru «Мило. Но так просто не получится».
-es «Qué mono. Pero no va a ser tan fácil».
-
-> "Hm. Not sold yet. What else you got?"
-ru «Хм. Пока не впечатляет. Что ещё у тебя есть?»
-es «Mmm. Aún no me convences. ¿Qué más tienes?»
-
-> "That line? Really? Okay, talk to me."
-ru «И это твой подкат? Серьёзно? Ладно, рассказывай».
-es «¿Esa frase? ¿De verdad? Venga, cuéntame».
-
-> She smiles. That landed.
-ru Она улыбается. Попал в точку.
-es Sonríe. Has acertado.
-
-> She laughs. Keep going.
-ru Она смеётся. Продолжай.
-es Se ríe. Sigue así.
-
-> She steps a little closer.
-ru Она подходит чуть ближе.
-es Se acerca un poco más.
-
-> She looks away. Wrong move.
-ru Она отводит взгляд. Мимо.
-es Aparta la mirada. Mal movimiento.
-
-> "Uh... okay." That didn't land.
-ru «Э-э… ладно». Не зашло.
-es «Eh... vale». No ha colado.
-
-> She checks her phone. You're losing her.
-ru Она проверяет телефон. Ты её теряешь.
-es Mira el móvil. La estás perdiendo.
-
-> "Let me guess, you say that to every girl out here."
-ru «Дай угадаю: ты всем девушкам это говоришь».
-es «A ver si adivino: eso se lo dices a todas».
-
-> "Only the ones who'd call me out on it."
-ru «Только тем, кто меня на этом поймает».
-es «Solo a las que me pillan».
-
-> "Yeah, and it usually works."
-ru «Ага, и обычно срабатывает».
-es «Sí, y suele funcionar».
-
-> "I've had a really long day. I'm not in the mood for games."
-ru «У меня был очень длинный день. Мне не до игр».
-es «He tenido un día larguísimo. No estoy para jueguecitos».
-
-> "Fair. Want to tell me about it?"
-ru «Понимаю. Хочешь рассказать?»
-es «Normal. ¿Quieres contármelo?»
-
-> "Come on, smile a little."
-ru «Да ладно, улыбнись хоть чуть-чуть».
-es «Venga, sonríe un poco».
-
-> "So what do you even do?" She sounds actually curious.
-ru «И чем ты вообще занимаешься?» Кажется, ей правда интересно.
-es «¿Y tú a qué te dedicas?» Parece curiosidad de verdad.
-
-> "Odd jobs. Nothing I'd brag about."
-ru «Да так, подработки. Хвастаться нечем».
-es «Chapuzas. Nada de lo que presumir».
-
-> "I'm kind of a big deal around here."
-ru «Я тут, вообще-то, важная шишка».
-es «Por aquí soy todo un personaje».
-
-> "Okay, make me laugh. You've got one shot."
-ru «Ладно, рассмеши меня. Одна попытка».
-es «Vale, hazme reír. Tienes un intento».
-
-> "I practiced this in the mirror. It went better there."
-ru «Я репетировал перед зеркалом. Там выходило лучше».
-es «Lo ensayé delante del espejo. Allí salía mejor».
-
-> "I'm not really the funny type."
-ru «Да я как-то не по шуткам».
-es «No soy muy gracioso, la verdad».
-
-> She looks you up and down. "You always dress like that?"
-ru Она оглядывает тебя с ног до головы. «Ты всегда так одеваешься?»
-es Te mira de arriba abajo. «¿Siempre vistes así?»
-
-> "This is me making an effort."
-ru «Это я ещё старался».
-es «Y eso que hoy me he esforzado».
-
-> "You're one to talk."
-ru «На себя посмотри».
-es «Pues anda que tú».
-
-> "My friends are waiting for me, you know."
-ru «Меня, между прочим, подруги ждут».
-es «Oye, que me esperan mis amigas».
-
-> "Then I'll be quick. One minute, and you decide."
-ru «Тогда я быстро. Одна минута, а дальше решаешь ты».
-es «Seré rápido. Un minuto y decides tú».
-
-> "Forget them, they can wait."
-ru «Забудь про них, подождут».
-es «Olvídate de ellas, que esperen».
-
-> "My ex had that same confidence. Didn't end well."
-ru «У моего бывшего была такая же самоуверенность. Кончилось плохо».
-es «Mi ex iba así de sobrado. No acabó bien».
-
-> "Then let's go slow. No pressure."
-ru «Тогда не будем спешить. Без давления».
-es «Pues vamos despacio. Sin presión».
-
-> "Sounds like he couldn't handle you."
-ru «Похоже, он с тобой просто не справился».
-es «Se ve que no pudo contigo».
-
-> "I just moved here. I barely know the city."
-ru «Я только переехала. Города почти не знаю».
-es «Acabo de mudarme. Casi no conozco la ciudad».
-
-> "What made you pick Vice City?"
-ru «А почему именно Вайс-Сити?»
-es «¿Y por qué elegiste Vice City?»
-
-> "It's easy. Just stick with me."
-ru «Всё просто: держись меня».
-es «Es fácil. Tú pégate a mí».
-
-> She tries not to smile. "You don't give up, do you?"
-ru Она старается не улыбаться. «Ты не сдаёшься, да?»
-es Intenta no sonreír. «No te rindes, ¿eh?»
-
-> "Say the word and I'm gone. But you're smiling."
-ru «Одно слово, и я уйду. Но ты улыбаешься».
-es «Dímelo y me voy. Pero estás sonriendo».
-
-> "Never. I always get what I want."
-ru «Никогда. Я всегда получаю, что хочу».
-es «Nunca. Siempre consigo lo que quiero».
-
-> "I like people who do crazy stuff. You look kind of safe."
-ru «Люблю тех, кто творит безумства. А ты какой-то… безопасный».
-es «Me gusta la gente que hace locuras. Tú pareces muy formal».
-
-> "Give me a day and I'll ruin that opinion."
-ru «Дай мне один день, и ты передумаешь».
-es «Dame un día y te cambio esa opinión».
-
-> "Safe is good. I'm in bed by ten."
-ru «Безопасный это хорошо. Я в десять уже сплю».
-es «Ser formal está bien. A las diez ya estoy durmiendo».
-
-> "I hate when people only talk about themselves."
-ru «Ненавижу, когда люди говорят только о себе».
-es «Odio a la gente que solo habla de sí misma».
-
-> "Then your turn. What are you into?"
-ru «Тогда твоя очередь. Что любишь ты?»
-es «Pues te toca. ¿Qué te gusta a ti?»
-
-> "Same. Like this one time, I..."
-ru «Я тоже. Вот у меня однажды был случай…»
-es «Yo igual. Mira, una vez yo...»
-
-> "You seem nervous." She says it kindly.
-ru «Ты, кажется, волнуешься». Она говорит это по-доброму.
-es «Pareces nervioso». Lo dice con cariño.
-
-> "A little. You're kind of intimidating."
-ru «Немного. Ты слегка пугаешь».
-es «Un poco. Impones bastante».
-
-> "Me? Nervous? Please."
-ru «Я? Волнуюсь? Я тебя умоляю».
-es «¿Yo? ¿Nervioso? Por favor».
+> Hey, you!
+ru О, привет!
+es ¡Hola, tú!
+
+> One more step and I scream!
+ru Ещё шаг, и я закричу!
+es ¡Un paso más y grito!
+
+> She finishes her drink and takes your arm. The night just got better.
+ru Она допивает коктейль и берёт тебя под руку. Вечер стал интереснее.
+es Se termina la copa y te coge del brazo. La noche acaba de mejorar.
+
+> "Finally, somebody fun." She grabs her purse and heads for the exit with you.
+ru «Наконец-то кто-то нескучный». Она хватает сумочку и идёт с тобой к выходу.
+es "Por fin alguien divertido." Coge el bolso y va contigo hacia la salida.
+
+> She waves goodbye to her friends and leaves the dance floor with you.
+ru Она машет подругам и уходит с танцпола вместе с тобой.
+es Se despide de sus amigas y deja la pista contigo.
+
+> "Okay, you got me." She's coming along: your place, or anywhere quiet.
+ru «Ладно, уговорил». Она идёт с тобой: к тебе или в любое тихое место.
+es "Vale, me has convencido." Se va contigo: a tu casa o a cualquier sitio tranquilo.
+
+> She puts her phone away and walks beside you. All yours tonight.
+ru Она убирает телефон и идёт рядом. Сегодня она вся твоя.
+es Guarda el móvil y camina a tu lado. Esta noche es toda tuya.
+
+> "Lead the way." She follows you, and the way home is on your map.
+ru «Веди». Она идёт за тобой, дорога домой уже на карте.
+es "Tú guías." Te sigue, y el camino a casa está en el mapa.
+
+> "Sweet of you. But I came here to dance."
+ru «Мило. Но я пришла сюда танцевать».
+es "Qué majo. Pero he venido a bailar."
+
+> She turns to the bartender as if you weren't there.
+ru Она отворачивается к бармену, будто тебя тут нет.
+es Se vuelve hacia el camarero como si no estuvieras.
+
+> "I've heard that one twice tonight. Good luck, though."
+ru «Я это сегодня уже дважды слышала. Но удачи тебе».
+es "Eso ya me lo han dicho dos veces hoy. Suerte, eh."
+
+> She pats you on the shoulder and disappears into the crowd.
+ru Она хлопает тебя по плечу и растворяется в толпе.
+es Te da una palmadita en el hombro y se pierde entre la gente.
+
+> "I'm late, I'm tired and I'm taken. Bye!"
+ru «Я опаздываю, устала и занята. Пока!»
+es "Llego tarde, estoy cansada y tengo pareja. ¡Adiós!"
+
+> She puts her headphones back in and walks on.
+ru Она снова надевает наушники и идёт дальше.
+es Se vuelve a poner los auriculares y sigue andando.
+
+> "Does that ever work? Honestly?"
+ru «Это хоть раз срабатывало? Честно?»
+es "¿Eso funciona alguna vez? ¿De verdad?"
+
+> She looks right through you and crosses the street.
+ru Она смотрит сквозь тебя и переходит дорогу.
+es Te mira como si fueras transparente y cruza la calle.
+
+> "I like you already." She's coming with you, so pick the first stop.
+ru «Ты мне уже нравишься». Она идёт с тобой, выбирай, куда сначала.
+es "Ya me caes bien." Se va contigo, así que elige la primera parada.
+
+> You finish each other's jokes. She's coming along for the ride.
+ru Вы уже заканчиваете шутки друг за другом. Она едет с тобой.
+es Ya os acabáis los chistes la una a la otra. Se viene contigo.
+
+> "Where are we going?" She is already walking next to you.
+ru «Куда идём?» Она уже шагает рядом.
+es "¿Adónde vamos?" Ya va caminando a tu lado.
+
+> "Another night I'd say yes. Take care!"
+ru «В другой вечер я бы согласилась. Береги себя!»
+es "Otra noche te diría que sí. ¡Cuídate!"
+
+> She thanks you for the kind words and goes on her way.
+ru Она благодарит за добрые слова и уходит своей дорогой.
+es Te da las gracias por tus palabras y sigue su camino.
+
+> "My sister is waiting for me, sorry!" She hurries off.
+ru «Меня сестра ждёт, прости!» И она убегает.
+es "¡Me espera mi hermana, perdona!" Y se va corriendo.
+
+> "Wow. No. Just no."
+ru «Ого. Нет. Просто нет».
+es "Vaya. No. Es que no."
+
+> She steps around you without a word.
+ru Она молча обходит тебя стороной.
+es Te rodea sin decir palabra.
+
+> "You don't even know my name!"
+ru «Ты даже имени моего не знаешь!»
+es "¡Si ni siquiera sabes cómo me llamo!"
+
+> "Slow down, cowboy. Start with hello."
+ru «Притормози, ковбой. Начни с привета».
+es "Despacio, vaquero. Empieza por un hola."
+
+> "That's brave. Not smart, but brave."
+ru «Смело. Не умно, но смело».
+es "Qué valiente. No muy listo, pero valiente."
+
+> "Not bad. Say something nobody has told me yet."
+ru «Неплохо. А теперь скажи то, чего мне ещё не говорили».
+es "No está mal. Dime algo que no me haya dicho nadie."
+
+> "Maybe. Convince me."
+ru «Может быть. Убеди меня».
+es "Puede. Convénceme."
+
+> "I give you two minutes. Use them well."
+ru «Даю тебе две минуты. Потрать их с умом».
+es "Te doy dos minutos. Aprovéchalos."
+
+> The corner of her mouth goes up. Good one.
+ru Уголок её губ пополз вверх. Удачно.
+es Se le escapa media sonrisa. Bien dicho.
+
+> She laughs out loud and covers her mouth.
+ru Она смеётся в голос и прикрывает рот ладонью.
+es Se ríe a carcajadas y se tapa la boca.
+
+> She turns to face you. You have her attention.
+ru Она поворачивается к тебе. Теперь она слушает.
+es Se gira hacia ti. Tienes toda su atención.
+
+> Her smile fades. That was the wrong thing to say.
+ru Её улыбка гаснет. Зря ты это сказал.
+es Se le borra la sonrisa. No era eso lo que quería oír.
+
+> "Right..." She takes half a step back.
+ru «Понятно...» Она отступает на полшага.
+es "Ya..." Da medio paso atrás.
+
+> She looks for somebody she knows in the crowd. Careful now.
+ru Она ищет глазами знакомых. Осторожнее.
+es Busca a algún conocido con la mirada. Cuidado ahora.
+
+> "How many girls have heard that one today?"
+ru «И скольким ты это сегодня сказал?»
+es "¿A cuántas les has dicho eso hoy?"
+
+> "One. And she's giving me a hard time."
+ru «Одной. И она меня не щадит».
+es "A una. Y me lo está poniendo difícil."
+
+> "I stopped counting."
+ru «Я сбился со счёта».
+es "He perdido la cuenta."
+
+> "My boss yelled at me for two hours. I'm not much fun tonight."
+ru «Начальник орал на меня два часа. Сегодня я не лучшая компания».
+es "Mi jefe me ha gritado dos horas. Hoy no soy buena compañía."
+
+> "Then complain. I'm a good listener."
+ru «Тогда жалуйся. Слушать я умею».
+es "Pues desahógate. Sé escuchar."
+
+> "Cheer up, it's not that bad."
+ru «Да ладно, не всё так плохо».
+es "Anímate, no será para tanto."
+
+> "And what do you do, when you're not stopping strangers?"
+ru «А чем ты занимаешься, когда не останавливаешь незнакомок?»
+es "¿Y a qué te dedicas cuando no paras a desconocidas?"
+
+> "Whatever pays the rent. It's never boring."
+ru «Чем придётся, лишь бы платить за жильё. Зато не скучно».
+es "A lo que pague el alquiler. Aburrirme no me aburro."
+
+> "Big things. You wouldn't understand."
+ru «Большими делами. Ты не поймёшь».
+es "A cosas grandes. No lo entenderías."
+
+> "Tell me a joke. A bad one is fine."
+ru «Расскажи анекдот. Можно несмешной».
+es "Cuéntame un chiste. Aunque sea malo."
+
+> "My love life. That's the whole joke."
+ru «Моя личная жизнь. Это и есть весь анекдот».
+es "Mi vida amorosa. Ese es el chiste."
+
+> "I left my jokes at home."
+ru «Шутки я забыл дома».
+es "Me he dejado los chistes en casa."
+
+> She points at your shirt. "Did you pick that yourself?"
+ru Она показывает на твою одежду. «Это ты сам выбирал?»
+es Señala tu ropa. "¿Eso lo has elegido tú?"
+
+> "In the dark. Be honest, how bad is it?"
+ru «В темноте. Скажи честно, всё плохо?»
+es "A oscuras. Sé sincera, ¿tan mal está?"
+
+> "It cost more than your whole outfit."
+ru «Это дороже, чем всё, что на тебе».
+es "Costó más que todo lo que llevas."
+
+> "I have to go soon. They're holding a table for us."
+ru «Мне скоро идти. Нам держат столик».
+es "Me tengo que ir pronto. Nos guardan una mesa."
+
+> "Then just your number, and I let you eat."
+ru «Тогда только номер, и я отпускаю тебя ужинать».
+es "Entonces solo tu número, y te dejo cenar."
+
+> "Tables come and go. I don't."
+ru «Столиков много, а я один».
+es "Mesas hay muchas. Como yo, no."
+
+> "I just got out of something. It was a mess."
+ru «Я недавно рассталась. Было тяжело».
+es "Acabo de salir de una relación. Fue un desastre."
+
+> "Then no plans. Just a walk and some fresh air."
+ru «Тогда без планов. Просто пройдёмся и подышим».
+es "Pues sin planes. Solo un paseo y aire fresco."
+
+> "I'm better than him, trust me."
+ru «Я лучше него, поверь».
+es "Yo soy mejor que él, créeme."
+
+> "I've been here for a week. I keep getting lost."
+ru «Я тут всего неделю. Постоянно теряюсь».
+es "Llevo aquí una semana. Me pierdo todo el rato."
+
+> "What do you miss the most from home?"
+ru «А чего из дома не хватает больше всего?»
+es "¿Qué es lo que más echas de menos de casa?"
+
+> "You need a man who knows the way."
+ru «Тебе нужен мужчина, который знает дорогу».
+es "Necesitas a un hombre que sepa el camino."
+
+> She shakes her head, but she's still here. "Stubborn, huh?"
+ru Она качает головой, но не уходит. «Упрямый, да?»
+es Niega con la cabeza, pero no se va. "Terco, ¿eh?"
+
+> "Only when it's worth it. Tell me to stop and I will."
+ru «Только когда оно того стоит. Скажи хватит, и я уйду».
+es "Solo cuando vale la pena. Dime que pare y paro."
+
+> "I don't take no for an answer."
+ru «Я не принимаю отказов».
+es "No acepto un no por respuesta."
+
+> "You look like somebody who reads the manual first."
+ru «Ты похож на того, кто сначала читает инструкцию».
+es "Tienes pinta de leerte antes las instrucciones."
+
+> "I lost the manual years ago. Want proof?"
+ru «Инструкцию я потерял давным-давно. Доказать?»
+es "Las instrucciones las perdí hace años. ¿Quieres pruebas?"
+
+> "Of course. Safety first."
+ru «Конечно. Безопасность прежде всего».
+es "Claro. La seguridad es lo primero."
+
+> "The last guy talked about his car for an hour."
+ru «Прошлый час рассказывал мне про свою тачку».
+es "El último se pasó una hora hablando de su coche."
+
+> "I'll shut up, then. What did you want to talk about?"
+ru «Тогда я молчу. А ты о чём хотела поговорить?»
+es "Pues me callo. ¿De qué querías hablar tú?"
+
+> "What was he driving? Mine is faster."
+ru «А что за тачка? Моя быстрее».
+es "¿Qué coche era? El mío corre más."
+
+> She tilts her head. "Your hands are shaking a little."
+ru Она наклоняет голову. «У тебя руки чуть дрожат».
+es Ladea la cabeza. "Te tiemblan un poco las manos."
+
+> "They know who I'm talking to."
+ru «Они знают, с кем я говорю».
+es "Saben con quién estoy hablando."
+
+> "Too much coffee. Nothing to do with you."
+ru «Кофе перепил. Ты тут ни при чём».
+es "Demasiado café. No tiene nada que ver contigo."
 
 # what the current lap dance move is called
 
@@ -1763,3 +1767,157 @@ ru VIP: руки можно
 es VIP: con las manos
 
 = Intimacy
+
+# ---------------------------------------------------------------- more small talk
+
+> "It's too hot to think. How do people live here?"
+ru «Слишком жарко, чтобы думать. Как тут люди живут?»
+es "Hace demasiado calor para pensar. ¿Cómo vive la gente aquí?"
+
+> "Slowly, and in the shade. There's a spot with ice around the corner."
+ru «Медленно и в тени. За углом есть место, где дают лёд».
+es "Despacio y a la sombra. A la vuelta hay un sitio con hielo."
+
+> "Wear less, that's how."
+ru «Носи меньше одежды, вот как».
+es "Llevando menos ropa, así."
+
+> "I'm terrible at small talk." She shrugs.
+ru «Я совсем не умею болтать о пустяках». Она пожимает плечами.
+es "Se me da fatal charlar por charlar." Se encoge de hombros.
+
+> "Then skip it. What kept you awake last night?"
+ru «Тогда не будем. О чём ты думала прошлой ночью перед сном?»
+es "Pues nos lo saltamos. ¿Qué te quitó el sueño anoche?"
+
+> "Nice weather today, huh?"
+ru «Хорошая сегодня погода, да?»
+es "Buen tiempo hoy, ¿eh?"
+
+> "Somebody stole my bike this morning."
+ru «Сегодня утром у меня украли велосипед».
+es "Esta mañana me han robado la bici."
+
+> "What did it look like? I notice things."
+ru «Как он выглядел? Я наблюдательный».
+es "¿Cómo era? Me fijo en las cosas."
+
+> "It's Vice City. Get over it."
+ru «Это Вайс-Сити. Забудь».
+es "Esto es Vice City. Supéralo."
+
+> "Guess what I do for a living. One try."
+ru «Угадай, кем я работаю. Одна попытка».
+es "Adivina en qué trabajo. Un intento."
+
+> "Something with people. You looked at me before I said a word."
+ru «С людьми. Ты посмотрела на меня раньше, чем я заговорил».
+es "Algo con gente. Me has mirado antes de que dijera nada."
+
+> "Something easy, I bet."
+ru «Что-нибудь лёгкое, наверняка».
+es "Algo fácil, seguro."
+
+> She holds up a melting ice cream. "This is a race and I'm losing."
+ru Она показывает тающее мороженое. «Это гонка, и я проигрываю».
+es Enseña un helado que se derrite. "Esto es una carrera y voy perdiendo."
+
+> "Hold on, I have napkins. I came prepared."
+ru «Погоди, у меня есть салфетки. Я подготовился».
+es "Espera, tengo servilletas. Vengo preparado."
+
+> "Give it here, I'll finish it."
+ru «Давай сюда, я доем».
+es "Trae, ya me lo acabo yo."
+
+> "My dog likes everybody. He's not here to help you, though."
+ru «Мой пёс любит всех. Но сейчас его нет, и он тебе не поможет».
+es "A mi perro le cae bien todo el mundo. Pero hoy no está para ayudarte."
+
+> "Then I'll need his name and his favourite treat."
+ru «Тогда мне нужны его имя и любимое лакомство».
+es "Pues necesito su nombre y su premio favorito."
+
+> "Dogs are a lot of work. You should get a fish."
+ru «С собаками столько возни. Заведи рыбку».
+es "Los perros dan mucho trabajo. Mejor un pez."
+
+> "I sing when I drive. Badly. People stare."
+ru «Я пою за рулём. Плохо. Люди оборачиваются».
+es "Canto cuando conduzco. Mal. La gente se queda mirando."
+
+> "Good. I only know the second verse of everything."
+ru «Отлично. Я всегда помню только второй куплет».
+es "Perfecto. Yo solo me sé la segunda estrofa de todo."
+
+> "Maybe leave that to the radio."
+ru «Может, оставишь это радио?»
+es "Igual eso déjaselo a la radio."
+
+> "If you could leave tomorrow, where would you go?"
+ru «Если бы завтра можно было уехать, куда бы ты отправился?»
+es "Si pudieras irte mañana, ¿adónde irías?"
+
+> "Somewhere with no signal. And you?"
+ru «Туда, где нет связи. А ты?»
+es "A un sitio sin cobertura. ¿Y tú?"
+
+> "Nowhere. Everything I need is mine already."
+ru «Никуда. Всё, что мне нужно, у меня уже есть».
+es "A ninguno. Ya tengo todo lo que necesito."
+
+> She looks at your hands. "You work hard, or you fight a lot?"
+ru Она смотрит на твои руки. «Много работаешь или много дерёшься?»
+es Te mira las manos. "¿Trabajas mucho o te peleas mucho?"
+
+> "Both, but never on a day off."
+ru «И то и другое, но не в выходной».
+es "Las dos cosas, pero nunca en mi día libre."
+
+> "You should see the other guys."
+ru «Видела бы ты остальных».
+es "Tendrías que ver a los otros."
+
+> "I failed my driving test. Again." She sighs.
+ru «Я снова завалила экзамен на права». Она вздыхает.
+es "He suspendido el examen de conducir. Otra vez." Suspira.
+
+> "Third time's the charm. I know an empty parking lot."
+ru «В третий раз повезёт. Я знаю пустую парковку».
+es "A la tercera va la vencida. Conozco un aparcamiento vacío."
+
+> "I passed on the first try."
+ru «А я сдал с первого раза».
+es "Yo aprobé a la primera."
+
+> "Tell me one true thing about you."
+ru «Скажи о себе что-нибудь. Но правду».
+es "Dime una sola cosa de ti que sea verdad."
+
+> "I walked past you once and came back."
+ru «Я уже прошёл мимо тебя и вернулся».
+es "Ya había pasado de largo y he vuelto."
+
+> "I'm great at everything."
+ru «Я хорош во всём».
+es "Se me da bien todo."
+
+> "It's my birthday and nobody called." She says it to the street, not to you.
+ru «У меня сегодня день рождения, и никто не позвонил». Она говорит это улице, а не тебе.
+es "Es mi cumpleaños y no ha llamado nadie." Se lo dice a la calle, no a ti.
+
+> "Happy birthday. Cake first, names later?"
+ru «С днём рождения. Сначала торт, потом имена?»
+es "Feliz cumpleaños. ¿Primero la tarta y luego los nombres?"
+
+> "How old? You don't look it."
+ru «Сколько стукнуло? По тебе не скажешь».
+es "¿Cuántos? No los aparentas."
+
+> Aim at her to choose what to do together.
+ru Прицелься на неё, чтобы выбрать, чем заняться вместе.
+es Apunta hacia ella para elegir qué hacer juntos.
+
+> Aim at him to choose what to do together.
+ru Прицелься на него, чтобы выбрать, чем заняться вместе.
+es Apunta hacia él para elegir qué hacer juntos.

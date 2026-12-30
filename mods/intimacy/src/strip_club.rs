@@ -1335,12 +1335,12 @@ pub fn start_apartment_lap_dance(
     );
     set_desired_objective(
         &mut st,
-        Some("Give your ~COLOR_MISSION_SIDE~client~s~ a private lap dance — or press [X/G] to upsell a ~COLOR_MONEY~VIP Happy Ending~s~."),
+        Some("The booth is yours: dance for your ~COLOR_MISSION_SIDE~client~s~, or press [X/G] and talk him into a ~COLOR_MONEY~VIP Happy Ending~s~."),
     );
     undress::request_toast(
         "PRIVATE LAP DANCE",
         &format!(
-            "Dancing for {client_name}! [Y/E] Next Move | [X/G] VIP Happy Ending (+$250) / Strip | [B] Finish | RB+Sticks: Move"
+            "{client_name} can't look away! [Y/E] Next Move | [X/G] VIP Happy Ending (+$250) / Strip | [B] Finish | RB+Sticks: Move"
         ),
         4.5,
     );
@@ -1874,7 +1874,7 @@ fn clock_out_inner(st: &mut StripClubState, player: Option<usize>, reason: &str,
             undress::request_toast(
                 "SHIFT COMPLETE",
                 &format!(
-                    "Clocked out! Earned ${total} (${} tips, {} dances, {} VIP)",
+                    "That's a wrap! ${total} tonight (tips ${}, dances {}, VIP {})",
                     st.shift_tips_usd, st.shift_dances_count, st.shift_vip_count
                 ),
                 4.5,
@@ -2013,14 +2013,14 @@ pub fn on_scene_stopped(user_exit: bool) {
         st.client_agreed_vip_upfront = false;
         set_desired_objective(
             &mut st,
-            Some("You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor."),
+            Some("The curtain is closed: this is the ~COLOR_MISSION_SIDE~VIP booth~s~. [Y/E] takes you ~COLOR_MISSION_SIDE~back to the floor~s~."),
         );
     } else {
         release_client_inner(&mut st, true, now);
         st.phase = ClubPhase::OnShiftFloor;
         set_desired_objective(
             &mut st,
-            Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+            Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
         );
     }
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
@@ -2140,12 +2140,12 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                             .map_or("The Jack of Hearts", |v| v.name);
                         set_desired_objective(
                             &mut st,
-                            Some("Jump onto the ~COLOR_MISSION_SIDE~stage~s~ to work the pole for tips, or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                            Some("Get up on the ~COLOR_MISSION_SIDE~stage~s~ and dance for tips, or take somebody to a ~COLOR_MISSION_SIDE~private booth~s~."),
                         );
                         undress::request_toast(
                             "SHIFT STARTED",
                             &format!(
-                                "Clocked in at {vname}! Jump up on stage to work the poles, or approach a guy for a private dance."
+                                "The night at {vname} begins! Take the stage, or pick somebody from the crowd."
                             ),
                             4.5,
                         );
@@ -2265,7 +2265,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                                 );
                                 undress::request_toast(
                                     "VIP BOOTH",
-                                    "No private VIP booth seat found nearby right now.",
+                                    "Every booth is taken. Try again in a minute.",
                                     3.5,
                                 );
                                 release_client_inner(&mut st, false, now);
@@ -2334,7 +2334,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                                     LAP_DANCING_FAST.store(false, Ordering::Release);
                                     set_desired_objective(
                                         &mut st,
-                                        Some("You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor."),
+                                        Some("The curtain is closed: this is the ~COLOR_MISSION_SIDE~VIP booth~s~. [Y/E] takes you ~COLOR_MISSION_SIDE~back to the floor~s~."),
                                     );
                                 } else {
                                     release_client_inner(&mut st, false, now);
@@ -2356,11 +2356,11 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                         match st.lap_strip {
                             LapStripStage::TopOff => {
                                 undress::request_strip(player, StripLevel::Top, true);
-                                undress::request_toast("VIP TEASE", "Top removed!", 2.5);
+                                undress::request_toast("VIP TEASE", "The top is gone!", 2.5);
                             }
                             LapStripStage::FullNude => {
                                 undress::request_strip(player, StripLevel::Full, true);
-                                undress::request_toast("VIP TEASE", "Fully nude!", 2.5);
+                                undress::request_toast("VIP TEASE", "Nothing left to take off!", 2.5);
                             }
                             LapStripStage::ShiftOutfit => {
                                 undress::request_restore_ped(player);
@@ -2703,7 +2703,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                 st.next_tip_ms = now.saturating_add(5_000);
                 set_desired_objective(
                     &mut st,
-                    Some("Perform on the ~COLOR_MISSION_SIDE~stage pole~s~ to hype the crowd and earn ~COLOR_MONEY~cash tips~s~."),
+                    Some("Dance at the ~COLOR_MISSION_SIDE~stage pole~s~: the louder the crowd, the more ~COLOR_MONEY~cash~s~ lands at your feet."),
                 );
                 HAS_SCRIPT_WORK.store(true, Ordering::Release);
                 tracing::info!(
@@ -2843,7 +2843,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
             release_crowd_inner(&mut st);
             set_desired_objective(
                 &mut st,
-                Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
             );
         }
     }
@@ -2947,7 +2947,7 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                     st.phase = ClubPhase::OnShiftFloor;
                     set_desired_objective(
                         &mut st,
-                        Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                        Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
                     );
                 }
                 return;
@@ -2993,14 +2993,14 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                     st.phase = ClubPhase::InVipBoothIdle;
                     set_desired_objective(
                         &mut st,
-                        Some("You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor."),
+                        Some("The curtain is closed: this is the ~COLOR_MISSION_SIDE~VIP booth~s~. [Y/E] takes you ~COLOR_MISSION_SIDE~back to the floor~s~."),
                     );
                 } else {
                     release_client_inner(&mut st, false, now);
                     st.phase = ClubPhase::OnShiftFloor;
                     set_desired_objective(
                         &mut st,
-                        Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                        Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
                     );
                 }
                 return;
@@ -3097,14 +3097,14 @@ pub fn tick_frame(game_foreground: bool, game_paused: bool, scene_active: bool) 
                     st.phase = ClubPhase::InVipBoothIdle;
                     set_desired_objective(
                         &mut st,
-                        Some("You're in the ~COLOR_MISSION_SIDE~private VIP booth~s~. Press [Y/E] to ~COLOR_MISSION_SIDE~leave the booth~s~ and return to the club floor."),
+                        Some("The curtain is closed: this is the ~COLOR_MISSION_SIDE~VIP booth~s~. [Y/E] takes you ~COLOR_MISSION_SIDE~back to the floor~s~."),
                     );
                 } else {
                     release_client_inner(&mut st, true, now);
                     st.phase = ClubPhase::OnShiftFloor;
                     set_desired_objective(
                         &mut st,
-                        Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                        Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
                     );
                 }
                 return;
@@ -3380,7 +3380,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         LAP_DANCING_FAST.store(true, Ordering::Release);
                         set_desired_objective(
                             &mut st,
-                            Some("Enjoy the ~COLOR_MISSION_SIDE~private lap dance~s~ — or press [X/G] to offer a ~COLOR_MONEY~VIP Happy Ending~s~."),
+                            Some("Take your time with this ~COLOR_MISSION_SIDE~dance~s~, or press [X/G] and offer the ~COLOR_MONEY~VIP Happy Ending~s~."),
                         );
                         undress::request_toast(
                             "PRIVATE VIP BOOTH",
@@ -3438,11 +3438,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     st.phase = ClubPhase::OnShiftFloor;
                     set_desired_objective(
                         &mut st,
-                        Some("Work the ~COLOR_MISSION_SIDE~stage pole~s~ for tips or invite a patron to a ~COLOR_MISSION_SIDE~private dance~s~."),
+                        Some("The money is on the ~COLOR_MISSION_SIDE~stage pole~s~ and in the ~COLOR_MISSION_SIDE~private booths~s~. Your choice."),
                     );
                     undress::request_toast(
                         "BACK ON THE FLOOR",
-                        "Returned to the main club floor.",
+                        "The music gets louder: you are among the guests again.",
                         3.0,
                     );
                     tracing::info!("intimacy[club]: booth exit fade-in started ({BOOTH_FADE_IN_MS}ms) -> OnShiftFloor");
@@ -3925,11 +3925,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             };
             let body = if payout.is_tip {
                 format!(
-                    "+${} tip from the crowd! (Shift Tips: ${} | Cash: ${display_bal})",
+                    "The crowd throws ${}! (Tonight: ${} | On you: ${display_bal})",
                     payout.amount_usd, st.shift_tips_usd
                 )
             } else {
-                format!("Earned +${} (Cash: ${display_bal})", payout.amount_usd)
+                format!("${} for you (On you: ${display_bal})", payout.amount_usd)
             };
             undress::request_toast(payout.toast_title, &body, 3.8);
         } else {

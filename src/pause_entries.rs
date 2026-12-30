@@ -549,6 +549,97 @@ unsafe fn clone_settings_button(
     cloned
 }
 
+/// Has a text widget show the label `hash`, or show it again after the label's text has changed.
+///
+/// # Safety
+/// `text` must be a live text widget of the title mapped at `base` that owns no text of its own, on the title's
+/// main thread.
+pub unsafe fn show_label(base: usize, text: usize, hash: u32) {
+    unsafe {
+        *((text + 0x198) as *mut u32) = hash;
+        let refresh: unsafe extern "system" fn(*mut c_void) -> u8 = std::mem::transmute(base + RVA_UITEXT_REFRESH);
+        refresh(text as *mut c_void);
+    }
+}
+
+/// The children of a live widget; none when it is of a kind that has none.
+///
+/// # Safety
+/// `widget` must be a live widget of the title mapped at `base`.
+pub unsafe fn widget_children(base: usize, widget: usize) -> Vec<usize> {
+    let Some((n, list)) = (unsafe { container_children(base, widget as *mut c_void) }) else { return Vec::new() };
+    (0..n as usize).map(|i| unsafe { *list.add(i) } as usize).filter(|&k| k != 0).collect()
+}
+
+/// What a widget is drawn with (a node of the title's drawing tree, owned by the widget).
+const W_DRAWING: usize = 0xD0;
+
+/// A fresh copy still points at what the original is drawn with, and the title's own next step gives that back: the
+/// original would keep pointers to freed nodes and the title crashes on them seconds later. The copy forgets them
+/// first and gets its own when it is shown.
+unsafe fn forget_drawing(base: usize, src: *mut c_void, copy: *mut c_void, depth: u32) {
+    if src.is_null() || copy.is_null() || src == copy || depth > 8 {
+        return;
+    }
+    unsafe {
+        let mine = (copy as usize + W_DRAWING) as *mut usize;
+        if mine.read() == *((src as usize + W_DRAWING) as *const usize) {
+            mine.write(0);
+        }
+        let (Some((sn, sp)), Some((cn, cp))) = (container_children(base, src), container_children(base, copy)) else { return };
+        for i in 0..sn.min(cn) as usize {
+            forget_drawing(base, *sp.add(i), *cp.add(i), depth + 1);
+        }
+    }
+}
+
+/// Copies the widget `from` with everything in it and puts the copy into `into` as child `at`, the same way the
+/// Mod Settings entry is made. `prepare` gets the copy before it has its place. `None` when that did not work;
+/// nothing is left behind then.
+///
+/// # Safety
+/// Both must be live widgets of the title mapped at `base`, on the title's main thread.
+pub unsafe fn copy_widget_into(base: usize, from: usize, into: usize, at: i32, prepare: impl FnOnce(usize)) -> Option<usize> {
+    type GetCloneDesc = unsafe extern "system" fn(*mut c_void) -> *mut c_void;
+    type DeepCloneFn = unsafe extern "system" fn(*mut c_void, *mut c_void, *mut *mut c_void, *mut c_void) -> u8;
+    type InitWidgetFn = unsafe extern "system" fn(*mut c_void);
+    type AssignIdFn = unsafe extern "system" fn(*mut c_void, *mut c_void, u32);
+    type InsertChildFn = unsafe extern "system" fn(*mut c_void, *mut c_void, i32) -> u8;
+    type DestroyWidget = unsafe extern "system" fn(*mut c_void);
+    let (src, parent) = (from as *mut c_void, into as *mut c_void);
+    unsafe {
+        let vt = *(src as *const *const usize);
+        let desc = std::mem::transmute::<usize, GetCloneDesc>(*vt.add(2))(src);
+        let registry = *((base + RVA_CLONE_REGISTRY) as *const *mut c_void);
+        if desc.is_null() || registry.is_null() {
+            return None;
+        }
+        let mut copy: *mut c_void = std::ptr::null_mut();
+        let ok = std::mem::transmute::<usize, DeepCloneFn>(base + RVA_DEEP_CLONE)(src, desc, &mut copy, registry);
+        if ok == 0 || copy.is_null() {
+            tracing::warn!("widget copy: the title did not make one");
+            return None;
+        }
+        forget_drawing(base, src, copy, 0);
+        std::mem::transmute::<usize, InitWidgetFn>(base + RVA_INIT_WIDGET)(copy);
+        if let Some((depth, off)) = clone_alias_check(base, src, copy, 0) {
+            tracing::warn!(depth, field = format_args!("{off:#x}"), "widget copy: shares memory with the original; dropped");
+            destroy_after_unshare(base, src, copy);
+            return None;
+        }
+        prepare(copy as usize);
+        let destroy: DestroyWidget = std::mem::transmute(base + RVA_DESTROY_WIDGET);
+        let count = container_children(base, parent).map_or(0, |c| c.0);
+        std::mem::transmute::<usize, AssignIdFn>(base + RVA_ASSIGN_UNIQUE_ID)(parent, copy, count);
+        if std::mem::transmute::<usize, InsertChildFn>(base + RVA_INSERT_CHILD)(parent, copy, at) == 0 {
+            tracing::warn!("widget copy: could not be put in its place");
+            destroy(copy);
+            return None;
+        }
+        Some(copy as usize)
+    }
+}
+
 /// After a failed alias check: zero every owned field of the clone that equals the source's,
 /// over the whole subtree, then destroy the clone (so nothing of Settings is freed).
 unsafe fn destroy_after_unshare(base: usize, src: *mut c_void, clone: *mut c_void) {
@@ -894,9 +985,13 @@ fn dyn_labels() -> &'static std::sync::Mutex<DynRing> {
 /// Serves a dynamic runtime UTF-8 string for `hash` (`None` removes the override). Truncates safely at UTF-8 char
 /// boundaries to fit the slot and strips interior NUL bytes. The text is translated here.
 pub fn set_dynamic_label(hash: u32, text: Option<&str>) {
+    set_shown_label(hash, text.map(crate::i18n::tr).as_deref());
+}
+
+/// `set_dynamic_label` for a text that is in the player's language already.
+pub fn set_shown_label(hash: u32, text: Option<&str>) {
     let mut d = dyn_labels().lock().unwrap_or_else(|e| e.into_inner());
     if let Some(s) = text {
-        let s = crate::i18n::tr(s);
         let cleaned: String = s.chars().filter(|&c| c != '\0').collect();
         let mut end = cleaned.len().min(DYN_BUF_LEN - 1);
         while end > 0 && !cleaned.is_char_boundary(end) {
@@ -933,6 +1028,13 @@ pub fn set_label(hash: u32, text: Option<&'static std::ffi::CStr>) {
     if let (Some(t), Some(shown)) = (text, shown) {
         l.push((hash, t, shown));
     }
+}
+
+/// A label's English text and the text shown now.
+pub fn label_text(hash: u32) -> Option<(String, String)> {
+    let l = LABELS.lock().unwrap_or_else(|e| e.into_inner());
+    let (_, english, shown) = l.iter().find(|(h, ..)| *h == hash)?;
+    Some((english.to_string_lossy().into_owned(), shown.to_string_lossy().into_owned()))
 }
 
 /// The English texts of every label, for tests.

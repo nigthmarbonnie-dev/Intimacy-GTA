@@ -812,6 +812,11 @@ pub const RVA_APPLY_OUTFIT: usize = 0x0277_8520;
 pub const ENTRY_APPLY_OUTFIT: &[u8] = &[
     0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xEC, 0x08, 0x01, 0x00, 0x00,
 ];
+/// `BUILD_PED(u32 model, const Look12*, creator, params, u8) -> CPed*`: a new ped, dressed in the look from the
+/// start. A protagonist who comes back into the world after a switch is made here.
+pub const RVA_BUILD_PED: usize = 0x00DC_3FB0;
+pub const ENTRY_BUILD_PED: &[u8] =
+    &[0x41, 0x57, 0x41, 0x56, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x83, 0xEC, 0x60];
 
 /// Read-only ped state queries (100% TLS-free):
 /// - `IsPedDeadOrDying(ped_ref: u32) -> u8` (`0x144E23920`: checks `death_state in {5, 6}`).
@@ -954,11 +959,23 @@ pub const TASK_ID_SCRIPTED_ANIM: u32 = 0x97;
 pub const RVA_GET_SCRIPT_TASK_STATUS: usize = 0x044F_5070;
 pub const ENTRY_GET_SCRIPT_TASK_STATUS: &[u8] =
     &[0x56, 0x57, 0x53, 0x48, 0x83, 0xEC, 0x30, 0x48, 0x89, 0xCF, 0x89, 0xD1, 0xE8, 0xDF];
+/// `ShouldFlee(CTaskThreatResponse*, CPed*, out)` (`0x140D13720`): asked before and during every fight. Non-zero
+/// sends the ped running, `out[0]` is the reason. Its only callers are the task's own states (`0x140D12050`,
+/// `0x140D11D40`).
+pub const RVA_THREAT_SHOULD_FLEE: usize = 0x00D1_3720;
+/// Takes one hit off a ped: `(calculator, ped, attacker, response, &flags, .., ..)`. The calculator holds the damage
+/// (`+0x70`, f32), the weapon (`+0x78`) and the part of the body (`+0x7C`).
+pub const RVA_PED_DAMAGE: usize = 0x026D_22A0;
+pub const ENTRY_PED_DAMAGE: &[u8] =
+    &[0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xEC, 0x68, 0x01, 0x00, 0x00];
+pub const ENTRY_THREAT_SHOULD_FLEE: &[u8] =
+    &[0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xEC, 0x98, 0x01, 0x00, 0x00];
 /// Verified `TASK::TASK_TURN_PED_TO_FACE_ENTITY(const EntityRef16* ped_ref, CEntity* target, i32 duration_ms)`
 /// (`0x1444EC280`, wrapper `0x1444C4340`, hash `0xD0373A9A68626CC8`, `tid = 0x05`).
-pub const RVA_TASK_TURN_PED_TO_FACE_ENTITY: usize = 0x044E_C280;
+/// What the script wrapper at `0x44C87F0` calls: ped and target by reference, time in ms, turning speed.
+pub const RVA_TASK_TURN_PED_TO_FACE_ENTITY: usize = 0x01A5_F380;
 pub const ENTRY_TASK_TURN_PED_TO_FACE_ENTITY: &[u8] =
-    &[0x41, 0x57, 0x41, 0x56, 0x56, 0x57, 0x53, 0x48, 0x81, 0xEC, 0xA0, 0x00];
+    &[0x56, 0x57, 0x48, 0x81, 0xEC, 0x88, 0x00, 0x00, 0x00, 0xC5, 0xF8, 0x29];
 
 /// Native PTFX streaming & non-looped coordinate playback RVAs (1.0.2.1).
 /// Disassembly verified: `0x03C2_22E0` -> `0x03C2_20E0` (`START_PARTICLE_FX_NON_LOOPED_AT_COORD`),
@@ -1704,6 +1721,9 @@ pub fn verify_all_entries(b: usize) -> Result<(), String> {
         ("GetPedComp03", RVA_GET_PED_COMP_03, ENTRY_GET_PED_COMP_03),
         ("FindTaskActiveByType", RVA_FIND_TASK_ACTIVE_BY_TYPE, ENTRY_FIND_TASK_ACTIVE_BY_TYPE),
         ("TASK::GET_SCRIPT_TASK_STATUS", RVA_GET_SCRIPT_TASK_STATUS, ENTRY_GET_SCRIPT_TASK_STATUS),
+        ("CTaskThreatResponse::ShouldFlee", RVA_THREAT_SHOULD_FLEE, ENTRY_THREAT_SHOULD_FLEE),
+        ("CPedDamageCalculator::ApplyDamage", RVA_PED_DAMAGE, ENTRY_PED_DAMAGE),
+        ("BUILD_PED", RVA_BUILD_PED, ENTRY_BUILD_PED),
         ("TASK::TASK_TURN_PED_TO_FACE_ENTITY", RVA_TASK_TURN_PED_TO_FACE_ENTITY, ENTRY_TASK_TURN_PED_TO_FACE_ENTITY),
         ("TASK_GO_STRAIGHT_TO_COORD", RVA_TASK_GO_STRAIGHT_TO_COORD, ENTRY_TASK_GO_STRAIGHT_TO_COORD),
         ("TASK_ENTER_VEHICLE", RVA_TASK_ENTER_VEHICLE, ENTRY_TASK_ENTER_VEHICLE),
@@ -2672,14 +2692,29 @@ pub struct EntityRef16(pub [u64; 2]);
 /// Converts a live `CPed*` into its 16-byte script `EntityRef16` (`0x1402A6520`, mode = 2).
 /// Caller must run on the script thread while holding `RVA_NATIVES_LOCK`.
 pub unsafe fn entity_to_ref16_locked(ped: usize) -> Option<EntityRef16> {
+    if !is_ped_live(ped) {
+        return None;
+    }
+    unsafe { any_entity_to_ref16_locked(ped) }
+}
+
+/// The same for a live `CObject*`.
+pub unsafe fn object_to_ref16_locked(obj: usize) -> Option<EntityRef16> {
+    if !is_object_live(obj) {
+        return None;
+    }
+    unsafe { any_entity_to_ref16_locked(obj) }
+}
+
+unsafe fn any_entity_to_ref16_locked(ent: usize) -> Option<EntityRef16> {
     let b = base();
-    if b == 0 || !is_ped_live(ped) {
+    if b == 0 {
         return None;
     }
     let mut r = EntityRef16::default();
     let f: unsafe extern "system" fn(usize, *mut EntityRef16, u32) =
         unsafe { std::mem::transmute(b + RVA_ENTITY_TO_REF16) };
-    unsafe { f(ped, &mut r, 2) };
+    unsafe { f(ent, &mut r, 2) };
     (r.0[0] != 0 || r.0[1] != 0).then_some(r)
 }
 
@@ -3395,6 +3430,7 @@ pub unsafe fn post_feed_toast_locked(title: &std::ffi::CStr, body: &std::ffi::CS
     }
     let mut msg = FeedMsgType1 { raw: [0u8; 0x70] };
     unsafe {
+        crate::style::own(&body.to_string_lossy());
         // +0x34 hash = 0 (already zeroed), +0x48 type = 1, +0x4C duration, +0x60 title, +0x68 body
         let p = msg.raw.as_mut_ptr();
         std::ptr::write_unaligned(p.add(0x48) as *mut u32, 1u32);
@@ -5235,6 +5271,11 @@ pub unsafe fn add_player_cash_locked(amount_usd: u32) -> Option<CashAddResult> {
 /// Sets and displays the game's real bottom-center mission objective text (`HUD_OBJECTIVE_TEXT`) via
 /// `uiObjectivesDataProvider` (`0x09E2_4DE8`). Supports native rich-text color tags (`~COLOR_MISSION_SIDE~...~s~`).
 pub fn set_native_objective_text(text: &str, duration_ms: u32) -> bool {
+    show_objective_line(&bbc_mods::i18n::tr(text), duration_ms)
+}
+
+/// `set_native_objective_text` for a text that is in the player's language already.
+pub fn show_objective_line(text: &str, duration_ms: u32) -> bool {
     let b = base();
     if b == 0 || text.is_empty() {
         return false;
@@ -5248,7 +5289,7 @@ pub fn set_native_objective_text(text: &str, duration_ms: u32) -> bool {
     if !is_valid_ptr(aux_ptr) {
         return false;
     }
-    let Ok(ctext) = std::ffi::CString::new(bbc_mods::i18n::tr(text).replace('\0', "")) else {
+    let Ok(ctext) = std::ffi::CString::new(text.replace('\0', "")) else {
         return false;
     };
     let clamped_ms = duration_ms.clamp(3_000, 120_000);
@@ -5871,14 +5912,48 @@ pub unsafe fn task_turn_ped_to_face_entity_locked(
     if b == 0 || !is_ped_live(ped) || !is_valid_ptr(target_ent) {
         return false;
     }
-    let Some(ped_ref) = (unsafe { entity_to_ref16_locked(ped) }) else {
+    let (Some(ped_ref), Some(target_ref)) = (unsafe { entity_to_ref16_locked(ped) }, unsafe { entity_to_ref16_locked(target_ent) }) else {
         return false;
     };
     let safe_ms = duration_ms.clamp(500, 120_000);
-    let f: unsafe extern "win64" fn(*const EntityRef16, usize, i32) =
+    let f: unsafe extern "win64" fn(*const EntityRef16, *const EntityRef16, i32, f32) =
         unsafe { std::mem::transmute(b + RVA_TASK_TURN_PED_TO_FACE_ENTITY) };
-    unsafe { f(&ped_ref, target_ent, safe_ms) };
+    unsafe { f(&ped_ref, &target_ref, safe_ms, 0.0) };
     true
+}
+
+/// Root of the task running in `slot` of the ped's task tree (`[intelligence + 0x650] + 0x20 + slot * 8`):
+/// 1 temporary event reaction, 2 event reaction (flee, fight back, cower, phone), 3 script task, 5 default.
+fn ped_task_root(ped: usize, slot: usize) -> Option<usize> {
+    let b = base();
+    if b == 0 || slot > 5 || !is_ped_live(ped) {
+        return None;
+    }
+    let handle = unsafe { rd::<u32>(ped + ENT_HANDLE_OFF) }?;
+    let get_intel: unsafe extern "win64" fn(u32) -> usize = unsafe { std::mem::transmute(b + RVA_GET_PED_INTELLIGENCE) };
+    let intel = Some(unsafe { get_intel(handle) }).filter(|&p| is_valid_ptr(p))?;
+    let tree = unsafe { rd::<usize>(intel + 0x650) }.filter(|&p| is_valid_ptr(p))?;
+    unsafe { rd::<usize>(tree + 0x20 + slot * 8) }.filter(|&p| is_valid_ptr(p))
+}
+
+/// Task ids running in `slot`, the root first.
+pub fn ped_task_ids(ped: usize, slot: usize) -> Vec<u32> {
+    let mut out = Vec::new();
+    let mut todo: Vec<usize> = ped_task_root(ped, slot).into_iter().collect();
+    while let Some(t) = todo.pop() {
+        if out.len() >= 16 {
+            break;
+        }
+        out.push(unsafe { rd::<u32>(t + 0xD0) }.unwrap_or(0) & 0x7FF);
+        let n = unsafe { rd::<i32>(t + 0x68) }.unwrap_or(0).clamp(0, 8) as usize;
+        todo.extend((0..n).filter_map(|k| unsafe { rd::<usize>(t + 0x20 + k * 8) }).filter(|&p| is_valid_ptr(p)));
+    }
+    out
+}
+
+/// Whether the ped is reacting to something that happened around it instead of doing its own thing.
+pub fn is_ped_reacting(ped: usize) -> bool {
+    (1..=2).any(|slot| ped_task_root(ped, slot).is_some())
 }
 
 /// Requests a named native PTFX asset (`STREAMING::REQUEST_NAMED_PTFX_ASSET` `0x0446_BB40`).

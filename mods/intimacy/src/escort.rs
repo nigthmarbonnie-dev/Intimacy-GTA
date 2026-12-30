@@ -2127,7 +2127,7 @@ pub fn request_start_client_floor_dance() -> bool {
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
     undress::request_toast(
         "PRIVATE DANCE SHOW",
-        "Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash",
+        "The show is on! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Take the Cash",
         4.0,
     );
     tracing::info!("intimacy[dance]: started Private Floor/Twerk Show for paying incall client");
@@ -2239,7 +2239,7 @@ pub fn request_start_nearby_pole_dance() -> bool {
     HAS_SCRIPT_WORK.store(true, Ordering::Release);
     undress::request_toast(
         "STRIPPER POLE",
-        "Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
+        "The pole is yours! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
         3.5,
     );
     tracing::info!(
@@ -2386,12 +2386,12 @@ pub fn tick_frame(
                         st.pending_player_board_car = false;
                         set_desired_objective(
                             &mut st,
-                            Some("Follow the ~COLOR_MISSION_SIDE~client~s~ back to his car and press [Y/E] to get in."),
+                            Some("His car is right there. Follow the ~COLOR_MISSION_SIDE~client~s~ and press [Y/E] to get in."),
                         );
                         undress::request_toast(
                             "STREET CLIENT",
                             &format!(
-                                "Deal agreed (${rate}, {}). Follow him back to his car!",
+                                "He says yes: ${rate}, {}. His car is this way!",
                                 if naked { "Naked" } else { "Keep Outfit" }
                             ),
                             4.0,
@@ -2410,7 +2410,7 @@ pub fn tick_frame(
                             st.solicit = SolicitPhase::Soliciting;
                             set_desired_objective(
                                 &mut st,
-                                Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                                Some("Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down."),
                             );
                         } else {
                             st.solicit = SolicitPhase::Idle;
@@ -2519,7 +2519,7 @@ pub fn tick_frame(
                 if paying_client_active {
                     undress::request_toast(
                         "PRIVATE DANCE SHOW",
-                        "Dancing for your client! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Collect Cash",
+                        "The show is on! [Y/E] Next Dance, [X/G] Strip, [B] Finish & Take the Cash",
                         4.0,
                     );
                     tracing::info!("intimacy[dance]: started Private Floor/Twerk Show for paying client via toggle");
@@ -2531,15 +2531,15 @@ pub fn tick_frame(
                         st.last_traffic_scan_ms = 0;
                         set_desired_objective(
                             &mut st,
-                            Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                            Some("Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down."),
                         );
                         undress::request_toast(
                             "STREET SOLICITING",
-                            "Twerking on the street! Wait for a guy to pull up.",
+                            "The street is your stage now. Somebody is bound to slow down.",
                             3.5,
                         );
                     } else {
-                        undress::request_toast("TWERK", "Twerking! [Y/E] Next Style, [B] Stop", 3.0);
+                        undress::request_toast("TWERK", "Shake it! [Y/E] Next Style, [B] Stop", 3.0);
                     }
                     tracing::info!(
                         "intimacy[dance]: started Street Twerk (indoors={indoors}, solicit={:?})",
@@ -2594,7 +2594,7 @@ pub fn tick_frame(
                 just_started_pole = true;
                 undress::request_toast(
                     "STRIPPER POLE",
-                    "Dancing on the pole! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
+                    "The pole is yours! [Y/E] Next Move, [X/G] Strip, [B] Stop | RB+Sticks: Move",
                     3.5,
                 );
                 tracing::info!(
@@ -2793,11 +2793,11 @@ pub fn tick_frame(
                     st.desired_blip_pos = Some((vpos, "Client", false));
                     set_desired_objective(
                         &mut st,
-                        Some("A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over."),
+                        Some("A ~COLOR_MISSION_SIDE~client~s~ is turning his head. Let him pull over."),
                     );
                     undress::request_toast(
                         "CLIENT APPROACHING",
-                        "A guy spotted you and is pulling over!",
+                        "Brake lights! Somebody is stopping for you.",
                         3.5,
                     );
                     tracing::info!(
@@ -2909,7 +2909,7 @@ pub fn tick_frame(
                 } else {
                     set_desired_objective(
                         &mut st,
-                        Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                        Some("Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down."),
                     );
                 }
             } else if let Some(vpos) = entity_world_pos(st.client_veh) {
@@ -2956,11 +2956,11 @@ pub fn tick_frame(
                     st.car_still_since_ms = 0;
                     set_desired_objective(
                         &mut st,
-                        Some("A ~COLOR_MISSION_SIDE~client~s~ pulled over and is walking over to you."),
+                        Some("The ~COLOR_MISSION_SIDE~client~s~ has parked and is coming over on foot."),
                     );
                     undress::request_toast(
                         "CLIENT PULLED OVER",
-                        "A guy stopped his car and is walking over to talk to you!",
+                        "He leaves the engine running and walks up to you.",
                         4.0,
                     );
                     tracing::info!(
@@ -2998,7 +2998,7 @@ pub fn tick_frame(
                     st.client_entered_phase_ms = now;
                     set_desired_objective(
                         &mut st,
-                        Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                        Some("Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down."),
                     );
                 } else {
                     st.solicit = SolicitPhase::Idle;
@@ -3041,11 +3041,11 @@ pub fn tick_frame(
                     st.last_drive_cmd_ms = 0;
                     set_desired_objective(
                         &mut st,
-                        Some("Talk to the ~COLOR_MISSION_SIDE~client~s~ to negotiate."),
+                        Some("Settle the price with the ~COLOR_MISSION_SIDE~client~s~."),
                     );
                     undress::request_toast(
                         "CLIENT READY",
-                        "Press [Y/E] to negotiate, or [X/G] to wave him off.",
+                        "[Y/E] talk money, [X/G] send him on his way.",
                         4.0,
                     );
                     tracing::info!(
@@ -3105,7 +3105,7 @@ pub fn tick_frame(
                         st.solicit = SolicitPhase::Soliciting;
                         set_desired_objective(
                             &mut st,
-                            Some("Twerk by the street to attract a ~COLOR_MISSION_SIDE~client~s~."),
+                            Some("Dance by the road until a ~COLOR_MISSION_SIDE~client~s~ slows down."),
                         );
                     } else {
                         st.solicit = SolicitPhase::Idle;
@@ -3191,12 +3191,12 @@ pub fn tick_frame(
                     if driver_opt == Some(player) {
                         set_desired_objective(
                             &mut st,
-                            Some("Drive to a ~COLOR_MISSION_SIDE~secluded spot~s~ and park."),
+                            Some("Find a ~COLOR_MISSION_SIDE~quiet corner~s~ and stop the car there."),
                         );
                     } else {
                         set_desired_objective(
                             &mut st,
-                            Some("Ride with the ~COLOR_MISSION_SIDE~client~s~ to a secluded spot."),
+                            Some("Sit back: the ~COLOR_MISSION_SIDE~client~s~ knows a quiet corner."),
                         );
                     }
                     tracing::info!(
@@ -3283,7 +3283,7 @@ pub fn tick_frame(
                     st.client_entered_phase_ms = now;
                     st.last_drive_cmd_ms = 0;
                     st.car_still_since_ms = 0;
-                    set_desired_objective(&mut st, Some("Parking for your session..."));
+                    set_desired_objective(&mut st, Some("Looking for a good place to stop..."));
                     tracing::info!(
                         "intimacy[escort]: transitioning to Parking (arrived={arrived_at_spot}, early={}, player_parked={player_parked}, d={d_spot:.1}m)",
                         st.park_early_requested
@@ -3349,11 +3349,11 @@ pub fn tick_frame(
                     }
                     set_desired_objective(
                         &mut st,
-                        Some("Start inside the car, or step out and lead the ~COLOR_MISSION_SIDE~client~s~ to a spot (hood, wall, or street)."),
+                        Some("Stay in the car, or get out and take the ~COLOR_MISSION_SIDE~client~s~ somewhere better: the hood, a wall, the open street."),
                     );
                     undress::request_toast(
                         "SECLUDED SPOT",
-                        "Start in the car, or step out so he follows you to the hood, a wall, or the street!",
+                        "Nobody around. The car will do, but he'll follow you to the hood, a wall or the street as well.",
                         4.5,
                     );
                     tracing::info!(
@@ -3422,7 +3422,7 @@ pub fn tick_frame(
                         st.last_spot_group_check_ms = 0;
                         set_desired_objective(
                             &mut st,
-                            Some("Lead the ~COLOR_MISSION_SIDE~client~s~ to the car hood, a wall, or any street spot and press [Y/E]."),
+                            Some("Pick a place for the ~COLOR_MISSION_SIDE~client~s~ (the hood, a wall, the street) and press [Y/E]."),
                         );
                         tracing::info!(
                             "intimacy[escort]: Lucia stepped out at secluded spot -> client exiting & following on foot"
@@ -3459,7 +3459,7 @@ pub fn tick_frame(
                             set_desired_objective(&mut st, None);
                             undress::request_toast(
                                 "STREET CLIENT",
-                                "You called it off. Client is heading back to his car.",
+                                "You changed your mind. He shrugs and walks back to his car.",
                                 3.0,
                             );
                         }
@@ -3845,11 +3845,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                             st.desired_blip_pos = Some((vpos, "Client", false));
                             set_desired_objective(
                                 &mut st,
-                                Some("A ~COLOR_MISSION_SIDE~client~s~ noticed you. Wait for him to pull over."),
+                                Some("A ~COLOR_MISSION_SIDE~client~s~ is turning his head. Let him pull over."),
                             );
                             undress::request_toast(
                                 "CLIENT APPROACHING",
-                                &format!("{} spotted you and is pulling up!", arch.name),
+                                &format!("Brake lights! {} is stopping for you.", arch.name),
                                 3.5,
                             );
                             tracing::info!(
@@ -4177,7 +4177,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             };
             undress::request_toast(
                 "ESCORT PAYOUT",
-                &format!("Client paid you +${amt} (Cash: ${display_bal})"),
+                &format!("He leaves ${amt} on the seat (On you: ${display_bal})"),
                 4.5,
             );
         } else {

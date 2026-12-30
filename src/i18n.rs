@@ -581,14 +581,14 @@ mod tests {
         assert_eq!(ru("Spend Time With Stella"), "Провести время со Стеллой");
         assert_eq!(ru("Spend Time With Celeste"), "Провести время с Селестой");
         assert_eq!(ru("Spend Time With Partner"), "Провести время с партнёром");
-        assert_eq!(ru("Send Tasha Home"), "Отправить Ташу домой");
-        assert_eq!(ru("Send Mandy Home"), "Отправить Мэнди домой");
+        assert_eq!(ru("Send Tasha Home (hold)"), "Отправить Ташу домой (держать)");
+        assert_eq!(ru("Send Mandy Home (hold)"), "Отправить Мэнди домой (держать)");
         assert_eq!(ru("Message Bianca on WhatUp!"), "Написать Бьянке в WhatUp!");
         assert_eq!(ru("Use Bed with Client"), "На кровать с клиентом");
-        assert_eq!(ru("You left Omar behind."), "Омар за тобой не успел.");
-        assert_eq!(ru("You left Kira behind."), "Кира за тобой не успела.");
+        assert_eq!(ru("Omar lost sight of you and gave up."), "Омар потерял тебя из виду. Свидание сорвалось.");
+        assert_eq!(ru("Kira lost sight of you and gave up."), "Кира потеряла тебя из виду. Свидание сорвалось.");
         assert_eq!(ru("Lucia POV"), "От лица Лусии");
-        assert_eq!(es("Send Club Date Home"), "Enviar a la chica del club a casa");
+        assert_eq!(es("Send Club Date Home (hold)"), "Enviar a la chica del club a casa (mantener)");
         assert_eq!(ru("Aaliyah was removed."), "Алия больше не в списке.");
     }
 
@@ -598,8 +598,8 @@ mod tests {
         assert_eq!(ru("VALERIA"), "ВАЛЕРИЯ");
         assert_eq!(ru("JACK OF HEARTS"), "JACK OF HEARTS");
         assert_eq!(
-            ru("Kat is waiting outside Zenith Gym in Downtown Vice City — go pick her up."),
-            "Кэт ждёт возле Zenith Gym в центре Вайс-Сити. Поезжай за ней!"
+            ru("Kat is standing outside Zenith Gym in Downtown Vice City. Don't keep her waiting."),
+            "Кэт стоит возле Zenith Gym в центре Вайс-Сити. Не заставляй её ждать."
         );
         assert_eq!(
             ru("Met near the Rico Huxley Hotel on 25 Dec 2026. Press Y or Delete twice to remove."),
@@ -616,7 +616,7 @@ mod tests {
             ru("ANDRE — FULL VIP INCALL (+$720 VIP)"),
             "АНДРЕ: ПОЛНЫЙ VIP НА ДОМУ (+$720 VIP)"
         );
-        assert_eq!(ru("+$45 tip from Mateo! (Cash: $1200)"), "Матео даёт на чай +$45! (Наличные: $1200)");
+        assert_eq!(ru("Mateo throws in another $45! (On you: $1200)"), "Матео добавляет ещё $45! (При себе: $1200)");
         assert_eq!(es("Speed: 1.5x"), "Velocidad: 1.5x");
         assert_eq!(ru("Angle +5 deg"), "Угол +5°");
     }

@@ -318,7 +318,7 @@ pub const FAPPAGES_ADS: [FappagesAd; AD_COUNT] = [
         body_cstr: c"~g~[BOOK NOW - $225] Press ~INPUT_CELLPHONE_SELECT~ (X / A / Enter) to Text & Book!~s~~n~~n~~b~SLUT HUB VICE CITY >> ESCORTS >> CROSSTOWN~s~~n~~n~Hola papi ;) Vanessa here — Vice City born and raised, tight minidress, high heels, and all natural curves. Zero attitude, 100% girlfriend vibe.~n~~n~~y~RATES:~s~ $225/hr | Text me your spot or scoop me by Jack of Hearts.~n~~n~~r~NO BLOCKED CALLS — TEXT ONLY!~s~",
         chat_opening_cstr: c"Hola papi ;) Vanessa from Slut Hub! Want me to come keep you warm?",
         chat_resp_cstr: c"Book Vanessa ($225) — let's meet up!",
-        chat_reply_crib_cstr: c"Si papi ;) Heading straight to your place right now!",
+        chat_reply_crib_cstr: c"Ay, I like how you think. Coming to you ;)",
         chat_reply_club_cstr: c"Come pick me up outside Jack of Hearts papi ;)",
     },
     // [6] Jada Watts (Jack of Hearts, Deep Brown/Black, cs_jada_watts)
@@ -484,7 +484,7 @@ pub const FAPPAGES_MALE_ADS: [FappagesAd; AD_COUNT] = [
         body_cstr: c"~g~[BOOK NOW - $200] Press ~INPUT_CELLPHONE_SELECT~ (X / A / Enter) to Text & Book!~s~~n~~n~~b~SLUT HUB VICE CITY >> MEN >> PORT GELLHORN~s~~n~~n~They call me Lucky for a reason ;) Main-stage dancer from Delights Cabaret. Slow hands, zero rush, and guaranteed to leave you breathless.~n~~n~~y~DONATION:~s~ $200/hr | Outcall to your crib OR Delights pickup.~n~~n~~r~100% REAL — TEXT TO BOOK.~s~",
         chat_opening_cstr: c"Hey mamacita ;) Lucky from Delights / Slut Hub. Ready to get lucky?",
         chat_resp_cstr: c"Book Lucky ($200) — let's hang out!",
-        chat_reply_crib_cstr: c"Heading right over to your place now ;)",
+        chat_reply_crib_cstr: c"Leaving through the kitchen so nobody stops me ;)",
         chat_reply_club_cstr: c"Meet me outside Delights Cabaret — I'm already out front.",
     },
     // [3] Andre — `cs_hotel_playboy` (`mr1_asi`, 5 outfits)
@@ -568,7 +568,7 @@ pub const FAPPAGES_MALE_ADS: [FappagesAd; AD_COUNT] = [
         body_cstr: c"~g~[BOOK NOW - $240] Press ~INPUT_CELLPHONE_SELECT~ (X / A / Enter) to Text & Book!~s~~n~~n~~b~SLUT HUB VICE CITY >> MEN >> DOWNTOWN~s~~n~~n~Tall, charismatic, and always down for late-night Downtown calls. No drama, pure chemistry.~n~~n~~y~DONATION:~s~ $240/hr | Outcall to your crib OR NINE1NINE pickup.~n~~n~~r~DISCREET — TEXT TO BOOK.~s~",
         chat_opening_cstr: c"Hey gorgeous ;) Omar from Slut Hub. Free for a private night?",
         chat_resp_cstr: c"Book Omar ($240) — let's link up!",
-        chat_reply_crib_cstr: c"Heading over to your crib now ;)",
+        chat_reply_crib_cstr: c"Whistle off, shirt on. Coming ;)",
         chat_reply_club_cstr: c"Come grab me outside NINE1NINE Downtown.",
     },
     // [7] Juicy — `cs_sweat_juicy` (`mr1_cau`, 5 outfits, built-in `0xF0B4_20A0` male genitals)
@@ -1902,7 +1902,7 @@ pub(crate) fn all_listing_labels() -> Vec<String> {
         }));
         v.push(tier.status_label().to_owned());
         v.push(format!(
-            "Current status: {}. Choose your Slut Hub incall rates or pause incoming requests:",
+            "Your page right now: {}. Set the price or take a break:",
             tier.status_label()
         ));
     }

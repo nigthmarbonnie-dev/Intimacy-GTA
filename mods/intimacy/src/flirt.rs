@@ -35,8 +35,8 @@ use crate::rva::{
     DEFAULT_NAVMESH_FINAL_HEADING, clear_ped_tasks_real_locked, does_anim_dict_exist_locked, entity_handle,
     entity_world_pos, for_each_live_ped, get_anim_clip_locked, get_interior_at_coords,
     has_anim_dict_loaded_locked, interior_proxy_info, is_cellphone_active, is_jason_ped, is_lucia_ped, is_mandy_ped,
-    is_on_mission, is_ped_dead_or_dying, is_ped_female_human, is_ped_live, local_player_ped, ped_current_vehicle,
-    request_anim_dict_locked, task_scripted_anim_locked, task_turn_ped_to_face_entity_locked,
+    is_on_mission, is_ped_dead_or_dying, is_ped_female_human, is_ped_live, is_ped_reacting, local_player_ped,
+    ped_current_vehicle, ped_task_ids, request_anim_dict_locked, set_ped_blocking_non_temp_events_locked, task_scripted_anim_locked, task_turn_ped_to_face_entity_locked,
     task_wander_standard_locked,
 };
 
@@ -102,54 +102,54 @@ const FEMALE_HARD_REJECT_CLIPS: &[(&str, &str)] = &[
 ];
 
 const CLUB_ACCEPT_TOASTS: &[&str] = &[
-    "She's into you — she's leaving the club with you! Take her back to your place.",
-    "Smooth work! She's following you out of the club — head to your car or crib.",
-    "You charmed her right off the floor — lead her outside and take her home.",
+    "She finishes her drink and takes your arm. The night just got better.",
+    "\"Finally, somebody fun.\" She grabs her purse and heads for the exit with you.",
+    "She waves goodbye to her friends and leaves the dance floor with you.",
 ];
 const STREET_ACCEPT_TOASTS: &[&str] = &[
-    "Smooth rizz! She's coming with you — take her back to your place (or find a quiet car/wall).",
-    "She's all yours — lead her to your car and head back to your crib.",
-    "Clean pickup! She's following you now — GPS set to your nearest safehouse.",
+    "\"Okay, you got me.\" She's coming along: your place, or anywhere quiet.",
+    "She puts her phone away and walks beside you. All yours tonight.",
+    "\"Lead the way.\" She follows you, and the way home is on your map.",
 ];
 const CLUB_REJECT_TOASTS: &[&str] = &[
-    "\"Not tonight, honey. Save the lines for someone else.\"",
-    "She rolls her eyes and waves you off across the club floor.",
-    "\"Nice try, big guy. I'm not leaving the club with you.\"",
-    "Rejected! She laughs you off and turns back to the music.",
+    "\"Sweet of you. But I came here to dance.\"",
+    "She turns to the bartender as if you weren't there.",
+    "\"I've heard that one twice tonight. Good luck, though.\"",
+    "She pats you on the shoulder and disappears into the crowd.",
 ];
 const STREET_REJECT_TOASTS: &[&str] = &[
-    "\"Keep walking, pal. Not interested.\"",
-    "She scoffs, shakes her head, and brushes right past you.",
-    "\"Seriously? Try that line on someone else.\"",
-    "Curved! She waves you off and keeps moving down the block.",
+    "\"I'm late, I'm tired and I'm taken. Bye!\"",
+    "She puts her headphones back in and walks on.",
+    "\"Does that ever work? Honestly?\"",
+    "She looks right through you and crosses the street.",
 ];
 const LUCIA_ACCEPT_TOASTS: &[&str] = &[
-    "She likes your style. She's coming along: show her the city.",
-    "You clicked right away. She's following you, so take her for a drive.",
-    "She laughs and links arms with you. The night is yours.",
+    "\"I like you already.\" She's coming with you, so pick the first stop.",
+    "You finish each other's jokes. She's coming along for the ride.",
+    "\"Where are we going?\" She is already walking next to you.",
 ];
 const LUCIA_REJECT_TOASTS: &[&str] = &[
-    "\"You're sweet, but not tonight.\"",
-    "She smiles, shakes her head and moves on.",
-    "\"Sorry, I've got plans.\" She waves and walks off.",
+    "\"Another night I'd say yes. Take care!\"",
+    "She thanks you for the kind words and goes on her way.",
+    "\"My sister is waiting for me, sorry!\" She hurries off.",
 ];
 const BOLD_REJECT_TOASTS: &[&str] = &[
-    "\"In your dreams, creep! Get lost!\"",
-    "She flips you off and walks straight away.",
-    "\"Way too forward. Back off!\"",
+    "\"Wow. No. Just no.\"",
+    "She steps around you without a word.",
+    "\"You don't even know my name!\"",
 ];
 
 const BOLD_NOT_YET_TOASTS: &[&str] = &[
-    "\"Wow. Try that again, slower.\"",
-    "\"Straight to that? You'll have to do better.\"",
+    "\"Slow down, cowboy. Start with hello.\"",
+    "\"That's brave. Not smart, but brave.\"",
 ];
 const NOT_YET_TOASTS: &[&str] = &[
-    "\"Cute. But it's not going to be that easy.\"",
-    "\"Hm. Not sold yet. What else you got?\"",
-    "\"That line? Really? Okay, talk to me.\"",
+    "\"Not bad. Say something nobody has told me yet.\"",
+    "\"Maybe. Convince me.\"",
+    "\"I give you two minutes. Use them well.\"",
 ];
-const CHAT_RIGHT_TOASTS: &[&str] = &["She smiles. That landed.", "She laughs. Keep going.", "She steps a little closer."];
-const CHAT_WRONG_TOASTS: &[&str] = &["She looks away. Wrong move.", "\"Uh... okay.\" That didn't land.", "She checks her phone. You're losing her."];
+const CHAT_RIGHT_TOASTS: &[&str] = &["The corner of her mouth goes up. Good one.", "She laughs out loud and covers her mouth.", "She turns to face you. You have her attention."];
+const CHAT_WRONG_TOASTS: &[&str] = &["Her smile fades. That was the wrong thing to say.", "\"Right...\" She takes half a step back.", "She looks for somebody she knows in the crowd. Careful now."];
 
 /// One thing she says in the chat after a rejection. Her words hint at which reply fits.
 struct ChatLine {
@@ -160,64 +160,124 @@ struct ChatLine {
 
 const CHAT_LINES: &[ChatLine] = &[
     ChatLine {
-        her: c"\"Let me guess, you say that to every girl out here.\"",
-        right: c"\"Only the ones who'd call me out on it.\"",
-        wrong: c"\"Yeah, and it usually works.\"",
+        her: c"\"How many girls have heard that one today?\"",
+        right: c"\"One. And she's giving me a hard time.\"",
+        wrong: c"\"I stopped counting.\"",
     },
     ChatLine {
-        her: c"\"I've had a really long day. I'm not in the mood for games.\"",
-        right: c"\"Fair. Want to tell me about it?\"",
-        wrong: c"\"Come on, smile a little.\"",
+        her: c"\"My boss yelled at me for two hours. I'm not much fun tonight.\"",
+        right: c"\"Then complain. I'm a good listener.\"",
+        wrong: c"\"Cheer up, it's not that bad.\"",
     },
     ChatLine {
-        her: c"\"So what do you even do?\" She sounds actually curious.",
-        right: c"\"Odd jobs. Nothing I'd brag about.\"",
-        wrong: c"\"I'm kind of a big deal around here.\"",
+        her: c"\"And what do you do, when you're not stopping strangers?\"",
+        right: c"\"Whatever pays the rent. It's never boring.\"",
+        wrong: c"\"Big things. You wouldn't understand.\"",
     },
     ChatLine {
-        her: c"\"Okay, make me laugh. You've got one shot.\"",
-        right: c"\"I practiced this in the mirror. It went better there.\"",
-        wrong: c"\"I'm not really the funny type.\"",
+        her: c"\"Tell me a joke. A bad one is fine.\"",
+        right: c"\"My love life. That's the whole joke.\"",
+        wrong: c"\"I left my jokes at home.\"",
     },
     ChatLine {
-        her: c"She looks you up and down. \"You always dress like that?\"",
-        right: c"\"This is me making an effort.\"",
-        wrong: c"\"You're one to talk.\"",
+        her: c"She points at your shirt. \"Did you pick that yourself?\"",
+        right: c"\"In the dark. Be honest, how bad is it?\"",
+        wrong: c"\"It cost more than your whole outfit.\"",
     },
     ChatLine {
-        her: c"\"My friends are waiting for me, you know.\"",
-        right: c"\"Then I'll be quick. One minute, and you decide.\"",
-        wrong: c"\"Forget them, they can wait.\"",
+        her: c"\"I have to go soon. They're holding a table for us.\"",
+        right: c"\"Then just your number, and I let you eat.\"",
+        wrong: c"\"Tables come and go. I don't.\"",
     },
     ChatLine {
-        her: c"\"My ex had that same confidence. Didn't end well.\"",
-        right: c"\"Then let's go slow. No pressure.\"",
-        wrong: c"\"Sounds like he couldn't handle you.\"",
+        her: c"\"I just got out of something. It was a mess.\"",
+        right: c"\"Then no plans. Just a walk and some fresh air.\"",
+        wrong: c"\"I'm better than him, trust me.\"",
     },
     ChatLine {
-        her: c"\"I just moved here. I barely know the city.\"",
-        right: c"\"What made you pick Vice City?\"",
-        wrong: c"\"It's easy. Just stick with me.\"",
+        her: c"\"I've been here for a week. I keep getting lost.\"",
+        right: c"\"What do you miss the most from home?\"",
+        wrong: c"\"You need a man who knows the way.\"",
     },
     ChatLine {
-        her: c"She tries not to smile. \"You don't give up, do you?\"",
-        right: c"\"Say the word and I'm gone. But you're smiling.\"",
-        wrong: c"\"Never. I always get what I want.\"",
+        her: c"She shakes her head, but she's still here. \"Stubborn, huh?\"",
+        right: c"\"Only when it's worth it. Tell me to stop and I will.\"",
+        wrong: c"\"I don't take no for an answer.\"",
     },
     ChatLine {
-        her: c"\"I like people who do crazy stuff. You look kind of safe.\"",
-        right: c"\"Give me a day and I'll ruin that opinion.\"",
-        wrong: c"\"Safe is good. I'm in bed by ten.\"",
+        her: c"\"You look like somebody who reads the manual first.\"",
+        right: c"\"I lost the manual years ago. Want proof?\"",
+        wrong: c"\"Of course. Safety first.\"",
     },
     ChatLine {
-        her: c"\"I hate when people only talk about themselves.\"",
-        right: c"\"Then your turn. What are you into?\"",
-        wrong: c"\"Same. Like this one time, I...\"",
+        her: c"\"The last guy talked about his car for an hour.\"",
+        right: c"\"I'll shut up, then. What did you want to talk about?\"",
+        wrong: c"\"What was he driving? Mine is faster.\"",
     },
     ChatLine {
-        her: c"\"You seem nervous.\" She says it kindly.",
-        right: c"\"A little. You're kind of intimidating.\"",
-        wrong: c"\"Me? Nervous? Please.\"",
+        her: c"She tilts her head. \"Your hands are shaking a little.\"",
+        right: c"\"They know who I'm talking to.\"",
+        wrong: c"\"Too much coffee. Nothing to do with you.\"",
+    },
+    ChatLine {
+        her: c"\"It's too hot to think. How do people live here?\"",
+        right: c"\"Slowly, and in the shade. There's a spot with ice around the corner.\"",
+        wrong: c"\"Wear less, that's how.\"",
+    },
+    ChatLine {
+        her: c"\"I'm terrible at small talk.\" She shrugs.",
+        right: c"\"Then skip it. What kept you awake last night?\"",
+        wrong: c"\"Nice weather today, huh?\"",
+    },
+    ChatLine {
+        her: c"\"Somebody stole my bike this morning.\"",
+        right: c"\"What did it look like? I notice things.\"",
+        wrong: c"\"It's Vice City. Get over it.\"",
+    },
+    ChatLine {
+        her: c"\"Guess what I do for a living. One try.\"",
+        right: c"\"Something with people. You looked at me before I said a word.\"",
+        wrong: c"\"Something easy, I bet.\"",
+    },
+    ChatLine {
+        her: c"She holds up a melting ice cream. \"This is a race and I'm losing.\"",
+        right: c"\"Hold on, I have napkins. I came prepared.\"",
+        wrong: c"\"Give it here, I'll finish it.\"",
+    },
+    ChatLine {
+        her: c"\"My dog likes everybody. He's not here to help you, though.\"",
+        right: c"\"Then I'll need his name and his favourite treat.\"",
+        wrong: c"\"Dogs are a lot of work. You should get a fish.\"",
+    },
+    ChatLine {
+        her: c"\"I sing when I drive. Badly. People stare.\"",
+        right: c"\"Good. I only know the second verse of everything.\"",
+        wrong: c"\"Maybe leave that to the radio.\"",
+    },
+    ChatLine {
+        her: c"\"If you could leave tomorrow, where would you go?\"",
+        right: c"\"Somewhere with no signal. And you?\"",
+        wrong: c"\"Nowhere. Everything I need is mine already.\"",
+    },
+    ChatLine {
+        her: c"She looks at your hands. \"You work hard, or you fight a lot?\"",
+        right: c"\"Both, but never on a day off.\"",
+        wrong: c"\"You should see the other guys.\"",
+    },
+    ChatLine {
+        her: c"\"I failed my driving test. Again.\" She sighs.",
+        right: c"\"Third time's the charm. I know an empty parking lot.\"",
+        wrong: c"\"I passed on the first try.\"",
+    },
+    ChatLine {
+        her: c"\"Tell me one true thing about you.\"",
+        right: c"\"I walked past you once and came back.\"",
+        wrong: c"\"I'm great at everything.\"",
+    },
+    ChatLine {
+        her: c"\"It's my birthday and nobody called.\" She says it to the street, not to you.",
+        right: c"\"Happy birthday. Cake first, names later?\"",
+        wrong: c"\"How old? You don't look it.\"",
     },
 ];
 
@@ -231,6 +291,12 @@ const REJECT_COOLDOWN_MS: u64 = 180_000; // 3 minutes per rejected ped handle
 const REACTION_ACCEPT_DURATION_MS: u64 = 1_800;
 const REACTION_REJECT_DURATION_MS: u64 = 2_400;
 const SCAN_INTERVAL_MS: u64 = 85;
+/// How long she is told to stand and face the player, when that is renewed, and the shortest time between two orders.
+const HOLD_TASK_MS: i32 = 120_000;
+const HOLD_REFRESH_MS: u64 = 100_000;
+const HOLD_RETRY_MS: u64 = 350;
+/// Script tasks run in this slot of a ped's task tree.
+const SCRIPT_TASK_SLOT: usize = 3;
 
 // ============================================================================
 // Settings & Difficulty Presets (Pause Menu)
@@ -620,6 +686,8 @@ struct FlirtState {
     pending_approach: Option<FlirtApproach>,
     pending_abort: bool,
     last_scan_ms: Option<u64>,
+    /// She was last told to stand and face the player at this time; `0` when nobody is being held.
+    held_ms: u64,
     roll_counter: u64,
     jason_anim: Option<PendingAnim>,
     target_anim: Option<PendingAnim>,
@@ -641,6 +709,7 @@ impl FlirtState {
             pending_approach: None,
             pending_abort: false,
             last_scan_ms: None,
+            held_ms: 0,
             roll_counter: 0,
             jason_anim: None,
             target_anim: None,
@@ -649,6 +718,9 @@ impl FlirtState {
         }
     }
 }
+
+/// A press of a prompt counts this long; a slow frame or two must not swallow it.
+const PRESS_LASTS_MS: u64 = 600;
 
 static STATE: Mutex<FlirtState> = Mutex::new(FlirtState::new());
 static FOCUS_HELD: AtomicBool = AtomicBool::new(false);
@@ -840,7 +912,46 @@ unsafe fn pump_anim_req_locked(req_opt: &mut Option<PendingAnim>) {
     }
 }
 
+/// Whether she has to be told again to stay: something made her react, her last gesture is over, or the
+/// order is about to run out. A gesture of hers that is waiting or playing is left alone.
+fn hold_is_due(reacting: bool, idle: bool, gesture_waiting: bool, since_ms: u64) -> bool {
+    since_ms >= HOLD_RETRY_MS && (reacting || (!gesture_waiting && (idle || since_ms >= HOLD_REFRESH_MS)))
+}
+
+/// Keeps her where she is, facing the player, for as long as the talk lasts. The game drops the order
+/// when anything happens around her, and her gestures replace it, so it is checked on every pump.
+unsafe fn hold_target_locked(st: &mut FlirtState, now_ms: u64) {
+    let target = st.target_ped;
+    let Some(player) = local_player_ped().filter(|&p| is_ped_live(p) && p != target) else { return };
+    let reacting = is_ped_reacting(target);
+    if st.held_ms != 0 {
+        let gesture_waiting = st.target_anim.is_some_and(|a| !a.dispatched);
+        let idle = ped_task_ids(target, SCRIPT_TASK_SLOT).is_empty();
+        if !hold_is_due(reacting, idle, gesture_waiting, now_ms.saturating_sub(st.held_ms)) {
+            return;
+        }
+    }
+    unsafe {
+        let _ = set_ped_blocking_non_temp_events_locked(target, true);
+        if reacting || st.held_ms == 0 {
+            clear_ped_tasks_real_locked(target);
+        }
+        let _ = task_turn_ped_to_face_entity_locked(target, player, HOLD_TASK_MS);
+    }
+    st.held_ms = now_ms.max(1);
+}
 fn finish_cleanup_locked(st: &mut FlirtState, clear_protection: bool) {
+    // An aborted talk leaves her standing with an open-ended order, so she is sent on her way here.
+    let held = std::mem::replace(&mut st.held_ms, 0) != 0;
+    if held && clear_protection && is_ped_live(st.target_ped) && entity_handle(st.target_ped) == Some(st.target_handle) {
+        unsafe {
+            let _ = set_ped_blocking_non_temp_events_locked(st.target_ped, false);
+            if !is_ped_dead_or_dying(st.target_ped) && ped_current_vehicle(st.target_ped).is_none() {
+                clear_ped_tasks_real_locked(st.target_ped);
+                let _ = task_wander_standard_locked(st.target_ped, DEFAULT_NAVMESH_FINAL_HEADING, 0);
+            }
+        }
+    }
     st.clear_focus();
     if clear_protection && matches!(st.phase, FlirtPhase::Choosing { .. } | FlirtPhase::Reacting { .. }) {
         crate::undress::set_protected_companion_ped(0);
@@ -905,7 +1016,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
     if let Some((focus, action, pressed_ms)) = st.pending {
         let confirmed = eligible_player().and_then(|player| {
             if !FOCUS_HELD.load(Ordering::Acquire) || crate::rva::is_game_paused()
-                || crate::native_ui::is_modal_open() || now_ms.saturating_sub(pressed_ms) > 200
+                || crate::native_ui::is_modal_open() || now_ms.saturating_sub(pressed_ms) > PRESS_LASTS_MS
                 || st.candidate != Some(focus) || st.refresh { return None; }
             let aim = Aim { player: entity_world_pos(player)?, ..st.aim? };
             let current = focused_ped(player, aim, &mut st.cooldowns, now_ms)?;
@@ -939,9 +1050,9 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         }
         crate::undress::set_protected_companion_ped(target);
         unsafe {
-            clear_ped_tasks_real_locked(target);
             let _ = task_turn_ped_to_face_entity_locked(player, target, 2500);
-            let _ = task_turn_ped_to_face_entity_locked(target, player, 4000);
+            st.held_ms = 0;
+            hold_target_locked(&mut st, now_ms);
         }
         let is_club = st.target_club.is_some();
         crate::native_ui::open_flirt_choice_modal(is_club, st.target_club, is_lucia_ped(player));
@@ -970,11 +1081,6 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             || is_ped_dead_or_dying(target)
             || entity_handle(target) != Some(st.target_handle)
         {
-            if is_ped_live(target) && entity_handle(target) == Some(st.target_handle) && !is_ped_dead_or_dying(target) {
-                unsafe {
-                    let _ = task_wander_standard_locked(target, DEFAULT_NAVMESH_FINAL_HEADING, 0);
-                }
-            }
             finish_cleanup_locked(&mut st, true);
             HAS_SCRIPT_WORK.store(false, Ordering::Release);
             return;
@@ -1070,7 +1176,12 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         return;
     }
 
-    // 3. Advance active phase
+    // 3. She stays put from the first word to the last, whatever happens around her.
+    if matches!(st.phase, FlirtPhase::Choosing { .. } | FlirtPhase::Reacting { .. }) {
+        unsafe { hold_target_locked(&mut st, now_ms) };
+    }
+
+    // 4. Advance active phase
     match st.phase {
         FlirtPhase::Idle => {
             if !FOCUS_HELD.load(Ordering::Acquire) { st.clear_focus(); }
@@ -1088,12 +1199,12 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 HAS_SCRIPT_WORK.store(false, Ordering::Release);
             } else if age >= 850 && !replied {
                 if action == Social::Greet {
-                    crate::audio::social_reply(st.target_ped, &[CTX_GREET_FRIENDLY], "Hi there!");
+                    crate::audio::social_reply(st.target_ped, &[CTX_GREET_FRIENDLY], "Hey, you!");
                 } else {
                     crate::audio::social_reply(
                         st.target_ped,
                         &[CTX_GENERIC_CURSE_HIGH, CTX_GET_LOST, CTX_GENERIC_SHOCKED],
-                        "Get away from me!",
+                        "One more step and I scream!",
                     );
                     if is_ped_female_human(st.target_ped) {
                         let (dict, clip) = FEMALE_SOFT_REJECT_CLIPS[0];
@@ -1139,10 +1250,6 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     let roll = roll_0_99(now_ms, handle, st.roll_counter);
                     if let Some(chat) = st.chat.as_mut().filter(|c| c.interest > 0) {
                         if chat.next_round(roll) {
-                            // One facing task per round. Normal world events can interrupt it.
-                            if let Some(player) = local_player_ped().filter(|&p| is_ped_live(p)) {
-                                unsafe { let _ = task_turn_ped_to_face_entity_locked(target, player, 4000); }
-                            }
                             chat.open();
                             st.jason_anim = None;
                             st.target_anim = None;
@@ -1163,12 +1270,6 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         "intimacy/flirt: reaction complete -> handed ped={target:#x} to bootycall as '{display_name}'"
                     );
                 } else {
-                    if is_ped_live(target) && entity_handle(target) == Some(handle) {
-                        unsafe {
-                            clear_ped_tasks_real_locked(target);
-                            let _ = task_wander_standard_locked(target, DEFAULT_NAVMESH_FINAL_HEADING, 0);
-                        }
-                    }
                     finish_cleanup_locked(&mut st, true);
                 }
                 HAS_SCRIPT_WORK.store(false, Ordering::Release);
@@ -1272,6 +1373,21 @@ mod tests {
         }
         assert_eq!(sides.len(), 2);
         assert!(!c.next_round(5));
+    }
+
+    #[test]
+    fn she_is_held_until_the_talk_is_over() {
+        // Standing and facing him: nothing to do until the order nears its end.
+        assert!(!hold_is_due(false, false, false, 5_000));
+        assert!(hold_is_due(false, false, false, HOLD_REFRESH_MS));
+        assert!(HOLD_REFRESH_MS < HOLD_TASK_MS as u64);
+        // Startled, or done with a gesture: told again right away, but not on every pump.
+        assert!(hold_is_due(true, false, false, HOLD_RETRY_MS));
+        assert!(hold_is_due(true, true, true, HOLD_RETRY_MS));
+        assert!(hold_is_due(false, true, false, HOLD_RETRY_MS));
+        assert!(!hold_is_due(true, true, false, HOLD_RETRY_MS - 1));
+        // A gesture about to start must not be replaced by the order.
+        assert!(!hold_is_due(false, true, true, 5_000));
     }
 
     #[test]

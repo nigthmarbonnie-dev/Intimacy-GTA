@@ -219,6 +219,8 @@ fn build(kind: u32) -> Screen {
             let title = alloc_slot(&mut next, &tr_quiet(group));
             let is_pad_key = |k: &str| k.contains(".pad_") || k.ends_with(".controller_swap");
             let is_kbm_key = |k: &str| k.contains(".key_");
+            // A "support the author" row goes under everything else, in a section of its own.
+            let (support, choices): (Vec<_>, Vec<_>) = choices.into_iter().partition(|c| c.key.ends_with(".support"));
             let has_keybind_sections = choices.iter().any(|c| is_pad_key(c.key) || is_kbm_key(c.key));
 
             if has_keybind_sections {
@@ -264,6 +266,16 @@ fn build(kind: u32) -> Screen {
                     push_switch_row(&mut next, t, &mut rows, &mut screen);
                 }
                 screen.tabs.push(ScreenTab { cat_id: HASH_PREFIX | title, sections: vec![ScreenSection { title_slot, rows }] });
+            }
+            if !support.is_empty() {
+                let title_slot = alloc_slot(&mut next, &tr("SUPPORT"));
+                let mut rows = Vec::new();
+                for c in support {
+                    push_choice_row(&mut next, c, &mut rows, &mut screen);
+                }
+                if let Some(tab) = screen.tabs.last_mut() {
+                    tab.sections.push(ScreenSection { title_slot, rows });
+                }
             }
         }
     }

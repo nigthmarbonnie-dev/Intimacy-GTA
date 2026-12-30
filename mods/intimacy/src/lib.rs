@@ -20,6 +20,7 @@ mod accessory;
 mod audio;
 mod bootycall;
 mod camera;
+mod choice;
 mod dualsense;
 mod escort;
 mod face;
@@ -29,9 +30,11 @@ mod flirt;
 mod furniture;
 mod furniture_catalog;
 mod gamepad;
+mod guard;
 mod guide;
 mod haptics;
 mod keybinds;
+mod eyes;
 mod fit;
 mod kiss;
 #[cfg(test)]
@@ -51,6 +54,8 @@ mod strangers_frame;
 mod strangers_photo;
 mod strangers_textures;
 mod strip_club;
+mod style;
+mod support;
 mod undress;
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
@@ -754,12 +759,12 @@ fn ready_for_scene(roles: SceneRoles) -> bool {
         {
             return true;
         }
-        undress::request_toast("INTIMACY", "Wait until your date is following you and both of you are free.", 3.0);
+        undress::request_toast("INTIMACY", "Not yet: your date has to be with you, and neither of you busy.", 3.0);
         return false;
     }
     // Never route an untracked woman through the regular male slot on the proximity fallback.
     if roles.player_is_actor1 && rva::is_ped_female_human(partner) && !rva::is_jason_ped(partner) {
-        undress::request_toast("INTIMACY", "Flirt with her or invite her first.", 3.0);
+        undress::request_toast("INTIMACY", "First get to know somebody or invite them over.", 3.0);
         return false;
     }
     !bootycall::is_hangout_companion(partner)
@@ -1393,6 +1398,12 @@ fn focus_held(keys: &KeyLatch, pad: &gamepad::PadState) -> bool {
     keys.held(keybinds::VK_RBUTTON) || pad.any_held(gamepad::BTN_LT | gamepad::BTN_RT)
 }
 
+/// Taking aim, for the partner's buttons. The other trigger is the fists and the gun, also with a mouse, which
+/// the game sees as a controller: a punch next to the partner is not a wish to talk.
+fn aim_held(keys: &KeyLatch, pad: &gamepad::PadState) -> bool {
+    keys.held(keybinds::VK_RBUTTON) || pad.any_held(gamepad::BTN_LT)
+}
+
 /// Runs once per frame from the `PropagateFrame` camera tick.
 fn tick_frame(frame: usize) {
     let now = now_ms();
@@ -1633,6 +1644,10 @@ fn tick_frame(frame: usize) {
     if !active && !game_paused {
         bootycall::poll_marker_prompt();
     }
+    choice::tick_frame(now, game_paused || !foreground);
+    eyes::tick_frame(now, active);
+    guard::tick_frame(now, active || game_paused);
+    bootycall::tick_aim(!active && !game_paused && aim_held(&keys, &pad), frame);
     bootycall::tick_frame(
         (prompt_primary && allow_native_primary) || spend_custom,
         (prompt_secondary && allow_native_secondary) || dismiss_crib,
@@ -1753,7 +1768,7 @@ fn tick_frame(frame: usize) {
                                     mandy_sink::set_mission_paused(false);
                                 }
                             } else if date_handle != 0 {
-                                undress::request_toast("INTIMACY", "Your date is no longer here.", 3.0);
+                                undress::request_toast("INTIMACY", "You are alone now: your date has gone.", 3.0);
                             } else if from_mission {
                                 undress::request_unlock_all();
                                 mandy_sink::set_mission_paused(false);
@@ -1844,9 +1859,15 @@ fn tick_frame(frame: usize) {
         let quick_uses_shift = binds.get(keybinds::Action::QuickStart).0.modifier == keybinds::VK_SHIFT
             || binds.get(keybinds::Action::QuickStart).1.modifier == keybinds::VK_SHIFT;
         let shift_held = !quick_uses_shift && keys.held(VK_SHIFT as i32);
-        if kb_act_ex(keybinds::Action::OpenModal, &freeroam_kb_mods)
-            || pad_act_ex(keybinds::PadAction::OpenModal, freeroam_mods)
-        {
+        let open_modal = kb_act_ex(keybinds::Action::OpenModal, &freeroam_kb_mods)
+            || pad_act_ex(keybinds::PadAction::OpenModal, freeroam_mods);
+        let quick_start = kb_act_ex(keybinds::Action::QuickStart, &freeroam_kb_mods)
+            || pad_act_ex(keybinds::PadAction::QuickStart, freeroam_mods);
+        if (open_modal || quick_start) && guard::is_no_place() {
+            undress::request_toast("INTIMACY", "Not in here, and not while the police are after you", 3.0);
+            return;
+        }
+        if open_modal {
             if let Some(player) = local_player_ped() {
                 if let Some(ppos) = entity_world_pos(player) {
                     let partner = bootycall::active_scene_partner_ped()
@@ -1873,14 +1894,12 @@ fn tick_frame(frame: usize) {
                             native_ui::open_kitchen_choice_modal(false);
                         }
                     } else {
-                        undress::request_toast("INTIMACY", "No partner NPC nearby", 3.0);
+                        undress::request_toast("INTIMACY", "There is nobody next to you", 3.0);
                     }
                 }
             }
         }
         // Quick Start (KB default F8, Controller default LB+DpadUp): Instant start / replay near Mandy or partner
-        let quick_start = kb_act_ex(keybinds::Action::QuickStart, &freeroam_kb_mods)
-            || pad_act_ex(keybinds::PadAction::QuickStart, freeroam_mods);
         if quick_start {
             if let Some(player) = local_player_ped() {
                 if let Some(ppos) = entity_world_pos(player) {
@@ -1908,7 +1927,7 @@ fn tick_frame(frame: usize) {
                             None,
                         );
                     } else {
-                        undress::request_toast("INTIMACY", "No partner NPC nearby (within 8m)", 3.0);
+                        undress::request_toast("INTIMACY", "There is nobody within eight steps of you", 3.0);
                         tracing::info!("intimacy: quick-start pressed but no nearby partner ped found within 8 m");
                     }
                 }
@@ -2346,6 +2365,16 @@ fn register_switches() {
     use bbc_mods::switches::{Choice, Switch, register, register_choice};
 
     bbc_mods::switches::register_language("Intimacy");
+    // Shown under everything else on the tab (see `native_screen::build`).
+    register_choice(Choice {
+        group: "Intimacy",
+        key: "intimacy.support",
+        label: "Support the Author",
+        help: "The mod is free and everything works without paying. Support is voluntary. Step right to open the Intimacy channel in your browser.",
+        values: || vec!["Step Right to Open".to_owned(), "Opening the Channel".to_owned()],
+        get: support::value,
+        set: support::set_value,
+    });
     register(Switch {
         group: "Intimacy",
         key: "intimacy.enabled",
@@ -2433,6 +2462,14 @@ fn register_switches() {
         help: "Show Spend Time, furniture, wall and car prompts between Jason and Lucia. Turning this off keeps Send Home, manual shortcuts and other contacts available.",
         get: bootycall::partner_prompts_enabled,
         set: bootycall::set_partner_prompts_enabled,
+    });
+    register(Switch {
+        group: "Intimacy",
+        key: "intimacy.blue_eyes",
+        label: "Light Blue Eyes in Lucia's Place",
+        help: "For a character swap mod: whoever plays in Lucia's place gets light blue eyes like Jason's. Lucia herself keeps her own. Off by default.",
+        get: eyes::enabled,
+        set: eyes::set_enabled,
     });
     register(Switch {
         group: "Intimacy",
@@ -3186,6 +3223,20 @@ pub fn install(base: usize) {
             &undress::ORIG_UNLOCK,
         ),
         (
+            "CTaskThreatResponse::ShouldFlee (the partner stands their ground)",
+            rva::RVA_THREAT_SHOULD_FLEE,
+            rva::ENTRY_THREAT_SHOULD_FLEE,
+            guard::hook_should_flee as *const () as usize,
+            &guard::ORIG_SHOULD_FLEE,
+        ),
+        (
+            "CPedDamageCalculator::ApplyDamage (what a bullet takes from the partner)",
+            rva::RVA_PED_DAMAGE,
+            rva::ENTRY_PED_DAMAGE,
+            guard::hook_ped_damage as *const () as usize,
+            &guard::ORIG_PED_DAMAGE,
+        ),
+        (
             "UIEventBus::Dispatch (native modal choice)",
             RVA_UI_EVENT_BUS_DISPATCH,
             ENTRY_UI_EVENT_BUS_DISPATCH,
@@ -3260,11 +3311,19 @@ pub fn install(base: usize) {
     }
 
     undress::prepare_direct_apply_outfit(base);
+    let total_hooks = total_hooks + usize::from(undress::is_swap_there());
     let mut placed = 0usize;
     for &(name, rva, entry, hook_fn, orig) in hooks {
         match bbc_mods::host::detour(base + rva, entry, hook_fn, orig) {
             Ok(()) => placed += 1,
             Err(e) => tracing::warn!("intimacy: failed to hook {name} (+{rva:#x}): {e}"),
+        }
+    }
+    if undress::is_swap_there() {
+        let hook = undress::hook_build_ped as *const () as usize;
+        match bbc_mods::host::detour(base + rva::RVA_BUILD_PED, rva::ENTRY_BUILD_PED, hook, &undress::ORIG_BUILD_PED) {
+            Ok(()) => placed += 1,
+            Err(e) => tracing::warn!("intimacy/wardrobe: failed to hook BUILD_PED: {e}"),
         }
     }
     let push_was_hooked = !rva::check_bytes(base + RVA_UI_SCRIPT_EVENT_PUSH, ENTRY_UI_SCRIPT_EVENT_PUSH);
@@ -3303,6 +3362,7 @@ pub fn install(base: usize) {
     mouse::start();
     let (pad_ok, ds_trig_ok) = dualsense::install_pad_hooks(base);
     strangers_textures::install(base);
+    style::install(base);
     register_switches();
     apply_haptics_setting();
     let _ = Duration::from_millis(0);

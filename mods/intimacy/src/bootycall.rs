@@ -826,6 +826,11 @@ struct BootycallState {
     flee_sample_mpos: Vec3,
     flee_sample_dist: f32,
     last_flee_recover_ms: u64,
+    whereabouts: Option<Whereabouts>,
+    /// Next look at whether the game is calling the partner away.
+    stay_check_ms: u64,
+    /// The partner has just been taken out of a car that was driving off with them.
+    called_away: bool,
     /// Original `CRelationshipGroup` hash of each recruited companion `(ped, handle, orig_rel_hash)`
     /// so dismissal and "Dismiss All Followers" cleanly restore ambient relationship & flags.
     recruited_history: Vec<(usize, u32, u32)>,
@@ -869,6 +874,9 @@ impl BootycallState {
             flee_sample_mpos: Vec3::ZERO,
             flee_sample_dist: 0.0,
             last_flee_recover_ms: 0,
+            whereabouts: None,
+        stay_check_ms: 0,
+        called_away: false,
             recruited_history: Vec::new(),
             guide: Guide::OFF,
             pending_mark: false,
@@ -933,6 +941,13 @@ static LIVE_PARTNER_PED: AtomicUsize = AtomicUsize::new(0);
 static LIVE_PARTNER_IS_MALE: AtomicBool = AtomicBool::new(false);
 static LAST_PARTNER_SCAN_MS: AtomicU64 = AtomicU64::new(0);
 const LIVE_PARTNER_PROMPT_DIST_M: f32 = 5.0;
+/// When the player last aimed at the partner (right mouse button or a trigger, with the view on them).
+static PARTNER_AIMED_MS: AtomicU64 = AtomicU64::new(0);
+/// The buttons stay this long after the view slips off, so that they do not flicker.
+const AIM_GRACE_MS: u64 = 350;
+/// When to explain how to get the buttons: 0 not yet decided, `u64::MAX` done for this session.
+static AIM_HINT_AT_MS: AtomicU64 = AtomicU64::new(0);
+const AIM_HINT_DELAY_MS: u64 = 8_000;
 /// Last valid player `CPedGroup` handle resolved via `GET_PED_GROUP_INDEX` this session.
 /// After a dismissed companion empties the group, the native can start returning an all-zero
 /// handle even though the permanent `PLAYER_GROUP` itself stays valid, so reuse the cached handle.
@@ -1375,6 +1390,135 @@ pub fn request_abort() {
             HAS_SCRIPT_WORK.store(true, Ordering::Release);
         }
     }
+}
+
+/// Whether the view from `eye` along `dir` rests on a person standing at `pos` (their hips).
+fn is_view_on(eye: Vec3, dir: Vec3, pos: Vec3) -> bool {
+    let v = pos.sub(eye);
+    let flat = dir.x * dir.x + dir.y * dir.y;
+    if flat < 0.05 {
+        return false;
+    }
+    let t = (dir.x * v.x + dir.y * v.y) / flat;
+    let miss = dir.scale(t).sub(v);
+    t > 0.1 && miss.x * miss.x + miss.y * miss.y <= 0.5 * 0.5 && (-1.1..=1.1).contains(&miss.z)
+}
+
+/// Runs every frame: notes when the player aims at the partner. In the same car there is nobody to look
+/// at, so holding the button is enough there.
+pub fn tick_aim(held: bool, frame: usize) {
+    if !held {
+        return;
+    }
+    let partner = active_companion_ped().unwrap_or_else(|| LIVE_PARTNER_PED.load(Ordering::Acquire));
+    if partner == 0 || !is_ped_live(partner) {
+        return;
+    }
+    let Some(player) = local_player_ped().filter(|&p| is_ped_live(p)) else { return };
+    let car = ped_current_vehicle(player);
+    let aimed = if car.is_some() {
+        car == ped_current_vehicle(partner)
+    } else {
+        crate::camera::view_ray(frame)
+            .zip(entity_world_pos(partner))
+            .is_some_and(|((eye, dir), pos)| is_view_on(eye, dir, pos))
+    };
+    if aimed {
+        PARTNER_AIMED_MS.store(crate::now_ms(), Ordering::Release);
+    }
+}
+
+/// The partner's buttons are offered only while the player aims at them, and never during a robbery, a
+/// chase or in a shop, where the same button picks things up.
+fn partner_buttons_ok(now_ms: u64, aimed_ms: u64, trouble: crate::guard::Trouble) -> bool {
+    aimed_ms != 0 && now_ms.saturating_sub(aimed_ms) <= AIM_GRACE_MS && !trouble.blocks_prompts()
+}
+
+fn partner_buttons_live(now_ms: u64, trouble: crate::guard::Trouble) -> bool {
+    partner_buttons_ok(now_ms, PARTNER_AIMED_MS.load(Ordering::Acquire), trouble)
+        && !crate::guard::is_on_duty(ACTIVE_MANDY_PED.load(Ordering::Acquire))
+}
+
+/// Tells once per session how to get the partner's buttons, a while after somebody has joined.
+fn show_aim_hint(name: &str, male: bool, quiet: bool, now_ms: u64) {
+    match AIM_HINT_AT_MS.load(Ordering::Relaxed) {
+        0 => AIM_HINT_AT_MS.store(now_ms + AIM_HINT_DELAY_MS, Ordering::Relaxed),
+        u64::MAX => {}
+        at if now_ms >= at && quiet => {
+            AIM_HINT_AT_MS.store(u64::MAX, Ordering::Relaxed);
+            let obj_pron = if male { "him" } else { "her" };
+            crate::undress::request_toast(&name.to_uppercase(), &format!("Aim at {obj_pron} to choose what to do together."), 6.0);
+        }
+        _ => {}
+    }
+}
+
+/// How the partner has moved since the last look, to notice that they are stuck or fell out of the world.
+#[derive(Clone, Copy, Debug)]
+struct Whereabouts {
+    since_ms: u64,
+    pos: Vec3,
+}
+
+const LOST_AFTER_MS: u64 = 7_000;
+/// TASK_LEAVE_VEHICLE: out of the car without the animation, moving or not.
+const LEAVE_VEHICLE_AT_ONCE: u32 = 16;
+const LOST_DIST_M: f32 = 22.0;
+const FALLING_BELOW_M: f32 = 12.0;
+
+/// Whether the partner has to be brought back: they stand still far away, or drop below the ground.
+fn is_lost(was: Whereabouts, now_ms: u64, player: Vec3, partner: Vec3) -> bool {
+    let age = now_ms.saturating_sub(was.since_ms);
+    let fell = was.pos.z - partner.z;
+    let falling = age >= 400 && fell >= 5.0 && partner.dist_2d(was.pos) < fell && partner.z < player.z - FALLING_BELOW_M;
+    falling || (age >= LOST_AFTER_MS && player.dist(partner) > LOST_DIST_M && partner.dist(was.pos) < 1.5)
+}
+
+/// `CTaskEnterVehicle` in a ped's task tree.
+const TASK_GETTING_IN: u32 = 0x9D;
+const RIDES_AWAY_M: f32 = 18.0;
+/// Farther away than this the other protagonist is left alone.
+const COMES_OVER_M: f32 = 90.0;
+
+/// The game's scripts go on calling for the partner meanwhile: Lucia and Jason have a life of their own, get
+/// into some car and drive home in it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Leaving {
+    No,
+    GettingIn,
+    RidingAway,
+}
+
+/// `with_player`: the player sits in a vehicle or is getting into one, so the partner may as well.
+fn leaving(with_player: bool, in_vehicle: bool, getting_in: bool, dist: f32) -> Leaving {
+    if with_player {
+        Leaving::No
+    } else if in_vehicle {
+        if dist > RIDES_AWAY_M { Leaving::RidingAway } else { Leaving::No }
+    } else if getting_in {
+        Leaving::GettingIn
+    } else {
+        Leaving::No
+    }
+}
+
+/// Solid ground a few steps from the player, on the same side of any wall.
+fn open_spot_near(ppos: Vec3) -> Option<Vec3> {
+    let room = get_interior_at_coords(ppos);
+    if room > 0 {
+        return resolve_open_same_room_spot(ppos, room);
+    }
+    let chest = |p: Vec3| Vec3::new(p.x, p.y, p.z + 0.35);
+    [4.5f32, 3.5, 2.6].into_iter().find_map(|radius| {
+        (0..12).find_map(|k| {
+            let ang = k as f32 * (std::f32::consts::TAU / 12.0);
+            let stand = probe_floor_stand_pos(ppos.x + ang.cos() * radius, ppos.y + ang.sin() * radius, ppos.z)?;
+            let open = (stand.z - ppos.z).abs() <= 1.5
+                && get_interior_at_coords(stand) == room
+                && crate::rva::probe_world_ray(chest(ppos), chest(stand), crate::rva::WORLD_PROBE_FLAGS_MAP).is_none();
+            open.then_some(stand)
+        })
+    })
 }
 
 /// Frame-tick entry (called from `lib.rs::tick_frame`).
@@ -1830,7 +1974,10 @@ unsafe fn release_ped_from_player_group_locked(
         }
         let _ = remove_ped_from_group_locked(ped);
         if let Some(orig_rel) = unconfigure_orig_rel {
+            crate::guard::release_locked(ped);
             unconfigure_companion_ped_locked(ped, orig_rel);
+        } else {
+            crate::guard::rest_locked(ped);
         }
         if clear_tasks && simulated {
             let _ = clear_ped_tasks_primary_locked(ped, true, true, true, true);
@@ -1901,7 +2048,7 @@ unsafe fn guide_step_locked(st: &mut BootycallState, player: usize, now_ms: u64)
         let photo = if spec.photo_tex_id != 0 { spec.photo_tex_id } else { crate::phone::mandy_avatar_tex_id() };
         crate::phone::show_text_message(
             spec.display_name,
-            &format!("Here's my location: I'm outside {place}. Come get me ;)"),
+            &format!("Dropping you a pin: I'm outside {place}. Hurry up, I look too good to stand here alone ;)"),
             photo,
             guide::TEXT_SECS,
         );
@@ -1913,7 +2060,7 @@ unsafe fn guide_step_locked(st: &mut BootycallState, player: usize, now_ms: u64)
         MARKER_PROMPT_VISIBLE.store(offer, Ordering::Release);
     }
     if due.line && (st.way_line_ms == 0 || now_ms.saturating_sub(st.way_line_ms) >= WAY_LINE_REFRESH_MS) {
-        let line = format!("Pick up ~COLOR_MISSION_SIDE~{}~s~ outside {}.", spec.display_name, spec.pickup_area_name);
+        let line = format!("Drive to {1}: ~COLOR_MISSION_SIDE~{0}~s~ is waiting for you.", spec.display_name, spec.pickup_area_name);
         if crate::rva::set_native_objective_text(&line, 2 * WAY_LINE_REFRESH_MS as u32) {
             st.way_line_ms = now_ms;
         }
@@ -1925,7 +2072,7 @@ unsafe fn guide_step_locked(st: &mut BootycallState, player: usize, now_ms: u64)
 
 fn waiting_text(spec: &CompanionSpec) -> String {
     let pron = if spec.is_male() { "him" } else { "her" };
-    format!("{} is waiting outside {} — go pick {pron} up.", spec.display_name, spec.pickup_area_name)
+    format!("{} is standing outside {}. Don't keep {pron} waiting.", spec.display_name, spec.pickup_area_name)
 }
 
 unsafe fn cleanup_all_locked(st: &mut BootycallState, destroy_ped: bool, reason: &str) {
@@ -2067,6 +2214,7 @@ unsafe fn cleanup_all_locked(st: &mut BootycallState, destroy_ped: bool, reason:
 /// active `CModelRequest` from `CStreaming` before dropping the pinned `Box`).
 unsafe fn reset_state_for_world_teardown_locked(st: &mut BootycallState, reason: &str) {
     guide_end(st, false);
+    crate::guard::forget();
     crate::undress::set_protected_companion_ped(0);
     let prev_ped = ACTIVE_MANDY_PED.swap(0, Ordering::AcqRel);
     if prev_ped != 0 {
@@ -2194,12 +2342,12 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 };
                 let body = if credit.is_tip {
                     format!(
-                        "+${} tip from {}! (Cash: ${display_bal})",
+                        "{1} throws in another ${0}! (On you: ${display_bal})",
                         credit.amount_usd, credit.client_name
                     )
                 } else {
                     format!(
-                        "{} paid you +${} (Cash: ${display_bal})",
+                        "{} hands you ${} (On you: ${display_bal})",
                         credit.client_name, credit.amount_usd
                     )
                 };
@@ -2293,11 +2441,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
         st.recruited_history.clear();
         let count = dismissed_peds.len();
         let body = if count == 0 {
-            "No active followers found.".to_owned()
+            "You are on your own right now.".to_owned()
         } else if count == 1 {
-            "Dismissed 1 follower.".to_owned()
+            "One companion went their own way.".to_owned()
         } else {
-            format!("Dismissed {count} followers.")
+            format!("{count} companions went their own way.")
         };
         crate::undress::request_toast("FOLLOWERS", &body, 3.5);
         tracing::info!("intimacy/bootycall: 'Dismiss All Followers' complete (dismissed={count})");
@@ -2320,6 +2468,13 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             return;
         };
         if is_on_mission() || is_ped_dead_or_dying(player) || !is_ped_live(ped) || is_ped_dead_or_dying(ped) {
+            if is_ped_live(ped) && !is_ped_dead_or_dying(ped) {
+                unsafe {
+                    unconfigure_companion_ped_locked(ped, None);
+                    let _ = crate::rva::clear_ped_tasks_real_locked(ped);
+                    resume_ambient_life_locked(ped);
+                }
+            }
             unsafe { cleanup_all_locked(&mut st, false, "ineligible state on adopt") };
             return;
         }
@@ -2463,7 +2618,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     }
                 }
             });
-            if let Some((ped, mandy_handle, mpos)) = existing_live {
+            // Somewhere else on the map they live by the game's own timetable: it would not let them stay, and
+            // at that distance they were given up as left behind in the same moment. Someone new comes instead.
+            if best_d > COMES_OVER_M && existing_live.take().is_some() {
+                tracing::info!("intimacy/bootycall: '{}' is {best_d:.0} m away -> a new one comes over", next_spec.display_name);
+            }            if let Some((ped, mandy_handle, mpos)) = existing_live {
                 adopted_protag = true;
                 st.adopted_world_ped = true;
                 st.paid = true;
@@ -2543,7 +2702,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         .client_request_kind
                         .map_or("VIP Incall", |k| k.short_label());
                     format!(
-                        "Head back to your Crosstown apartment — {} will meet you there for {} (+${}).",
+                        "Get back to your Crosstown apartment. {} is on the way for {} (+${}).",
                         next_spec.display_name, req, next_spec.rate_usd
                     )
                 } else {
@@ -2623,7 +2782,11 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     let at_safehouse = is_in_any_safehouse_live(ppos);
                     let dist = ppos.dist(mpos);
                     let partner_name = if partner_is_male { "Jason" } else { "Lucia" };
-                    let can_interact = !phone_open
+                    // Keep looking while they are near, so that aiming at them is noticed.
+                    keep_work = true;
+                    let trouble = unsafe { crate::guard::trouble_locked(player) };
+                    let can_interact = partner_buttons_live(now_ms, trouble)
+                        && !phone_open
                         && !modal_open
                         && !scene_active
                         && !escort_busy
@@ -2631,7 +2794,6 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         && ((pveh.is_some() && pveh == mveh)
                             || (pveh.is_none() && mveh.is_none() && dist <= LIVE_PARTNER_PROMPT_DIST_M));
                     if can_interact {
-                        keep_work = true;
                         let player_yaw = crate::rva::entity_yaw(player);
                         if let Some((prim, sec)) = crate::furniture::scan_context_targets(
                             player,
@@ -2926,7 +3088,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 tracing::warn!("intimacy/bootycall: '{}' streaming timed out after 15s", spec.display_name);
                 crate::undress::request_toast(
                     &spec.display_name.to_uppercase(),
-                    &format!("{} couldn't make it right now — try again.", spec.display_name),
+                    &format!("{} got held up. Give it another go in a bit.", spec.display_name),
                     4.5,
                 );
                 unsafe { cleanup_all_locked(&mut st, false, "model stream timeout") };
@@ -2975,7 +3137,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                     );
                     crate::undress::request_toast(
                         &spec.display_name.to_uppercase(),
-                        &format!("{} couldn't make it right now — try another listing.", spec.display_name),
+                        &format!("{} got held up. Have a look at somebody else's page.", spec.display_name),
                         4.5,
                     );
                     unsafe { cleanup_all_locked(&mut st, false, "no valid look descriptor") };
@@ -3100,19 +3262,19 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         ppos.z,
                         ppos.dist(spawn_pos),
                     );
-                    let subj_pron = if spec.is_male() { "he's" } else { "she's" };
+                    let (subj_pron, obj_pron) = if spec.is_male() { ("He", "him") } else { ("She", "her") };
                     let arrival_msg = if spec.is_paying_client {
                         let req = spec
                             .client_request_kind
                             .map_or("VIP Incall", |k| k.short_label());
                         format!(
-                            "{} just got to your place for {} (+${})!",
+                            "{} is at your door for {} (+${}). Showtime!",
                             spec.display_name, req, spec.rate_usd
                         )
                     } else if st.apt_exit_door.is_some() {
-                        format!("{} just got to your place — {subj_pron} heading in.", spec.display_name)
+                        format!("{} is here. {subj_pron} lets {obj_pron}self in.", spec.display_name)
                     } else {
-                        format!("{} just pulled up outside your place — {subj_pron} heading over.", spec.display_name)
+                        format!("{} has just parked out front. Give {obj_pron} a second.", spec.display_name)
                     };
                     crate::undress::request_toast(&spec.display_name.to_uppercase(), &arrival_msg, 5.0);
                     st.phase = Phase::Following {
@@ -3177,18 +3339,18 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         .map_or("VIP Incall", |k| k.short_label());
                     if at_safe_now {
                         format!(
-                            "{} is here at your place for {} (+${})!",
+                            "{} is already inside, here for {} (+${}).",
                             spec.display_name, req, spec.rate_usd
                         )
                     } else {
                         format!(
-                            "{} met you outside — bring him inside your apartment for {} (+${})!",
+                            "{} caught you downstairs. Take him up to your apartment for {} (+${}).",
                             spec.display_name, req, spec.rate_usd
                         )
                     }
                 } else {
                     let obj_pron = if spec.is_male() { "him" } else { "her" };
-                    format!("{} is coming with you — take {obj_pron} back to your place.", spec.display_name)
+                    format!("{} is with you now. Show {obj_pron} around or take {obj_pron} home.", spec.display_name)
                 };
                 crate::undress::request_toast(&spec.display_name.to_uppercase(), &arrive_msg, 5.0);
                 tracing::info!("intimacy/bootycall: Jason arrived for '{}' pickup (dist={dist:.1}m) -> Following", spec.display_name);
@@ -3228,7 +3390,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
             if dist > ABANDON_FOLLOW_DIST_M {
                 crate::undress::request_toast(
                     &spec.display_name.to_uppercase(),
-                    &format!("You left {} behind.", spec.display_name),
+                    &format!("{} lost sight of you and gave up.", spec.display_name),
                     4.0,
                 );
                 unsafe { cleanup_all_locked(&mut st, true, "left companion > 450m behind") };
@@ -3433,6 +3595,62 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 );
             }
 
+            // The partner's own part: no panic, no police call, and help when there is trouble.
+            let trouble = unsafe { crate::guard::trouble_locked(player) };
+            if !spec.is_paying_client {
+                unsafe { crate::guard::pump_locked(player, mandy, trouble, scene_active || apt_activity_busy, now_ms) };
+            }
+
+            // Called away by the game: not while they are out with the player.
+            if !spec.is_paying_client && !scene_active && !apt_activity_busy && now_ms >= st.stay_check_ms {
+                let is_getting_in = |ped| (0..6).any(|slot| crate::rva::ped_task_ids(ped, slot).contains(&TASK_GETTING_IN));
+                let with_player = jason_veh.is_some() || is_getting_in(player);
+                let way = leaving(with_player, mandy_veh.is_some(), mandy_veh.is_none() && is_getting_in(mandy), dist);
+                st.stay_check_ms = now_ms + if way == Leaving::No { 400 } else { 1_500 };
+                match (way, mandy_veh) {
+                    (Leaving::GettingIn, _) => unsafe {
+                        let _ = clear_ped_tasks_primary_locked(mandy, true, true, true, true);
+                    },
+                    // Straight out of the car; on foot they count as lost at once and are brought back below.
+                    (Leaving::RidingAway, Some(veh)) => unsafe {
+                        let _ = task_leave_vehicle_locked(mandy, veh, LEAVE_VEHICLE_AT_ONCE);
+                    },
+                    _ => {}
+                }
+                if way != Leaving::No {
+                    st.called_away = way == Leaving::RidingAway;
+                    tracing::info!("intimacy/bootycall: '{}' was called away by the game ({way:?}, {dist:.0} m) -> stays with the player", spec.display_name);
+                }
+            }
+
+            // Stuck far behind or fallen through the ground: back to the player's side.
+            let on_foot = jason_veh.is_none() && mandy_veh.is_none() && !scene_active && !apt_activity_busy;
+            let was = *st.whereabouts.get_or_insert(Whereabouts { since_ms: now_ms, pos: mpos });
+            let on_duty = crate::guard::is_on_duty(mandy);
+            let called_away = on_foot && std::mem::take(&mut st.called_away) && dist > RIDES_AWAY_M;
+            if !on_foot || on_duty || called_away || is_lost(was, now_ms, ppos, mpos) {
+                st.whereabouts = None;
+                if on_foot && !on_duty && let Some(spot) = open_spot_near(ppos) {
+                    let yaw = (-(ppos.x - spot.x)).atan2(ppos.y - spot.y);
+                    unsafe {
+                        let _ = clear_ped_tasks_primary_locked(mandy, true, true, true, true);
+                        set_entity_coords_locked(mandy, spot, yaw);
+                    }
+                    let (new_group, rel_before) = unsafe { join_player_group_locked(player, mandy, "lost_partner") };
+                    group = new_group;
+                    record_recruited_ped(&mut st.recruited_history, mandy, rel_before);
+                    tracing::info!(
+                        "intimacy/bootycall: '{}' was lost at ({:.1},{:.1},{:.1}), {dist:.0} m away -> back at the player's side",
+                        spec.display_name, mpos.x, mpos.y, mpos.z
+                    );
+                    mpos = spot;
+                    dist = ppos.dist(mpos);
+                    st.flee_sample_ms = 0;
+                }
+            } else if mpos.dist(was.pos) >= 1.5 && mpos.z > was.pos.z - 5.0 {
+                st.whereabouts = Some(Whereabouts { since_ms: now_ms, pos: mpos });
+            }
+
             if blip_id != 0 && now_ms.saturating_sub(last_blip_ms) >= 250 {
                 unsafe { set_native_blip_coords_locked(blip_id, mpos) };
                 last_blip_ms = now_ms;
@@ -3458,7 +3676,14 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 modal_open,
                 scene_active,
             );
-            let can_scan_context = !phone_open
+            show_aim_hint(
+                spec.display_name,
+                spec.is_male(),
+                !phone_open && !modal_open && !scene_active && !trouble.blocks_prompts(),
+                now_ms,
+            );
+            let can_scan_context = partner_buttons_live(now_ms, trouble)
+                && !phone_open
                 && !modal_open
                 && !scene_active
                 && !apt_pole_or_lap_prompts
@@ -3481,7 +3706,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                         kb.get_pad(crate::keybinds::PadAction::SendHome),
                     )
                 };
-                let s_dismiss_lbl = format!("Send {} Home", spec.display_name);
+                let s_dismiss_lbl = format!("Send {} Home (hold)", spec.display_name);
                 let on_foot_near = jason_veh.is_none() && mandy_veh.is_none() && dist <= CRIB_PROMPT_DIST_M;
                 let player_yaw = crate::rva::entity_yaw(player);
                 let target = if actions_allowed {
@@ -3796,27 +4021,30 @@ fn start_dismissal_locked(
         }
     }
 
-    let subj_pron = if spec.is_male() { "he's" } else { "she's" };
-    let obj_pron = if spec.is_male() { "him" } else { "her" };
+    let subj_pron = if spec.is_male() { "He" } else { "She" };
     let toast_body = if spec.is_paying_client {
         if st.client_paid_base {
             format!(
-                "{} headed out happy — open Slut Hub anytime to take another client.",
+                "{} leaves with a grin. The next one is waiting on Slut Hub.",
                 spec.display_name
             )
         } else {
             format!(
-                "{} headed home. Open Slut Hub anytime to take another client.",
+                "{} calls it a night. The next one is waiting on Slut Hub.",
                 spec.display_name
             )
         }
     } else if paid_usd > 0 {
         format!(
-            "Paid {} ${} — {subj_pron} heading home. Hit {obj_pron} up again anytime.",
+            "{} counts ${}, winks and heads home. {subj_pron}'d come again.",
             spec.display_name, paid_usd
         )
     } else {
-        format!("{} is heading home. Hit {obj_pron} up again anytime.", spec.display_name)
+        if spec.is_male() {
+            format!("{} gives you a nod and heads home. You have his number.", spec.display_name)
+        } else {
+            format!("{} kisses you on the cheek and heads home. You have her number.", spec.display_name)
+        }
     };
     crate::undress::request_toast(&spec.display_name.to_uppercase(), &toast_body, 4.0);
     st.phase = Phase::Dismissing {
@@ -3838,6 +4066,52 @@ fn start_dismissal_locked(
 mod tests {
     use super::*;
 
+    #[test]
+    fn partner_buttons_need_aiming_and_peace() {
+        use crate::guard::Trouble;
+        let calm = Trouble::default();
+        assert!(!partner_buttons_ok(10_000, 0, calm), "never aimed");
+        assert!(partner_buttons_ok(10_000, 10_000, calm));
+        assert!(partner_buttons_ok(10_000, 10_000 - AIM_GRACE_MS, calm));
+        assert!(!partner_buttons_ok(10_000, 10_000 - AIM_GRACE_MS - 1, calm));
+        // Robbing a shop, being chased or holding a gun: the button picks things up, nothing else.
+        for t in [Trouble { shop: true, ..calm }, Trouble { wanted: true, ..calm }, Trouble { armed: true, ..calm }] {
+            assert!(!partner_buttons_ok(10_000, 10_000, t), "{t:?}");
+        }
+    }
+
+    #[test]
+    fn view_has_to_rest_on_the_partner() {
+        let eye = Vec3::new(0.0, -3.0, 0.6);
+        let ahead = Vec3::new(0.0, 1.0, 0.0);
+        assert!(is_view_on(eye, ahead, Vec3::new(0.3, 1.0, 0.0)));
+        assert!(!is_view_on(eye, ahead, Vec3::new(1.2, 1.0, 0.0)), "beside them");
+        assert!(!is_view_on(eye, ahead, Vec3::new(0.0, -5.0, 0.0)), "behind the camera");
+        assert!(!is_view_on(eye, ahead, Vec3::new(0.0, 1.0, 4.0)), "a floor above");
+        assert!(!is_view_on(eye, Vec3::new(0.0, 0.0, -1.0), Vec3::new(0.0, -3.0, 0.0)), "looking at the ground");
+    }
+
+    #[test]
+    fn lost_partner_is_noticed() {
+        let me = Vec3::new(0.0, 0.0, 5.0);
+        let at = |x: f32, z: f32| Vec3::new(x, 0.0, z);
+        let was = |pos| Whereabouts { since_ms: 1_000, pos };
+        // Frozen on the spot while the player walks on.
+        assert!(is_lost(was(at(30.0, 5.0)), 1_000 + LOST_AFTER_MS, me, at(30.4, 5.0)));
+        // The game called Lucia home: into a passing car and away.
+        assert_eq!(leaving(false, false, true, 5.8), Leaving::GettingIn);
+        assert_eq!(leaving(false, true, false, 23.1), Leaving::RidingAway);
+        assert_eq!(leaving(true, false, true, 5.8), Leaving::No, "getting in together");
+        assert_eq!(leaving(true, true, false, 30.0), Leaving::No);
+        assert_eq!(leaving(false, true, false, 4.0), Leaving::No, "still sitting in the parked car");
+        assert_eq!(leaving(false, false, false, 40.0), Leaving::No);
+        assert!(!is_lost(was(at(30.0, 5.0)), 1_000 + LOST_AFTER_MS - 1, me, at(30.4, 5.0)));
+        assert!(!is_lost(was(at(30.0, 5.0)), 60_000, me, at(26.0, 5.0)), "on the way");
+        assert!(!is_lost(was(at(6.0, 5.0)), 60_000, me, at(6.0, 5.0)), "simply waiting nearby");
+        // Through the ground, as seen in a player's log: -19 m, then -191 m.
+        assert!(is_lost(was(at(20.0, 6.0)), 1_900, me, at(20.5, -19.0)));
+        assert!(!is_lost(was(at(20.0, 6.0)), 1_900, me, at(24.0, 3.0)), "walking down some stairs");
+    }
     #[test]
     fn recruited_history_tracks_orig_rel_and_dedups_with_cap() {
         let mut h: Vec<(usize, u32, u32)> = Vec::new();

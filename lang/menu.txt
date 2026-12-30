@@ -112,6 +112,14 @@ es Avisos entre Jason y Lucia
 ru Подсказки «Провести время», мебель, стена и машина для пары Джейсон и Лусия. Если выключить, останутся «Отправить домой», горячие клавиши и остальные контакты.
 es Avisos de pasar el rato, muebles, pared y coche entre Jason y Lucia. Al desactivarlos siguen Enviar a casa, los atajos y los demás contactos.
 
+> Light Blue Eyes in Lucia's Place
+ru Голубые глаза вместо Лусии
+es Ojos azules en el lugar de Lucia
+
+> For a character swap mod: whoever plays in Lucia's place gets light blue eyes like Jason's. Lucia herself keeps her own. Off by default.
+ru Для мода с заменой персонажа: у того, кто стоит вместо Лусии, будут светло-голубые глаза, как у Джейсона. Сама Лусия не меняется. По умолчанию выключено.
+es Para un mod de cambio de personaje: quien ocupe el lugar de Lucia tendrá los ojos azul claro, como Jason. Lucia no cambia. Desactivado por defecto.
+
 > Apartment Furniture Prompts
 ru Подсказки у мебели
 es Avisos en los muebles
@@ -615,3 +623,29 @@ es Tecla: ángulo abajo
 > KB+M key or combo to angle male genital pose downward during active scenes.
 ru Во время сцены опускает угол мужской анатомии.
 es Durante la escena baja el ángulo de la anatomía masculina.
+
+# The "support the author" row at the bottom of the mod's settings
+
+> Support the Author
+ru Поддержать автора
+es Apoyar al autor
+
+> SUPPORT
+ru ПОДДЕРЖКА
+es APOYO
+
+> The mod is free and everything works without paying. Support is voluntary. Step right to open the Intimacy channel in your browser.
+ru Мод бесплатный, всё работает без оплаты. Поддержка по желанию. Вправо: открыть канал Intimacy в браузере.
+es El mod es gratis y todo funciona sin pagar. El apoyo es voluntario. Derecha: abrir el canal de Intimacy en el navegador.
+
+> Step Right to Open
+ru вправо, чтобы открыть
+es derecha para abrir
+
+> Opening the Channel
+ru открываю канал
+es abriendo el canal
+
+> Could not open the browser. The channel: t.me/Intimacy_GTA
+ru Браузер не открылся. Канал: t.me/Intimacy_GTA
+es No se pudo abrir el navegador. Canal: t.me/Intimacy_GTA

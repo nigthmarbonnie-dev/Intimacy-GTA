@@ -6,15 +6,15 @@
 //! have the proportions the clip was made for. Nothing is saved: the scale eases in, eases out and is
 //! written back to exactly 1.
 //!
-//! The scale goes into the object matrix every bone without a parent hangs from (slot -1 of
-//! `crSkeleton`'s object matrices, identity by default), so the engine's own pass carries it to every
-//! bone, clothes and hair included.
+//! It is the bones that are changed, from the ground up to the head, the hands and the feet (`skeleton::Resized`):
+//! strand hair, lashes and brows are placed from them. The head keeps its own size, and so do hands and feet.
 
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use crate::math::{Quat, Vec3};
 use crate::rva::{bone_index_from_tag, is_valid_ptr, rd};
+use crate::skeleton::Resized;
 
 /// `{ rotation, translation, scale }` of the root slot when nothing is scaled.
 const IDENTITY: [f32; 12] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0];
@@ -84,32 +84,25 @@ fn tilt(mouth: Vec3, rest: f32, weight: f32) -> Option<Quat> {
     (up.abs() > 1e-4).then(|| Quat::from_axis_angle(Vec3::new(fwd.y, -fwd.x, 0.0), up.clamp(-MAX_TILT_RAD, MAX_TILT_RAD)))
 }
 
-/// Root slot that scales a body by `scale` around the floor `height` below its origin.
-fn root_slot(scale: f32, height: f32) -> [f32; 12] {
-    let mut r = IDENTITY;
-    // Feet stay where they are.
-    r[6] = height * (scale - 1.0);
-    r[8..11].fill(scale);
-    r
-}
-
 /// How much higher than Lucia's the head of the clips' other half is when both stand. Measured in the game:
 /// with it the mouths meet within about 2 cm of height in both kisses.
 const PARTNER_HEAD: f32 = 1.14;
 
 /// Scales for Lucia and the date from how high their heads are over the floor. Split between the two so
-/// neither visibly changes size.
-pub fn split(lucia_head: f32, date_head: f32) -> [f32; 2] {
+/// neither visibly changes size. With `keep_lucia` it is all up to the date: under a hat, only hair that is
+/// left to the engine lies flat, and that is not to be had together with another size.
+pub fn split(lucia_head: f32, date_head: f32, keep_lucia: bool) -> [f32; 2] {
     if !(1.2..=2.0).contains(&lucia_head) || !(1.2..=2.0).contains(&date_head) {
         return [1.0, 1.0];
     }
-    let k = (PARTNER_HEAD * lucia_head / date_head).clamp(1.0 / (1.0 + MAX_STEP), 1.0 + MAX_STEP).sqrt();
-    [1.0 / k, k]
+    let k = (PARTNER_HEAD * lucia_head / date_head).clamp(1.0 / (1.0 + MAX_STEP), 1.0 + MAX_STEP);
+    if keep_lucia { [1.0, k] } else { [1.0 / k.sqrt(), k.sqrt()] }
 }
 
 static ON: AtomicBool = AtomicBool::new(false);
 static SKELS: [AtomicUsize; 2] = [const { AtomicUsize::new(0) }; 2];
 static FITS: Mutex<[Option<Fit>; 2]> = Mutex::new([None; 2]);
+static BODIES: Mutex<[Option<Resized>; 2]> = Mutex::new([None, None]);
 
 /// Eases body `i` (skeleton `skel`) to `scale`.
 pub fn begin(i: usize, skel: usize, height: f32, scale: f32, now_ms: u64, ease_ms: u64) {
@@ -120,7 +113,11 @@ pub fn begin(i: usize, skel: usize, height: f32, scale: f32, now_ms: u64, ease_m
     let mouth_idx = bone_index_from_tag(skel, crate::skeleton::FB_TONGUE03_TAG).unwrap_or(-1);
     let at = |bone| unsafe { crate::skeleton::read_bone_obj_translation(skel, bone) };
     let rest = at(head_idx).zip(at(mouth_idx)).and_then(|(h, m)| elevation(m.sub(h)));
-    let Ok(mut fits) = FITS.lock() else { return };
+    let ends = ["SKEL_L_Hand", "SKEL_R_Hand", "SKEL_L_Foot", "SKEL_R_Foot"].map(|n| bone_index_from_tag(skel, crate::math::joaat32(n)).unwrap_or(-1));
+    let (Ok(mut fits), Ok(mut bodies)) = (FITS.lock(), BODIES.lock()) else { return };
+    if bodies[i].is_none() || SKELS[i].load(Ordering::Relaxed) != skel {
+        bodies[i] = unsafe { Resized::new(skel, head_idx, mouth_idx, &ends) };
+    }
     let from = fits[i].filter(|_| SKELS[i].load(Ordering::Relaxed) == skel).map_or(1.0, |f| f.scale_at(now_ms));
     fits[i] = Some(Fit { height, head_idx, mouth_idx, rest, from, to: scale, start_ms: now_ms, ease_ms, release: false });
     SKELS[i].store(skel, Ordering::Release);
@@ -140,10 +137,25 @@ pub fn is_settling(now_ms: u64) -> bool {
     FITS.lock().is_ok_and(|fits| fits.iter().flatten().any(|f| f.is_settling(now_ms)))
 }
 
+#[inline]
+pub fn is_on() -> bool {
+    ON.load(Ordering::Acquire)
+}
+
+/// Which of the two `skel` belongs to while they are resized, and its head bone.
+pub fn whose_hair(skel: usize) -> Option<(usize, i32)> {
+    if !is_on() {
+        return None;
+    }
+    let i = (0..2).find(|&i| SKELS[i].load(Ordering::Acquire) == skel)?;
+    let head = FITS.lock().ok()?[i]?.head_idx;
+    Some((i, head))
+}
+
 unsafe fn root_ptr(skel: usize) -> Option<usize> {
     let pose_buf = unsafe { rd::<usize>(skel) }?;
     let slots = unsafe { rd::<i32>(skel + 0x1D8) }?;
-    (is_valid_ptr(pose_buf) && (1..=4096).contains(&slots)).then(|| pose_buf + slots as usize * 0x30)
+    (is_valid_ptr(pose_buf) && (1..=4096).contains(&slots)).then_some(pose_buf + slots as usize * 0x30)
 }
 
 /// Only a root slot that holds no rotation or offset of the game's own is touched.
@@ -157,87 +169,52 @@ unsafe fn root_is_plain(skel: usize) -> bool {
     plain
 }
 
-/// Identity, or a scale this module left there.
+/// Nothing in it but rounding.
 fn is_plain(r: &[f32; 12]) -> bool {
-    let near = |a: f32, b: f32, tol: f32| (a - b).abs() <= tol;
-    r[..3].iter().all(|v| near(*v, 0.0, 1e-4))
-        && near(r[3].abs(), 1.0, 1e-4)
-        && r[4..6].iter().all(|v| near(*v, 0.0, 1e-4))
-        && near(r[6], 0.0, 1.15 * MAX_STEP)
-        && r[8..11].iter().all(|v| near(*v, 1.0, MAX_STEP))
+    r[3].abs() > 0.999 && r.iter().zip(&IDENTITY).enumerate().all(|(i, (a, b))| matches!(i, 3 | 7 | 11) || (a - b).abs() <= 1e-3)
 }
 
-/// Called by the skeleton detours right before the engine composes `skel`'s bones.
-#[inline]
-pub unsafe fn before_update(skel: usize) {
-    if !ON.load(Ordering::Acquire) {
-        return;
-    }
-    if let Some(i) = (0..2).find(|&i| SKELS[i].load(Ordering::Acquire) == skel) {
-        unsafe { write_root(i, skel) };
-    }
-}
-
-/// Called by the skeleton detours right after the engine composed `skel`'s bones: the head keeps its own
-/// size, so the face stays hers and strand hair, which ignores scale, still sits under a hat.
+/// Called by the skeleton detours right after the engine posed `skel`.
 #[inline]
 pub unsafe fn after_update(skel: usize) {
     if !ON.load(Ordering::Acquire) {
         return;
     }
     let Some(i) = (0..2).find(|&i| SKELS[i].load(Ordering::Acquire) == skel) else { return };
-    let Ok(fits) = FITS.lock() else { return };
-    let Some(fit) = fits[i] else { return };
-    drop(fits);
-    // The scale that is really in the slot, not the one for this instant.
-    let Some(s) = (unsafe { root_ptr(skel).and_then(|p| rd::<f32>(p + 0x20)) }) else { return };
-    if (s - 1.0).abs() > 1e-3 && (1.0 - MAX_STEP..=1.0 + MAX_STEP).contains(&s) {
-        let weight = fit.weight_at(crate::now_ms());
-        let turn = |mouth: Vec3| fit.rest.and_then(|r| tilt(mouth, r, weight));
-        unsafe { crate::skeleton::settle_head(skel, fit.head_idx, fit.mouth_idx, s, turn) };
-    }
-}
-
-unsafe fn write_root(i: usize, skel: usize) {
-    // A busy lock skips one write: the slot still holds the last one.
-    let Ok(mut fits) = FITS.try_lock() else { return };
-    let Some(fit) = fits[i] else { return };
-    let Some(ptr) = (unsafe { root_ptr(skel) }) else { return };
+    // A busy lock leaves one frame as the clip has it; there is nobody but `begin` and `end` to wait for.
+    let (Ok(mut fits), Ok(mut bodies)) = (FITS.lock(), BODIES.lock()) else { return };
+    let (Some(fit), Some(body)) = (fits[i], bodies[i].as_mut()) else { return };
     let now = crate::now_ms();
     let over = fit.is_over(now);
-    let r = if over { IDENTITY } else { root_slot(fit.scale_at(now), fit.height) };
-    unsafe { std::ptr::write_unaligned(ptr as *mut [f32; 12], r) };
+    let (s, weight) = if over { (1.0, 0.0) } else { (fit.scale_at(now), fit.weight_at(now)) };
+    unsafe { body.apply(skel, s, fit.height, |mouth| fit.rest.and_then(|r| tilt(mouth, r, weight))) };
     if over {
         fits[i] = None;
+        bodies[i] = None;
         SKELS[i].store(0, Ordering::Release);
-        ON.store(fits.iter().any(Option::is_some), Ordering::Release);
+        let more = fits.iter().any(Option::is_some);
+        ON.store(more, Ordering::Release);
+        if !more {
+            crate::skeleton::arm_post_exit_groom_resets();
+        }
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn feet_stay_on_the_floor() {
-        for s in [0.95f32, 1.0, 1.05] {
-            let r = root_slot(s, 0.94);
-            assert!((r[6] + s * -0.94 + 0.94).abs() < 1e-6, "floor point moved at {s}");
-            assert!(is_plain(&r));
-        }
-        assert_eq!(root_slot(1.0, 0.94), IDENTITY);
-    }
-
-    #[test]
     fn sizes_end_up_in_the_clips_proportion() {
-        let [l, d] = split(1.60, 1.60);
+        let [l, d] = split(1.60, 1.60, false);
         assert!((d / l - PARTNER_HEAD).abs() < 1e-4);
         assert!(l > 0.93 && d < 1.07, "{l} {d}");
-        let [l, d] = split(1.60, 1.60 * PARTNER_HEAD);
+        let [l, d] = split(1.60, 1.60 * PARTNER_HEAD, false);
         assert!((l - 1.0).abs() < 1e-4 && (d - 1.0).abs() < 1e-4, "already as tall");
-        assert_eq!(split(0.0, 1.6), [1.0, 1.0]);
-        let [l, d] = split(1.80, 1.40);
+        assert_eq!(split(0.0, 1.6, false), [1.0, 1.0]);
+        let [l, d] = split(1.80, 1.40, false);
         assert!(d / l <= 1.0 + MAX_STEP + 1e-4);
+        let [l, d] = split(1.60, 1.60, true);
+        assert!(l == 1.0 && (d - PARTNER_HEAD).abs() < 1e-4, "Lucia wears a hat: {l} {d}");
     }
 
     #[test]

@@ -13,7 +13,7 @@ use crate::rva::{
     ANIM_FLAG_EXTRACT_INITIAL_OFFSET, ANIM_FLAG_HOLD_LAST_FRAME, ANIM_FLAG_LOOPING, ANIM_FLAG_OVERRIDE_PHYSICS, ANIM_FLAG_USE_KINEMATIC_PHYSICS,
     DEFAULT_NAVMESH_FINAL_HEADING, TASK_ID_SCRIPTED_ANIM, entity_bone_world_pos, entity_skeleton, clip_initial_mover_locked, does_anim_dict_exist_locked,
     gameplay_cam_frame, probe_floor_stand_pos,
-    entity_handle, entity_world_pos, entity_yaw, get_anim_clip_locked, has_anim_dict_loaded_locked, is_lucia_ped,
+    entity_handle, entity_world_pos, entity_yaw, get_anim_clip_locked, has_anim_dict_loaded_locked, has_current_script_handler_locked, is_lucia_ped,
     is_on_mission, is_ped_dead_or_dying, is_ped_live, is_script_task_active_locked, local_player_ped,
     ped_current_vehicle, request_anim_dict_locked, stop_anim_task_locked, task_follow_nav_mesh_to_coord_locked,
     task_scripted_anim_at_origin_locked, task_turn_ped_to_face_entity_locked,
@@ -53,7 +53,7 @@ const MOMENTS: &[Moment] = &[
         // The kiss is all in the intro; the loop is the two just standing there afterwards.
         intro_ms: 3_000,
         loop_ms: 0,
-        toast: "She smiles and stays close to you.",
+        toast: "She bites her lip and doesn't step back.",
     },
     Moment {
         verb: "Hug",
@@ -64,7 +64,7 @@ const MOMENTS: &[Moment] = &[
         outro: Some(["lucia_0_outro_action", "jason_0_outro_action"]),
         intro_ms: 3_430,
         loop_ms: 6_000,
-        toast: "She holds you a little longer than she had to.",
+        toast: "She rests her head on your shoulder for a moment.",
     },
     Moment {
         verb: "Dance with",
@@ -74,7 +74,7 @@ const MOMENTS: &[Moment] = &[
         outro: None,
         intro_ms: 0,
         loop_ms: 12_000,
-        toast: "She laughs and catches her breath.",
+        toast: "She spins once more and falls into step with you.",
     },
     Moment {
         verb: "Kiss",
@@ -87,7 +87,7 @@ const MOMENTS: &[Moment] = &[
         outro: None,
         intro_ms: 6_300,
         loop_ms: 0,
-        toast: "She takes your hand and doesn't let go.",
+        toast: "She laces her fingers through yours.",
     },
 ];
 /// How close she has to be for the prompt.
@@ -122,6 +122,8 @@ const OUTRO_MAX_MS: u64 = 3_300;
 const FIT_IN_MS: u64 = 1_200;
 const FIT_OUT_MS: u64 = 700;
 const PUMP_MS: u64 = 30;
+/// With no script around for this long the moment still has to notice that it is over.
+const PUMP_ANYWAY_MS: u64 = 500;
 
 /// Position and heading (radians, forward = `(-sin, cos)`).
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -227,6 +229,7 @@ struct Kiss {
     closest: (f32, f32),
     /// Where the date was last seen moving, and when.
     moved: (Vec3, u64),
+    hands_empty: bool,
 }
 
 static STATE: Mutex<Option<Kiss>> = Mutex::new(None);
@@ -281,6 +284,7 @@ pub fn request(date: usize, name: &'static str) {
             side: Vec3::ZERO,
             closest: (f32::MAX, 0.0),
             moved: (Vec3::ZERO, now),
+            hands_empty: false,
         });
         ACTIVE.store(true, Ordering::Release);
         tracing::info!("intimacy/kiss: requested with '{name}' (ped={date:#x})");
@@ -312,21 +316,30 @@ fn stop_reason(k: &Kiss) -> Option<&'static str> {
 
 /// Script-thread pump, called from `undress::hook_unlock` under `RVA_NATIVES_LOCK`.
 pub unsafe fn pump_script_thread_locked(now_ms: u64) {
-    if now_ms.saturating_sub(LAST_PUMP_MS.load(Ordering::Relaxed)) < PUMP_MS {
+    let since = now_ms.saturating_sub(LAST_PUMP_MS.load(Ordering::Relaxed));
+    if since < PUMP_MS {
         return;
     }
-    LAST_PUMP_MS.store(now_ms, Ordering::Relaxed);
     let Ok(mut st) = STATE.try_lock() else { return };
     let Some(k) = st.as_mut() else {
         ACTIVE.store(false, Ordering::Release);
         return;
     };
+    // Clips can only be asked for on behalf of a script. At a steady frame rate this would otherwise come by at
+    // the same moment of every frame, and never load a thing when no script is running just then.
+    if k.step == Step::Load && since < PUMP_ANYWAY_MS && !unsafe { has_current_script_handler_locked() } {
+        return;
+    }
+    LAST_PUMP_MS.store(now_ms, Ordering::Relaxed);
     let end = match stop_reason(k) {
         Some(why) => Some(why),
         None => unsafe { advance_locked(k, now_ms) }.err(),
     };
     if let Some(why) = end {
-        unsafe { stop_anims_locked(k) };
+        unsafe {
+            stop_anims_locked(k);
+            crate::guard::give_back_locked();
+        }
         crate::fit::end(now_ms, FIT_OUT_MS);
         // Clips that are not there must not block the ones after them.
         if matches!(why, "done" | "no usable clips") {
@@ -384,6 +397,10 @@ fn pick_side(lucia: Vec3, date: Vec3, cam_fwd: Option<Vec3>, gap: f32, has_room:
     [near, near.scale(-1.0)].into_iter().find(|s| has_room(lucia.add(s.scale(gap)))).unwrap_or(to_date)
 }
 
+unsafe fn empty_hands_locked(k: &Kiss) {
+    unsafe { crate::guard::empty_hands_locked(&[k.player, k.date]) };
+}
+
 /// One step of the moment. `Err` ends it.
 unsafe fn advance_locked(k: &mut Kiss, now_ms: u64) -> Result<(), &'static str> {
     let lucia_pos = entity_world_pos(k.player).ok_or("no player position")?;
@@ -394,6 +411,10 @@ unsafe fn advance_locked(k: &mut Kiss, now_ms: u64) -> Result<(), &'static str> 
         Step::Load => {
             if crate::fit::is_settling(now_ms) {
                 return Ok(());
+            }
+            if !k.hands_empty {
+                k.hands_empty = true;
+                unsafe { empty_hands_locked(k) };
             }
             let Some(name) = MOMENTS[k.moment].dicts.get(k.dict_idx) else { return Err("no usable clips") };
             let dict = joaat32(name);
@@ -436,7 +457,7 @@ unsafe fn advance_locked(k: &mut Kiss, now_ms: u64) -> Result<(), &'static str> 
                 k.outro
             );
             if (lucia_pos.z - date_pos.z).abs() > MAX_HEIGHT_DIFF_M {
-                crate::undress::request_toast("KISS", "The ground is too uneven here.", 3.0);
+                crate::undress::request_toast("KISS", "You'd both trip on this slope. Find level ground.", 3.0);
                 return Err("ground too uneven");
             }
             let first = first_pair(k)?;
@@ -474,6 +495,7 @@ unsafe fn advance_locked(k: &mut Kiss, now_ms: u64) -> Result<(), &'static str> 
             let stopped = off <= MAX_SNAP_M && elapsed >= SET_OFF_MS && now_ms.saturating_sub(k.moved.1) >= STILL_MS;
             if off <= AT_MARK_M || stopped || elapsed >= WALK_TIMEOUT_MS {
                 unsafe {
+                    empty_hands_locked(k);
                     let _ = task_turn_ped_to_face_entity_locked(k.player, k.date, FACE_MS as i32);
                     let _ = task_turn_ped_to_face_entity_locked(k.date, k.player, FACE_MS as i32);
                 }
@@ -487,7 +509,7 @@ unsafe fn advance_locked(k: &mut Kiss, now_ms: u64) -> Result<(), &'static str> 
             let pair = first_pair(k)?;
             let (scene, off) = pair.scene_in_reach(lucia_pos, date_pos, k.side);
             if off > MAX_SNAP_M || (lucia_pos.z - date_pos.z).abs() > MAX_HEIGHT_DIFF_M {
-                crate::undress::request_toast("KISS", "There's no room for that here.", 3.0);
+                crate::undress::request_toast("KISS", "Too cramped. Take a few steps away from the wall.", 3.0);
                 return Err("companion could not reach her mark");
             }
             let step = if k.intro.is_some() { Step::Intro } else { Step::Loop };
@@ -544,10 +566,11 @@ fn begin_fit(k: &Kiss, pair: Pair, lucia_pos: Vec3, date_pos: Vec3, now_ms: u64)
     let heights = [pair.lucia.pos.z, date_pos.z - floor];
     let head = |ped| entity_bone_world_pos(ped, joaat32("SKEL_Head")).map_or(0.0, |p| p.z - floor);
     let heads = [head(k.player), head(k.date)];
-    let scales = crate::fit::split(heads[0], heads[1]);
+    let has_hat = crate::undress::worn_pieces(k.player).iter().any(|p| crate::undress::HEADWEAR_SLOTS.contains(&p.slot));
+    let scales = crate::fit::split(heads[0], heads[1], has_hat);
     tracing::info!("intimacy/kiss: heads at {heads:.3?} m, origins at {heights:.3?} m -> sizes {scales:.3?}");
     for (i, ped) in [k.player, k.date].into_iter().enumerate() {
-        if let Some(skel) = entity_skeleton(ped) {
+        if let Some(skel) = entity_skeleton(ped).filter(|_| (scales[i] - 1.0).abs() > 1e-3) {
             crate::fit::begin(i, skel, heights[i], scales[i], now_ms, FIT_IN_MS);
         }
     }
